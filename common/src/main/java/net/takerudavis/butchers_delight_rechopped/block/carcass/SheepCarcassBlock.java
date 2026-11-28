@@ -27,6 +27,7 @@ import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.SheepHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.item.CarcassBlockItem;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 
@@ -69,6 +70,11 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
+    public @Nullable ResourceLocation getVanillaSkin(CompoundTag carcassData) {
+        return new ResourceLocation("minecraft", "textures/entity/sheep/sheep.png");
+    }
+
+    @Override
     public List<ItemStack> getHeadDrops(CompoundTag carcassData) {
         Item head = BuiltInRegistries.ITEM.get(
                 new ResourceLocation(ButchersConstants.MODID, ButchersConstants.SHEEP_HEAD_ID)
@@ -81,15 +87,14 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public void processBasic(Level level, BlockPos pos, BlockState state, Player player) {
-        evaluateLootTable(new ResourceLocation(ButchersConstants.MODID,
-                "gameplay/sheep_carcass/process_basic"), level, pos, player, null, state);
+        evaluateLootTable(lootTable("process_basic"), level, pos, player, null, state);
         level.removeBlock(pos, false);
     }
 
     @Override
     public void processHooked(Level level, BlockPos pos, BlockState state, Player player) {
         if (state.getValue(STAGE) == ProcessingStage.BUTCHERED) {
-            evaluateLootTable(new ResourceLocation(ButchersConstants.MODID, "gameplay/sheep_carcass/spine"), level, pos, player, null, state);
+            evaluateLootTable(lootTable("spine"), level, pos, player, null, state);
             level.removeBlock(pos, false);
             return;
         }
@@ -103,8 +108,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
                 markLimbRemoved(carcassData, i);
                 be.setChanged();
 
-                evaluateLootTable(new ResourceLocation(ButchersConstants.MODID,
-                        "gameplay/sheep_carcass/limb_leg"), level, pos, player, null, state);
+                evaluateLootTable(lootTable("limb_leg"), level, pos, player, null, state);
                 BlockState newState = state.setValue(STAGE, ProcessingStage.DELIMBED);
                 level.setBlock(pos, newState, Block.UPDATE_ALL);
                 level.sendBlockUpdated(pos, newState, newState, Block.UPDATE_CLIENTS);
@@ -112,15 +116,13 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
             }
         }
 
-        evaluateLootTable(new ResourceLocation(ButchersConstants.MODID,
-                "gameplay/sheep_carcass/body"), level, pos, player, null, state);
+        evaluateLootTable(lootTable("body"), level, pos, player, null, state);
         level.setBlock(pos, state.setValue(STAGE, ProcessingStage.BUTCHERED), Block.UPDATE_ALL);
     }
 
     @Override
     public void processRoasted(Level level, BlockPos pos, BlockState state, Player player) {
-        evaluateLootTable(new ResourceLocation(ButchersConstants.MODID,
-                "gameplay/sheep_carcass/roaster"), level, pos, player, null, state);
+        evaluateLootTable(lootTable("roaster"), level, pos, player, null, state);
     }
 
     @Override
@@ -158,10 +160,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public ResourceLocation getBurnLootTable() {
-        return new ResourceLocation(
-                ButchersConstants.MODID,
-                "gameplay/sheep_carcass/burn_outer"
-        );
+        return lootTable("burn_outer");
     }
 
     @Override
@@ -226,4 +225,5 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         }
         return super.use(state, level, pos, player, hand, hitResult);
     }
+
 }

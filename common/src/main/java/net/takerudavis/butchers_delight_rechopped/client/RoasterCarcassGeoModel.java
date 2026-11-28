@@ -1,12 +1,14 @@
 package net.takerudavis.butchers_delight_rechopped.client;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.item.CarcassBlockItem;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.core.animation.AnimationState;
 
 public class RoasterCarcassGeoModel extends CarcassGeoModel<RoasterBlockEntity> {
@@ -31,11 +33,19 @@ public class RoasterCarcassGeoModel extends CarcassGeoModel<RoasterBlockEntity> 
     }
 
     @Override
-    protected String getTextureName(RoasterBlockEntity be) {
-        if (!be.hasCarcass()) return "base";
+    public @Nullable ResourceLocation getOverlayResource(RoasterBlockEntity be) {
+        if (!be.hasCarcass()) return null;
         ItemStack stack = be.getCarcass();
-        if (!(stack.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof AbstractCarcassBlock acb)) return "base";
-        return acb.getTextureName(resolveState(stack, acb));
+        if (!(stack.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof AbstractCarcassBlock acb)) return null;
+        return acb.getOverlay(resolveState(stack, acb), CarcassBlockItem.getCarcassData(stack));
+    }
+
+    @Override
+    public ResourceLocation getTextureResource(RoasterBlockEntity be) {
+        if (!be.hasCarcass()) return super.getTextureResource(be);
+        ItemStack stack = be.getCarcass();
+        if (!(stack.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof AbstractCarcassBlock acb)) return super.getTextureResource(be);
+        return acb.getTexture(resolveState(stack, acb), CarcassBlockItem.getCarcassData(stack));
     }
 
     private static BlockState resolveState(ItemStack stack, AbstractCarcassBlock acb) {

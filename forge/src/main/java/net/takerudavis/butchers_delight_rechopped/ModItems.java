@@ -7,20 +7,21 @@ import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-import net.takerudavis.butchers_delight_rechopped.block.entity.SheepHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.client.CarcassItemRenderer;
-import net.takerudavis.butchers_delight_rechopped.item.CarcassBlockItem;
-import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
-import net.takerudavis.butchers_delight_rechopped.item.RoasterBlockItem;
-import net.takerudavis.butchers_delight_rechopped.item.SheepCarcassBlockItem;
+import net.takerudavis.butchers_delight_rechopped.item.*;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 public class ModItems {
@@ -43,6 +44,13 @@ public class ModItems {
         }
     });
 
+    public static final RegistryObject<CarcassBlockItem> RABBIT_CARCASS = ITEMS.register(ButchersConstants.RABBIT_CARCASS_ID, () -> new RabbitCarcassBlockItem(ModBlocks.RABBIT_CARCASS.get(), new Item.Properties()) {
+        @Override
+        public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+            consumer.accept(newCarcassExtensions());
+        }
+    });
+
     public static final RegistryObject<SheepCarcassBlockItem> SHEEP_CARCASS = ITEMS.register(ButchersConstants.SHEEP_CARCASS_ID, () -> new SheepCarcassBlockItem(ModBlocks.SHEEP_CARCASS.get(), new Item.Properties()) {
         @Override
         public void initializeClient(Consumer<IClientItemExtensions> consumer) {
@@ -50,37 +58,90 @@ public class ModItems {
         }
     });
 
-    public static final RegistryObject<StandingAndWallBlockItem> SHEEP_HEAD = ITEMS.register(
-            ButchersConstants.SHEEP_HEAD_ID, () -> new StandingAndWallBlockItem(
-                    ModBlocks.SHEEP_HEAD.get(), ModBlocks.SHEEP_WALL_HEAD.get(),
-                    new Item.Properties(), Direction.DOWN) {
-                @Override
-                public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-                    consumer.accept(new IClientItemExtensions() {
-                        private BlockEntityWithoutLevelRenderer renderer;
-                        @Override
-                        public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                            if (renderer == null) {
-                                Minecraft mc = Minecraft.getInstance();
-                                renderer = new BlockEntityWithoutLevelRenderer(
-                                        mc.getBlockEntityRenderDispatcher(), mc.getEntityModels()) {
-                                    private final SheepHeadBlockEntity be = new SheepHeadBlockEntity(
-                                            BlockPos.ZERO, ModBlocks.SHEEP_HEAD.get().defaultBlockState());
-                                    @Override
-                                    public void renderByItem(ItemStack stack, ItemDisplayContext ctx,
-                                                             PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
-                                        pose.translate(0.5, 0, 0.5);
-                                        pose.mulPose(Axis.YP.rotationDegrees(180));
-                                        pose.translate(-0.5, 0, -0.5);
-                                        mc.getBlockEntityRenderDispatcher().renderItem(be, pose, buffer, light, overlay);
-                                    }
-                                };
-                            }
-                            return renderer;
+    public static final RegistryObject<StandingAndWallBlockItem> SHEEP_HEAD = registerHeadItem(
+            ButchersConstants.SHEEP_HEAD_ID, ModBlocks.SHEEP_HEAD
+    );
+
+    public static final RegistryObject<CarcassBlockItem> COW_CARCASS = ITEMS.register(ButchersConstants.COW_CARCASS_ID, () -> new CarcassBlockItem(ModBlocks.COW_CARCASS.get(), new Item.Properties()) {
+        @Override
+        public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+            consumer.accept(newCarcassExtensions());
+        }
+    });
+
+    public static final RegistryObject<StandingAndWallBlockItem> COW_HEAD = registerHeadItem(
+            ButchersConstants.COW_HEAD_ID, ModBlocks.COW_HEAD
+    );
+
+    public static final RegistryObject<CarcassBlockItem> PIG_CARCASS = ITEMS.register(ButchersConstants.PIG_CARCASS_ID, () -> new CarcassBlockItem(ModBlocks.PIG_CARCASS.get(), new Item.Properties()) {
+        @Override
+        public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+            consumer.accept(newCarcassExtensions());
+        }
+    });
+
+    public static final RegistryObject<StandingAndWallBlockItem> PIG_HEAD = registerHeadItem(
+            ButchersConstants.PIG_HEAD_ID, ModBlocks.PIG_HEAD
+    );
+
+    public static final RegistryObject<CarcassBlockItem> GOAT_CARCASS = ITEMS.register(ButchersConstants.GOAT_CARCASS_ID, () -> new GoatCarcassBlockItem(ModBlocks.GOAT_CARCASS.get(), new Item.Properties()) {
+        @Override
+        public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+            consumer.accept(newCarcassExtensions());
+        }
+    });
+
+    public static final RegistryObject<StandingAndWallBlockItem> GOAT_HEAD = registerHeadItem(
+            ButchersConstants.GOAT_HEAD_ID, ModBlocks.GOAT_HEAD
+    );
+
+    public static final RegistryObject<StandingAndWallBlockItem> LLAMA_HEAD = registerHeadItem(
+            ButchersConstants.LLAMA_HEAD_ID, ModBlocks.LLAMA_HEAD
+    );
+
+    public static <E extends SkullBlockEntity> RegistryObject<StandingAndWallBlockItem> registerHeadItem(String id, ModBlocks.HeadRegistration<E> head) {
+        return ITEMS.register(
+                id, () -> new StandingAndWallBlockItem(
+                        head.standing().get(), head.wall().get(),
+                        new Item.Properties(), Direction.DOWN) {
+
+                    @Override
+                    public void appendHoverText(ItemStack stack, @Nullable Level level,
+                                                List<Component> tooltip, TooltipFlag flag) {
+                        super.appendHoverText(stack, level, tooltip, flag);
+                        if (getBlock() instanceof ItemTooltipProvider itemTooltipProvider) {
+                            itemTooltipProvider.appendItemTooltip(stack, tooltip);
                         }
-                    });
-                }
-            });
+                    }
+
+                    @Override
+                    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+                        consumer.accept(new IClientItemExtensions() {
+                            private BlockEntityWithoutLevelRenderer renderer;
+                            @Override
+                            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                if (renderer == null) {
+                                    Minecraft mc = Minecraft.getInstance();
+                                    renderer = new BlockEntityWithoutLevelRenderer(
+                                            mc.getBlockEntityRenderDispatcher(), mc.getEntityModels()) {
+                                        private final SkullBlockEntity be = head.factory().create(
+                                                BlockPos.ZERO, head.standing().get().defaultBlockState());
+                                        @Override
+                                        public void renderByItem(ItemStack stack, ItemDisplayContext ctx,
+                                                                 PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+                                            pose.translate(0.5, 0, 0.5);
+                                            pose.mulPose(Axis.YP.rotationDegrees(180));
+                                            pose.translate(-0.5, 0, -0.5);
+                                            mc.getBlockEntityRenderDispatcher().renderItem(be, pose, buffer, light, overlay);
+                                        }
+                                    };
+                                }
+                                return renderer;
+                            }
+                        });
+                    }
+                });
+    }
 
     private static IClientItemExtensions newCarcassExtensions() {
         return new IClientItemExtensions() {

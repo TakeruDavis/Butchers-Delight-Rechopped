@@ -18,9 +18,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -34,8 +32,12 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.client.CarcassGeoModel;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.item.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
@@ -58,6 +60,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
     public static final EnumProperty<MeatState> MEAT = EnumProperty.create("meat", MeatState.class);
 
+    private static final VoxelShape SMALL_SHAPE = Block.box(4, 0, 4, 12, 8, 12);
+
     public static final String LIMBS_REMOVED_KEY = "limbs_removed";
 
     public record LimbDefinition(String boneId, String translationKey) {}
@@ -72,6 +76,38 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
     public String getGeoId() {
         return geoId;
+    }
+
+    protected ResourceLocation lootTable(String event) {
+        return new ResourceLocation(ButchersConstants.MODID, "gameplay/" + getGeoId() + "_carcass/" + event);
+    }
+
+    public @Nullable ResourceLocation getVanillaSkin(CompoundTag carcassData) {
+        return null;
+    }
+
+    public @Nullable ResourceLocation getOverlay(BlockState state, CompoundTag carcassData) {
+        if (getTextureName(state).equals("base") && getVanillaSkin(carcassData) != null) {
+            return new ResourceLocation(
+                    ButchersConstants.MODID, "textures/block/carcass/" + getGeoId() + "/overlay.png"
+            );
+        }
+        return null;
+    }
+
+    public ResourceLocation getTexture(BlockState state, CompoundTag carcassData) {
+        String name = getTextureName(state);
+        if (name.equals("base")) {
+            ResourceLocation vanillaSkin = getVanillaSkin(carcassData);
+            if (vanillaSkin != null) {
+                return vanillaSkin;
+            }
+        }
+
+        return new ResourceLocation(
+                ButchersConstants.MODID,
+                "textures/block/carcass/" + getGeoId() + "/" + name + ".png"
+        );
     }
 
     @Override
@@ -93,6 +129,16 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         return true;
     }
 
+//    @Override
+//    public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+//        return true;
+//    }
+
+    @Override
+    public float getShadeBrightness(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+        return 1.0f;
+    }
+
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);
@@ -100,6 +146,10 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         if (fromPos.equals(pos.below()) && !canSurvive(state, level, pos)) {
             dropAsItem(level, pos, state);
         }
+    }
+
+    public boolean keepsDrop(ItemStack stack) {
+        return false;
     }
 
     protected void dropAsItem(Level level, BlockPos pos, BlockState state) {
@@ -128,9 +178,17 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return net.takerudavis.butchers_delight_rechopped.client.CarcassGeoModel.hasGeoModel(geoId)
-                ? RenderShape.ENTITYBLOCK_ANIMATED
-                : RenderShape.MODEL;
+        return CarcassGeoModel.hasGeoModel(geoId) ? RenderShape.ENTITYBLOCK_ANIMATED : RenderShape.MODEL;
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
     public String getTextureName(BlockState state) {
@@ -163,6 +221,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
                     for (ItemStack drop : getHeadDrops(carcassData)) {
                         Block.popResource(level, pos, drop);
                     }
+                    onBeheaded(carcassData);
+                    if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) be.setChanged();
                     heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 }
 
@@ -216,6 +276,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         return List.of();
     }
 
+    public void onBeheaded(CompoundTag carcassData) { }
+
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
         return List.of();
     }
@@ -245,8 +307,13 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
             .optional(LootContextParams.BLOCK_STATE)
             .build();
 
-    public void evaluateLootTable(@Nullable ResourceLocation location, Level level, BlockPos pos,
-                                  @Nullable Player player, @Nullable ItemStack tool, @Nullable BlockState blockState) {
+    @Override
+    public VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+        return SMALL_SHAPE;
+    }
+
+    public static void evaluateLootTable(@Nullable ResourceLocation location, Level level, BlockPos pos,
+                                         @Nullable Player player, @Nullable ItemStack tool, @Nullable BlockState blockState) {
         if (location == null) return;
         LootTable table = ((ServerLevel) level).getServer().getLootData().getLootTable(location);
         LootParams params = new LootParams.Builder((ServerLevel) level)

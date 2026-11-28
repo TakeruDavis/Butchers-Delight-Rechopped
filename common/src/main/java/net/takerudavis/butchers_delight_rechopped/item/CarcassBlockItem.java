@@ -1,6 +1,7 @@
 package net.takerudavis.butchers_delight_rechopped.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -62,8 +63,14 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
         appendPriorityTooltip(carcassData, tooltip);
 
         if (bst.contains(AbstractCarcassBlock.STAGE.getName())) {
-            tooltip.add(Component.translatable("tooltip.butchers_delight_rechopped.stage."
-                    + bst.getString(AbstractCarcassBlock.STAGE.getName())).withStyle(ChatFormatting.DARK_GRAY));
+            String baseKey = "tooltip.butchers_delight_rechopped.stage."
+                    + bst.getString(AbstractCarcassBlock.STAGE.getName());
+            String specificKey = getBlock() instanceof AbstractCarcassBlock acb
+                    ? baseKey + "." + acb.getGeoId() : null;
+            String key = specificKey != null && Language.getInstance().has(specificKey)
+                    ? specificKey : baseKey;
+
+            tooltip.add(Component.translatable(key).withStyle(ChatFormatting.DARK_GRAY));
         }
         if (bst.contains(AbstractCarcassBlock.MEAT.getName())) {
             tooltip.add(Component.translatable("tooltip.butchers_delight_rechopped.meat."

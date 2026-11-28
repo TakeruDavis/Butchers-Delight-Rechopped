@@ -14,6 +14,7 @@ public class CarcassBlockEntityRenderer extends GeoBlockRenderer<CarcassBlockEnt
 
     public CarcassBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         super(new PlacedCarcassGeoModel());
+        addRenderLayer(new CarcassOverlayLayer<>(this));
         CarcassRegistry.getAll().forEach(block -> block.attachBlockRenderLayers(this));
     }
 

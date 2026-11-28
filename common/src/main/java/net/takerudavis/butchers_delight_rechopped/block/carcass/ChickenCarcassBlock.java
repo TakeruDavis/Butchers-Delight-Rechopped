@@ -8,9 +8,7 @@ import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.MeatState;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 
 import java.util.List;
@@ -55,13 +53,12 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
 
     @Override
     public ResourceLocation getShearLootTable() {
-        return new ResourceLocation(ButchersConstants.MODID, "gameplay/chicken_carcass/shear");
+        return lootTable("shear");
     }
 
     @Override
     public void processBasic(Level level, BlockPos pos, BlockState state, Player player) {
-        evaluateLootTable(new ResourceLocation(ButchersConstants.MODID,
-                "gameplay/chicken_carcass/process_basic"), level, pos, player, null, state);
+        evaluateLootTable(lootTable("process_basic"), level, pos, player, null, state);
         level.removeBlock(pos, false);
     }
 }

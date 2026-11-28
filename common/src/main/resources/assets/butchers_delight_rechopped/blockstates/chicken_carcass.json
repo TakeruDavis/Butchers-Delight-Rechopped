@@ -1,7 +1,36 @@
 {
   "multipart": [
     {
+      "when": { "stage": "intact", "facing": "north" },
       "apply": { "model": "butchers_delight_rechopped:block/carcass/chicken" }
+    },
+    {
+      "when": { "stage": "intact", "facing": "east" },
+      "apply": { "model": "butchers_delight_rechopped:block/carcass/chicken", "y": 90 }
+    },
+    {
+      "when": { "stage": "intact", "facing": "south" },
+      "apply": { "model": "butchers_delight_rechopped:block/carcass/chicken", "y": 180 }
+    },
+    {
+      "when": { "stage": "intact", "facing": "west" },
+      "apply": { "model": "butchers_delight_rechopped:block/carcass/chicken", "y": 270 }
+    },
+    {
+      "when": { "stage": "sheared|skinned|delimbed|butchered", "facing": "north" },
+      "apply": { "model": "butchers_delight_rechopped:block/carcass/chicken_plucked" }
+    },
+    {
+      "when": { "stage": "sheared|skinned|delimbed|butchered", "facing": "east" },
+      "apply": { "model": "butchers_delight_rechopped:block/carcass/chicken_plucked", "y": 90 }
+    },
+    {
+      "when": { "stage": "sheared|skinned|delimbed|butchered", "facing": "south" },
+      "apply": { "model": "butchers_delight_rechopped:block/carcass/chicken_plucked", "y": 180 }
+    },
+    {
+      "when": { "stage": "sheared|skinned|delimbed|butchered", "facing": "west" },
+      "apply": { "model": "butchers_delight_rechopped:block/carcass/chicken_plucked", "y": 270 }
     }
   ]
 }

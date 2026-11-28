@@ -20,6 +20,7 @@ public class RoasterBlockEntityRenderer extends GeoBlockRenderer<RoasterBlockEnt
 
     public RoasterBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         super(new RoasterCarcassGeoModel());
+        addRenderLayer(new CarcassOverlayLayer<>(this));
         CarcassRegistry.getAll().forEach(block -> block.attachRoasterRenderLayers(this));
     }
 

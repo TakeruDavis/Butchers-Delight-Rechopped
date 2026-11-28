@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "butchers_delight_rechopped:goat_head",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "op": "replace",
+                  "source": "SkullOwner",
+                  "target": "SkullOwner"
+                },
+                {
+                  "op": "replace",
+                  "source": "LeftHorn",
+                  "target": "BlockEntityTag.LeftHorn"
+                },
+                {
+                  "op": "replace",
+                  "source": "RightHorn",
+                  "target": "BlockEntityTag.RightHorn"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "butchers_delight_rechopped:blocks/goat_head"
+}

@@ -1,8 +1,9 @@
 package net.takerudavis.butchers_delight_rechopped.client;
 
+import net.minecraft.resources.ResourceLocation;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.MeatState;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.core.animation.AnimationState;
 
 public class PlacedCarcassGeoModel extends CarcassGeoModel<CarcassBlockEntity> {
@@ -20,11 +21,19 @@ public class PlacedCarcassGeoModel extends CarcassGeoModel<CarcassBlockEntity> {
     }
 
     @Override
-    protected String getTextureName(CarcassBlockEntity be) {
+    public @Nullable ResourceLocation getOverlayResource(CarcassBlockEntity be) {
         if (be.getBlockState().getBlock() instanceof AbstractCarcassBlock acb) {
-            return acb.getTextureName(be.getBlockState());
+            return acb.getOverlay(be.getBlockState(), be.getCarcassData());
         }
-        return "base";
+        return null;
+    }
+
+    @Override
+    public ResourceLocation getTextureResource(CarcassBlockEntity be) {
+        if (be.getBlockState().getBlock() instanceof AbstractCarcassBlock acb) {
+            return acb.getTexture(be.getBlockState(), be.getCarcassData());
+        }
+        return super.getTextureResource(be);
     }
 
 }

@@ -13,6 +13,7 @@ public class CarcassItemRenderer extends GeoItemRenderer<CarcassBlockItem> {
 
     public CarcassItemRenderer() {
         super(new CarcassItemGeoModel());
+        addRenderLayer(new CarcassOverlayLayer<>(this));
         CarcassRegistry.getAll().forEach(block -> block.attachItemRenderLayers(this));
     }
 

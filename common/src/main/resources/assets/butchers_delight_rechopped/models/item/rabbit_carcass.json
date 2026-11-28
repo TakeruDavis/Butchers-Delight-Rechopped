@@ -1,0 +1,29 @@
+{
+  "parent": "butchers_delight_rechopped:block/carcass/rabbit_brown",
+  "overrides": [
+    {
+      "predicate": { "butchers_delight_rechopped:variant": 1 },
+      "model": "butchers_delight_rechopped:block/carcass/rabbit_white"
+    },
+    {
+      "predicate": { "butchers_delight_rechopped:variant": 2 },
+      "model": "butchers_delight_rechopped:block/carcass/rabbit_black"
+    },
+    {
+      "predicate": { "butchers_delight_rechopped:variant": 3 },
+      "model": "butchers_delight_rechopped:block/carcass/rabbit_white_splotched"
+    },
+    {
+      "predicate": { "butchers_delight_rechopped:variant": 4 },
+      "model": "butchers_delight_rechopped:block/carcass/rabbit_gold"
+    },
+    {
+      "predicate": { "butchers_delight_rechopped:variant": 5 },
+      "model": "butchers_delight_rechopped:block/carcass/rabbit_salt"
+    },
+    {
+      "predicate": { "butchers_delight_rechopped:variant": 6 },
+      "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned"
+    }
+  ]
+}

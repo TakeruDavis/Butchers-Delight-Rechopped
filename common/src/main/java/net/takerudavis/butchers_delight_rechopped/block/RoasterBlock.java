@@ -15,9 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -28,6 +26,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.item.CarcassBlockItem;
@@ -80,15 +79,22 @@ public class RoasterBlock extends BaseEntityBlock {
             ItemStack carcass = be.getCarcass();
             if (!(carcass.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof AbstractCarcassBlock acb)) return InteractionResult.PASS;
             CompoundTag bst = carcass.getOrCreateTagElement("BlockStateTag");
+            CompoundTag carcassData = CarcassBlockItem.getCarcassData(carcass);
+
+            if (acb instanceof GoatCarcassBlock) {
+                InteractionResult result = GoatCarcassBlock.tryDehorn(level, pos, state, player, hand, be, carcassData);
+                if (result != InteractionResult.PASS) return result;
+            }
 
             if (held.getItem() instanceof CleaverItem) {
                 boolean beheaded = "true".equals(bst.getString(AbstractCarcassBlock.BEHEADED.getName()));
                 if (acb.isBeheadable() && !beheaded) {
                     level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 0.45f);
                     bst.putString(AbstractCarcassBlock.BEHEADED.getName(), "true");
-                    for (ItemStack drop : acb.getHeadDrops(CarcassBlockItem.getCarcassData(carcass))) {
+                    for (ItemStack drop : acb.getHeadDrops(carcassData)) {
                         Block.popResource(level, pos, drop);
                     }
+                    acb.onBeheaded(carcassData);
                     held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                     be.setChanged();
                     level.sendBlockUpdated(pos, state, state, 3);
@@ -112,10 +118,10 @@ public class RoasterBlock extends BaseEntityBlock {
                 if (acb.getShearStage() == null) return InteractionResult.SUCCESS;
                 if (!ProcessingStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName())))
                     return InteractionResult.SUCCESS;
-                for (ItemStack drop : acb.getShearDrops(CarcassBlockItem.getCarcassData(carcass), level.random)) {
+                for (ItemStack drop : acb.getShearDrops(carcassData, level.random)) {
                     Block.popResource(level, pos, drop);
                 }
-                acb.evaluateLootTable(acb.getShearLootTable(), level, pos, player, null, null);
+                AbstractCarcassBlock.evaluateLootTable(acb.getShearLootTable(), level, pos, player, null, null);
                 bst.putString(AbstractCarcassBlock.STAGE.getName(), acb.getShearStage().getSerializedName());
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.NEUTRAL, 1.0f, 1.0f);
@@ -125,9 +131,8 @@ public class RoasterBlock extends BaseEntityBlock {
             }
 
             if (held.getItem() instanceof DyeItem dyeItem) {
-                CompoundTag cd = CarcassBlockItem.getCarcassData(carcass);
-                if (!acb.applyDye(dyeItem.getDyeColor(), bst, cd)) return InteractionResult.PASS;
-                carcass.getOrCreateTagElement("BlockEntityTag").put("CarcassData", cd);
+                if (!acb.applyDye(dyeItem.getDyeColor(), bst, carcassData)) return InteractionResult.PASS;
+                carcass.getOrCreateTagElement("BlockEntityTag").put("CarcassData", carcassData);
                 if (!player.isCreative()) held.shrink(1);
                 be.setChanged();
                 level.sendBlockUpdated(pos, state, state, 3);
@@ -164,5 +169,15 @@ public class RoasterBlock extends BaseEntityBlock {
                                                                              BlockEntityType<T> type) {
         if (level.isClientSide()) return null;
         return createTickerHelper(type, RoasterBlockEntity.TYPE, RoasterBlockEntity::serverTick);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 }

@@ -1,10 +1,12 @@
 package net.takerudavis.butchers_delight_rechopped.client;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.item.CarcassBlockItem;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animation.AnimationState;
 
@@ -34,11 +36,19 @@ public class CarcassItemGeoModel extends CarcassGeoModel<CarcassBlockItem> {
     }
 
     @Override
-    protected String getTextureName(CarcassBlockItem item) {
-        if (currentStack.isEmpty() || !(item.getBlock() instanceof AbstractCarcassBlock acb)) return "base";
+    public @Nullable ResourceLocation getOverlayResource(CarcassBlockItem item) {
+        if (currentStack.isEmpty() || !(item.getBlock() instanceof AbstractCarcassBlock acb)) return null;
         BlockState state = AbstractCarcassBlock.applyBlockStateTag(
                 acb.defaultBlockState(), currentStack.getTagElement("BlockStateTag"));
-        return acb.getTextureName(state);
+        return acb.getOverlay(state,CarcassBlockItem.getCarcassData(currentStack));
+    }
+
+    @Override
+    public ResourceLocation getTextureResource(CarcassBlockItem item) {
+        if (currentStack.isEmpty() || !(item.getBlock() instanceof AbstractCarcassBlock acb)) return super.getTextureResource(item);
+        BlockState state = AbstractCarcassBlock.applyBlockStateTag(
+                acb.defaultBlockState(), currentStack.getTagElement("BlockStateTag"));
+        return acb.getTexture(state, CarcassBlockItem.getCarcassData(currentStack));
     }
 
 }

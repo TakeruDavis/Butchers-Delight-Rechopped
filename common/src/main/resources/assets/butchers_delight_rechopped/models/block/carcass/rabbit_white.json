@@ -1,0 +1,7 @@
+{
+  "parent": "butchers_delight_rechopped:block/carcass/rabbit",
+  "textures": {
+    "0": "butchers_delight_rechopped:block/carcass/rabbit/white",
+    "particle": "butchers_delight_rechopped:block/carcass/rabbit/white"
+  }
+}

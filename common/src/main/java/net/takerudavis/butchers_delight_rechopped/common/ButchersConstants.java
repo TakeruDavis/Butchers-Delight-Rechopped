@@ -9,8 +9,27 @@ public class ButchersConstants {
 
     public static final String CARCASS_BLOCK_ENTITY_ID = "carcass";
     public static final String CHICKEN_CARCASS_ID = "chicken_carcass";
-    public static final String SHEEP_CARCASS_ID = "sheep_carcass";
+    public static final String RABBIT_CARCASS_ID = "rabbit_carcass";
 
+    public static final String SHEEP_CARCASS_ID = "sheep_carcass";
     public static final String SHEEP_HEAD_ID = "sheep_head";
     public static final String SHEEP_WALL_HEAD_ID = "sheep_wall_head";
+
+    public static final String COW_CARCASS_ID = "cow_carcass";
+    public static final String COW_HEAD_ID = "cow_head";
+    public static final String COW_WALL_HEAD_ID = "cow_wall_head";
+
+    public static final String PIG_CARCASS_ID = "pig_carcass";
+    public static final String PIG_HEAD_ID = "pig_head";
+    public static final String PIG_WALL_HEAD_ID = "pig_wall_head";
+
+    public static final String GOAT_CARCASS_ID = "goat_carcass";
+    public static final String GOAT_HEAD_ID = "goat_head";
+    public static final String GOAT_WALL_HEAD_ID = "goat_wall_head";
+
+    public static final String LLAMA_CARCASS_ID = "llama_carcass";
+    public static final String LLAMA_HEAD_ID = "llama_head";
+    public static final String LLAMA_WALL_HEAD_ID = "llama_wall_head";
+
+
 }

@@ -1,9 +1,9 @@
 package net.takerudavis.butchers_delight_rechopped;
 
-import com.mojang.logging.LogUtils;
-import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
@@ -21,13 +21,16 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
-import net.takerudavis.butchers_delight_rechopped.block.entity.SheepHeadBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.client.CarcassBlockEntityRenderer;
-import net.takerudavis.butchers_delight_rechopped.client.RoasterBlockEntityRenderer;
-import net.takerudavis.butchers_delight_rechopped.client.SheepHeadBlockEntityRenderer;
+import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass.RabbitCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.block.entity.*;
+import net.takerudavis.butchers_delight_rechopped.client.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
+import net.takerudavis.butchers_delight_rechopped.item.CarcassBlockItem;
+import net.minecraft.client.renderer.item.ItemProperties;
 
 @Mod(ButchersConstants.MODID)
 public class ButchersDelightRechopped {
@@ -73,8 +76,6 @@ public class ButchersDelightRechopped {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        SheepHeadBlockEntity.TYPE = ModBlocks.SHEEP_HEAD_BLOCK_ENTITY.get();
-
         CommonSounds.CLEAVER_CHOP   = ModSounds.CLEAVER_CHOP.get();
         CommonSounds.ROASTER_SINGE  = ModSounds.ROASTER_SINGE.get();
         CommonSounds.ROASTER_SIZZLE = ModSounds.ROASTER_SIZZLE.get();
@@ -88,6 +89,10 @@ public class ButchersDelightRechopped {
             event.accept(ModBlocks.ROASTER);
             CarcassRegistry.getAll().forEach(event::accept);
             event.accept(ModItems.SHEEP_HEAD);
+            event.accept(ModItems.COW_HEAD);
+            event.accept(ModItems.PIG_HEAD);
+            event.accept(ModItems.GOAT_HEAD);
+            event.accept(ModItems.LLAMA_HEAD);
         }
     }
 
@@ -102,6 +107,40 @@ public class ButchersDelightRechopped {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
+            event.enqueueWork(
+                    () -> {
+                        ItemProperties.register(
+                                ModItems.RABBIT_CARCASS.get(),
+                                new ResourceLocation(ButchersConstants.MODID, "variant"),
+                                (stack, level, entity, seed) -> {
+                                    CompoundTag bst = stack.getTagElement("BlockStateTag");
+                                    if (bst != null &&  bst.getString(AbstractCarcassBlock.STAGE.getName()).equals(ProcessingStage.SKINNED.getSerializedName())) {
+                                        return 6f;
+                                    }
+                                    return switch (CarcassBlockItem.getCarcassData(stack).getString(RabbitCarcassBlock.VARIANT_KEY)) {
+                                        case "white" -> 1f;
+                                        case "black" -> 2f;
+                                        case "white_splotched" -> 3f;
+                                        case "salt" -> 5f;
+                                        case "gold" -> 4f;
+                                        default -> 0f;
+                                    };
+                                }
+                        );
+
+                        ItemProperties.register(
+                                ModItems.CHICKEN_CARCASS.get(),
+                                new ResourceLocation(ButchersConstants.MODID, "variant"),
+                                (stack, level, entity, seed) -> {
+                                    CompoundTag bst = stack.getTagElement("BlockStateTag");
+                                    if (bst != null &&  bst.getString(AbstractCarcassBlock.STAGE.getName()).equals(ProcessingStage.SHEARED.getSerializedName())) {
+                                        return 1f;
+                                    }
+                                    return 0f;
+                                }
+                        );
+                    }
+            );
         }
 
         @SubscribeEvent
@@ -115,8 +154,24 @@ public class ButchersDelightRechopped {
                     RoasterBlockEntityRenderer::new
             );
             event.registerBlockEntityRenderer(
-                    ModBlocks.SHEEP_HEAD_BLOCK_ENTITY.get(),
+                    ModBlocks.SHEEP_HEAD.blockEntity().get(),
                     SheepHeadBlockEntityRenderer::new
+            );
+            event.registerBlockEntityRenderer(
+                    ModBlocks.COW_HEAD.blockEntity().get(),
+                    CowHeadBlockEntityRenderer::new
+            );
+            event.registerBlockEntityRenderer(
+                    ModBlocks.PIG_HEAD.blockEntity().get(),
+                    PigHeadBlockEntityRenderer::new
+            );
+            event.registerBlockEntityRenderer(
+                    ModBlocks.GOAT_HEAD.blockEntity().get(),
+                    GoatHeadBlockEntityRenderer::new
+            );
+            event.registerBlockEntityRenderer(
+                    ModBlocks.LLAMA_HEAD.blockEntity().get(),
+                    LlamaHeadBlockEntityRenderer::new
             );
         }
     }

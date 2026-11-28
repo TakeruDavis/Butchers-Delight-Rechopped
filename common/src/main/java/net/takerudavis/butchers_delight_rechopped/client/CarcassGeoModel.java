@@ -5,6 +5,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.GeckoLibException;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
@@ -33,6 +34,10 @@ public abstract class CarcassGeoModel<T extends GeoAnimatable> extends GeoModel<
     @Override
     public ResourceLocation getModelResource(T animatable) {
         return new ResourceLocation(ButchersConstants.MODID, "geo/carcass/" + getGeoId(animatable) + ".geo.json");
+    }
+
+    public @Nullable ResourceLocation getOverlayResource(T animatable) {
+        return null;
     }
 
     @Override

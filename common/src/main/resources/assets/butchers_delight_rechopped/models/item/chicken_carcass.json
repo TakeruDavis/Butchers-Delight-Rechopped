@@ -1,3 +1,9 @@
 {
-  "parent": "butchers_delight_rechopped:block/carcass/chicken"
+  "parent": "butchers_delight_rechopped:block/carcass/chicken",
+  "overrides": [
+    {
+      "predicate": { "butchers_delight_rechopped:variant": 1 },
+      "model": "butchers_delight_rechopped:block/carcass/chicken_plucked"
+    }
+  ]
 }
