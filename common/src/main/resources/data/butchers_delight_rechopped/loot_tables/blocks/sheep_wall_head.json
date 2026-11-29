@@ -15,8 +15,8 @@
               "ops": [
                 {
                   "op": "replace",
-                  "source": "SkullOwner",
-                  "target": "SkullOwner"
+                  "source": "WoolColor",
+                  "target": "BlockEntityTag.WoolColor"
                 }
               ]
             }

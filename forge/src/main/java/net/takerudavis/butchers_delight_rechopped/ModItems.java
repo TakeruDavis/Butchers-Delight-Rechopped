@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
@@ -16,6 +17,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassItemRenderer;
 import net.takerudavis.butchers_delight_rechopped.item.*;
@@ -107,7 +109,7 @@ public class ModItems {
             ButchersConstants.LLAMA_HEAD_ID, ModBlocks.LLAMA_HEAD
     );
 
-    public static <E extends SkullBlockEntity> RegistryObject<StandingAndWallBlockItem> registerHeadItem(String id, ModBlocks.HeadRegistration<E> head) {
+    public static <E extends AbstractHeadBlockEntity> RegistryObject<StandingAndWallBlockItem> registerHeadItem(String id, ModBlocks.HeadRegistration<E> head) {
         return ITEMS.register(
                 id, () -> new StandingAndWallBlockItem(
                         head.standing().get(), head.wall().get(),
@@ -140,6 +142,8 @@ public class ModItems {
                                             pose.translate(0.5, 0, 0.5);
                                             pose.mulPose(Axis.YP.rotationDegrees(180));
                                             pose.translate(-0.5, 0, -0.5);
+                                            CompoundTag bet = BlockItem.getBlockEntityData(stack);
+                                            be.load(bet != null ? bet : new CompoundTag());
                                             mc.getBlockEntityRenderDispatcher().renderItem(be, pose, buffer, light, overlay);
                                         }
                                     };

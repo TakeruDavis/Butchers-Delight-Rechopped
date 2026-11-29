@@ -13,7 +13,6 @@ import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
@@ -26,7 +25,6 @@ import net.takerudavis.butchers_delight_rechopped.client.carcass.SheepWoolRender
 import net.takerudavis.butchers_delight_rechopped.client.carcass.SheepWoolRoasterRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.block.entity.head.SheepHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
@@ -81,8 +79,12 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
                 new ResourceLocation(ButchersConstants.MODID, ButchersConstants.SHEEP_HEAD_ID)
         );
         ItemStack stack = new ItemStack(head);
-        stack.getOrCreateTag().put("SkullOwner",
-                NbtUtils.writeGameProfile(new CompoundTag(), SheepHeadBlockEntity.KOLISH_PROFILE));
+
+        if (carcassData.contains(WOOL_COLOR_KEY)) {
+            stack.getOrCreateTagElement("BlockEntityTag")
+                    .putInt(WOOL_COLOR_KEY, carcassData.getInt(WOOL_COLOR_KEY));
+        }
+
         return List.of(stack);
     }
 

@@ -15,11 +15,6 @@
               "ops": [
                 {
                   "op": "replace",
-                  "source": "SkullOwner",
-                  "target": "SkullOwner"
-                },
-                {
-                  "op": "replace",
                   "source": "LeftHorn",
                   "target": "BlockEntityTag.LeftHorn"
                 },

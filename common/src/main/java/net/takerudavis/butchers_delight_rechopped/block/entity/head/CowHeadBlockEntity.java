@@ -1,29 +1,14 @@
 package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 
-import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.Property;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.UUID;
+import java.util.List;
 
-public class CowHeadBlockEntity extends SkullBlockEntity {
-
-    // Kolish's skin — placeholder texture for the sheep head drop
-    public static final String KOLISH_TEXTURE =
-            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1" +
-                    "cmUvZTA2OGQzMzJhYWJlOWI4Nzc0MGIzZmFkZjU1NzI0NTJiZWY2NzlmN2FhNTdlOGVjMWUwMTc2Nzg5NzFh" +
-                    "ZTgwNyJ9fX0=";
-
-    public static final GameProfile KOLISH_PROFILE;
-    static {
-        KOLISH_PROFILE = new GameProfile(UUID.nameUUIDFromBytes("Kolish".getBytes()), "Kolish");
-        KOLISH_PROFILE.getProperties().put("textures", new Property("textures", KOLISH_TEXTURE));
-    }
+public class CowHeadBlockEntity extends AbstractHeadBlockEntity {
 
     public static BlockEntityType<CowHeadBlockEntity> TYPE;
 
@@ -37,8 +22,30 @@ public class CowHeadBlockEntity extends SkullBlockEntity {
     }
 
     @Override
+    public String getHeadId() {
+        return "cow";
+    }
+
+    @Override
+    public ResourceLocation getTexture() {
+        return new ResourceLocation("minecraft", "textures/entity/cow/cow.png");
+    }
+
+    @Override
     public @Nullable ResourceLocation getNoteBlockSound() {
         return new ResourceLocation("minecraft", "entity.cow.ambient");
     }
+
+    @Override
+    public List<String> getToggleableBones() {
+        return List.of("horn_left", "horn_right");
+    }
+
+    @Override
+    public List<String> getHiddenBones() {
+        return List.of();
+    }
+
+    public float getWallOffset() { return 1f; }
 
 }

@@ -1,31 +1,21 @@
 package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 
-import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.Property;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.UUID;
+import java.util.List;
 
-public class SheepHeadBlockEntity extends SkullBlockEntity {
-
-    // Kolish's skin — placeholder texture for the sheep head drop
-    public static final String KOLISH_TEXTURE =
-            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1" +
-                    "cmUvZTA2OGQzMzJhYWJlOWI4Nzc0MGIzZmFkZjU1NzI0NTJiZWY2NzlmN2FhNTdlOGVjMWUwMTc2Nzg5NzFh" +
-                    "ZTgwNyJ9fX0=";
-
-    public static final GameProfile KOLISH_PROFILE;
-    static {
-        KOLISH_PROFILE = new GameProfile(UUID.nameUUIDFromBytes("Kolish".getBytes()), "Kolish");
-        KOLISH_PROFILE.getProperties().put("textures", new Property("textures", KOLISH_TEXTURE));
-    }
+public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
 
     public static BlockEntityType<SheepHeadBlockEntity> TYPE;
+
+    private int woolColor = DyeColor.WHITE.getId();
 
     public SheepHeadBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(blockPos, blockState);
@@ -37,8 +27,46 @@ public class SheepHeadBlockEntity extends SkullBlockEntity {
     }
 
     @Override
+    protected void saveAdditional(CompoundTag compoundTag) {
+        super.saveAdditional(compoundTag);
+        compoundTag.putInt(SheepCarcassBlock.WOOL_COLOR_KEY, woolColor);
+    }
+
+    @Override
+    public void load(CompoundTag compoundTag) {
+        super.load(compoundTag);
+
+        woolColor = compoundTag.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
+                ? compoundTag.getInt(SheepCarcassBlock.WOOL_COLOR_KEY)
+                : DyeColor.WHITE.getId();
+    }
+
+    @Override
+    public String getHeadId() {
+        return "sheep";
+    }
+
+    @Override
+    public ResourceLocation getTexture() {
+        return new ResourceLocation("minecraft", "textures/entity/sheep/sheep.png");
+    }
+
+    @Override
     public @Nullable ResourceLocation getNoteBlockSound() {
         return new ResourceLocation("minecraft", "entity.sheep.ambient");
     }
 
+    public DyeColor getWoolColor() {
+        return DyeColor.byId(woolColor);
+    }
+
+    @Override
+    public List<String> getToggleableBones() {
+        return List.of("wool_head");
+    }
+
+    @Override
+    public List<String> getHiddenBones() {
+        return getToggleableBones();
+    }
 }

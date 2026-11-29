@@ -1,33 +1,18 @@
 package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 
-import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.Property;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.NoteBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.UUID;
+import java.util.List;
 
-public class GoatHeadBlockEntity extends SkullBlockEntity {
-
-    // Kolish's skin — placeholder texture for the sheep head drop
-    public static final String KOLISH_TEXTURE =
-            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1" +
-                    "cmUvZTA2OGQzMzJhYWJlOWI4Nzc0MGIzZmFkZjU1NzI0NTJiZWY2NzlmN2FhNTdlOGVjMWUwMTc2Nzg5NzFh" +
-                    "ZTgwNyJ9fX0=";
-
-    public static final GameProfile KOLISH_PROFILE;
-    static {
-        KOLISH_PROFILE = new GameProfile(UUID.nameUUIDFromBytes("Kolish".getBytes()), "Kolish");
-        KOLISH_PROFILE.getProperties().put("textures", new Property("textures", KOLISH_TEXTURE));
-    }
+public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
 
     private static final int SCREAM_NOTE = 24;
 
@@ -61,6 +46,16 @@ public class GoatHeadBlockEntity extends SkullBlockEntity {
     }
 
     @Override
+    public String getHeadId() {
+        return "goat";
+    }
+
+    @Override
+    public ResourceLocation getTexture() {
+        return new ResourceLocation("minecraft", "textures/entity/goat/goat.png");
+    }
+
+    @Override
     public @Nullable ResourceLocation getNoteBlockSound() {
         boolean screaming = false;
         Level level = this.getLevel();
@@ -79,6 +74,28 @@ public class GoatHeadBlockEntity extends SkullBlockEntity {
 
     public CompoundTag getHornData() {
         return hornData;
+    }
+
+    @Override
+    public @Nullable float getWallTilt() {
+        return 35f;
+    }
+
+    public float getWallOffset() {
+        return 3f;
+    }
+
+    @Override
+    public List<String> getToggleableBones() {
+        return List.of("horn_left", "horn_right");
+    }
+
+    @Override
+    public List<String> getHiddenBones() {
+        List<String> hiddenBones = super.getHiddenBones();
+        if (!hornData.getBoolean(GoatCarcassBlock.LEFT_HORN_KEY)) hiddenBones.add("horn_left");
+        if (!hornData.getBoolean(GoatCarcassBlock.RIGHT_HORN_KEY)) hiddenBones.add("horn_right");
+        return hiddenBones;
     }
 
 }

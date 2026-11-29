@@ -3,7 +3,6 @@ package net.takerudavis.butchers_delight_rechopped.block.carcass;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Cow;
@@ -15,7 +14,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.block.entity.head.CowHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import org.jetbrains.annotations.Nullable;
 
@@ -58,9 +56,7 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
                 new ResourceLocation(ButchersConstants.MODID, ButchersConstants.COW_HEAD_ID)
         );
         ItemStack stack = new ItemStack(head);
-        stack.getOrCreateTag().put("SkullOwner",
-                NbtUtils.writeGameProfile(new CompoundTag(), CowHeadBlockEntity.KOLISH_PROFILE));
-        return List.of(stack);
+       return List.of(stack);
     }
 
     @Override

@@ -3,7 +3,6 @@ package net.takerudavis.butchers_delight_rechopped.block.carcass;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.block.entity.head.GoatHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
 import org.jetbrains.annotations.Nullable;
@@ -67,9 +65,6 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
                 new ResourceLocation(ButchersConstants.MODID, ButchersConstants.GOAT_HEAD_ID)
         );
         ItemStack stack = new ItemStack(head);
-        stack.getOrCreateTag().put("SkullOwner",
-                NbtUtils.writeGameProfile(new CompoundTag(), GoatHeadBlockEntity.KOLISH_PROFILE));
-
         CompoundTag beTag = stack.getOrCreateTagElement("BlockEntityTag");
         beTag.putBoolean(LEFT_HORN_KEY, carcassData.getBoolean(LEFT_HORN_KEY));
         beTag.putBoolean(RIGHT_HORN_KEY, carcassData.getBoolean(RIGHT_HORN_KEY));

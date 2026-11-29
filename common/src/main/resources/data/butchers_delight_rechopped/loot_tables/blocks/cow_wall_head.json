@@ -8,19 +8,7 @@
         {
           "type": "minecraft:item",
           "name": "butchers_delight_rechopped:cow_head",
-          "functions": [
-            {
-              "function": "minecraft:copy_nbt",
-              "source": "block_entity",
-              "ops": [
-                {
-                  "op": "replace",
-                  "source": "SkullOwner",
-                  "target": "SkullOwner"
-                }
-              ]
-            }
-          ]
+          "functions": []
         }
       ],
       "conditions": [

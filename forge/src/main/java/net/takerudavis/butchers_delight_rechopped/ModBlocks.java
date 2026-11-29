@@ -4,7 +4,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -19,6 +18,8 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.head.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Function;
 
 public class ModBlocks {
@@ -40,6 +41,8 @@ public class ModBlocks {
             LlamaHeadBlockEntity.TYPE = LLAMA_HEAD.blockEntity().get();
         });
     }
+
+    public static final List<HeadRegistration<? extends AbstractHeadBlockEntity>> HEADS = new ArrayList<>();
 
     public static final RegistryObject<HookBlock> HOOK_BLOCK = BLOCKS.register(
             ButchersConstants.HOOK_ID,
@@ -147,13 +150,13 @@ public class ModBlocks {
                 .instrument(NoteBlockInstrument.CUSTOM_HEAD);
     }
 
-    public record HeadRegistration<E extends SkullBlockEntity>(
+    public record HeadRegistration<E extends AbstractHeadBlockEntity>(
             RegistryObject<Block> standing,
             RegistryObject<Block> wall,
             RegistryObject<BlockEntityType<E>> blockEntity,
             BlockEntityType.BlockEntitySupplier<E> factory) {}
 
-    public static <E extends SkullBlockEntity> HeadRegistration<E> registerHead(
+    public static <E extends AbstractHeadBlockEntity> HeadRegistration<E> registerHead(
             String id, String wallId,
             Function<BlockBehaviour.Properties, ? extends Block> standingFactory,
             Function<BlockBehaviour.Properties, ? extends Block> wallFactory,
@@ -162,15 +165,18 @@ public class ModBlocks {
         RegistryObject<Block> standing = BLOCKS.register(id, () -> standingFactory.apply(headProperties()));
         RegistryObject<Block> wall = BLOCKS.register(wallId, () -> wallFactory.apply(headProperties()));
 
-        return new HeadRegistration<>(
+        HeadRegistration<E> headRegistration = new HeadRegistration<>(
                 standing,
                 wall,
                 BLOCK_ENTITIES.register(
                         id,
-                        () -> BlockEntityType.Builder.of(beFactory, standing.get(),  wall.get()).build(null)
+                        () -> BlockEntityType.Builder.of(beFactory, standing.get(), wall.get()).build(null)
                 ),
                 beFactory
         );
+        HEADS.add(headRegistration);
+
+        return headRegistration;
     }
 
 }

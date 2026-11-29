@@ -16,18 +16,22 @@ public class SheepCarcassBlockItem extends CarcassBlockItem {
         super(block, properties);
     }
 
-    @Override
-    protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
-        if (!carcassData.contains(SheepCarcassBlock.WOOL_COLOR_KEY)) return;
-        DyeColor color = DyeColor.byId(carcassData.getInt(SheepCarcassBlock.WOOL_COLOR_KEY));
+    public static Component woolLine(DyeColor color) {
         float[] diffuse = color.getTextureDiffuseColors();
         int r = (int) (diffuse[0] * 255);
         int g = (int) (diffuse[1] * 255);
         int b = (int) (diffuse[2] * 255);
         int rgb = (r << 16) | (g << 8) | b;
-        tooltip.add(Component.translatable("item.butchers_delight_rechopped.sheep_carcass.wool_color",
+        return Component.translatable("item.butchers_delight_rechopped.sheep_carcass.wool_color",
                         Component.translatable("color.minecraft." + color.getName()))
-                .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(rgb))));
+                .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(rgb)));
+    }
+
+    @Override
+    protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
+        if (!carcassData.contains(SheepCarcassBlock.WOOL_COLOR_KEY)) return;
+        DyeColor color = DyeColor.byId(carcassData.getInt(SheepCarcassBlock.WOOL_COLOR_KEY));
+        tooltip.add(woolLine(color));
     }
 
     @Override

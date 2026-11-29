@@ -3,7 +3,6 @@ package net.takerudavis.butchers_delight_rechopped.block.carcass;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Pig;
@@ -15,7 +14,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.block.entity.head.PigHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import org.jetbrains.annotations.Nullable;
 
@@ -58,8 +56,6 @@ public class PigCarcassBlock extends AbstractHookableCarcassBlock implements IRo
                 new ResourceLocation(ButchersConstants.MODID, ButchersConstants.PIG_HEAD_ID)
         );
         ItemStack stack = new ItemStack(head);
-        stack.getOrCreateTag().put("SkullOwner",
-                NbtUtils.writeGameProfile(new CompoundTag(), PigHeadBlockEntity.KOLISH_PROFILE));
         return List.of(stack);
     }
 

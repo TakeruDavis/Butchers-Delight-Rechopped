@@ -14,16 +14,19 @@ public class LlamaCarcassBlockItem extends CarcassBlockItem {
         super(block, properties);
     }
 
+    public static Component variantLine(String variant) {
+        return Component.translatable("tooltip.butchers_delight_rechopped.variant",
+                        Component.translatable("tooltip.butchers_delight_rechopped.variant.llama." + variant))
+                .withStyle(style -> style.withColor(TextColor.fromRgb(
+                        LlamaCarcassBlock.variantToColor(variant).getTextColor())));
+    }
+
     @Override
     protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
         if (!carcassData.contains(LlamaCarcassBlock.VARIANT_KEY)) return;
 
         String variant = carcassData.getString(LlamaCarcassBlock.VARIANT_KEY);
-        tooltip.add(Component.translatable("tooltip.butchers_delight_rechopped.variant",
-                        Component.translatable("tooltip.butchers_delight_rechopped.variant.llama." + variant))
-                .withStyle(style -> style.withColor(TextColor.fromRgb(
-                        LlamaCarcassBlock.variantToColor(variant).getTextColor())))
-        );
+        tooltip.add(variantLine(variant));
     }
 
     @Override

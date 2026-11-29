@@ -156,26 +156,12 @@ public class ButchersDelightRechopped {
                     ModBlocks.ROASTER_BLOCK_ENTITY.get(),
                     RoasterBlockEntityRenderer::new
             );
-            event.registerBlockEntityRenderer(
-                    ModBlocks.SHEEP_HEAD.blockEntity().get(),
-                    SheepHeadBlockEntityRenderer::new
-            );
-            event.registerBlockEntityRenderer(
-                    ModBlocks.COW_HEAD.blockEntity().get(),
-                    CowHeadBlockEntityRenderer::new
-            );
-            event.registerBlockEntityRenderer(
-                    ModBlocks.PIG_HEAD.blockEntity().get(),
-                    PigHeadBlockEntityRenderer::new
-            );
-            event.registerBlockEntityRenderer(
-                    ModBlocks.GOAT_HEAD.blockEntity().get(),
-                    GoatHeadBlockEntityRenderer::new
-            );
-            event.registerBlockEntityRenderer(
-                    ModBlocks.LLAMA_HEAD.blockEntity().get(),
-                    LlamaHeadBlockEntityRenderer::new
-            );
+            for (ModBlocks.HeadRegistration<? extends AbstractHeadBlockEntity> head : ModBlocks.HEADS) {
+                event.registerBlockEntityRenderer(
+                        head.blockEntity().get(),
+                        HeadBlockEntityRenderer::new
+                );
+            }
         }
     }
 }

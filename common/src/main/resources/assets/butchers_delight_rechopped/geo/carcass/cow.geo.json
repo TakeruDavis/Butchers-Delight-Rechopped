@@ -305,7 +305,18 @@
 								0,
 								0
 							]
-						},
+						}
+					]
+				},
+				{
+					"name": "horn_right",
+					"parent": "head",
+					"pivot": [
+						7.47,
+						6,
+						-8
+					],
+					"cubes": [
 						{
 							"origin": [
 								2.47,
@@ -331,7 +342,18 @@
 								22,
 								0
 							]
-						},
+						}
+					]
+				},
+				{
+					"name": "horn_left",
+					"parent": "head",
+					"pivot": [
+						7.47,
+						6,
+						-8
+					],
+					"cubes": [
 						{
 							"origin": [
 								11.47,

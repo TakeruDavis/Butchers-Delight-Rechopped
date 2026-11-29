@@ -3,7 +3,6 @@ package net.takerudavis.butchers_delight_rechopped.block.carcass;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,7 +19,6 @@ import net.takerudavis.butchers_delight_rechopped.block.IRoastableCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.MeatState;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.block.entity.head.LlamaHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import org.jetbrains.annotations.Nullable;
 
@@ -67,8 +65,12 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
                 new ResourceLocation(ButchersConstants.MODID, ButchersConstants.LLAMA_HEAD_ID)
         );
         ItemStack stack = new ItemStack(head);
-        stack.getOrCreateTag().put("SkullOwner",
-                NbtUtils.writeGameProfile(new CompoundTag(), LlamaHeadBlockEntity.KOLISH_PROFILE));
+
+        if (carcassData.contains(VARIANT_KEY)) {
+            stack.getOrCreateTagElement("BlockEntityTag")
+                    .putString(VARIANT_KEY, carcassData.getString(VARIANT_KEY));
+        }
+
         return List.of(stack);
     }
 
