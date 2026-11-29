@@ -5,6 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -85,4 +86,25 @@ public class RabbitCarcassBlock extends AbstractCarcassBlock {
         evaluateLootTable(lootTable("process_basic"), level, pos, player, null, state);
         level.removeBlock(pos, false);
     }
+
+    @Override
+    public void onSkinned(CompoundTag carcassData) {
+        carcassData.remove(VARIANT_KEY);
+    }
+
+    @Override
+    public BlockState getSkinnedState(BlockState state) {
+        return super.getSkinnedState(state).setValue(VARIANT, Rabbit.Variant.BROWN);
+    }
+
+    public static DyeColor variantToColor(String variant) {
+        return switch (variant) {
+            case "brown" -> DyeColor.BROWN;
+            case "black" -> DyeColor.GRAY;
+            case "salt" -> DyeColor.LIGHT_GRAY;
+            case "gold" -> DyeColor.YELLOW;
+            default -> DyeColor.WHITE;
+        };
+    }
+
 }

@@ -1,6 +1,6 @@
 {
   "textures": {
-    "particle": "butchers_delight_rechopped:block/carcass/pig/base"
+    "particle": "minecraft:block/pink_wool"
   },
   "elements": [
     {

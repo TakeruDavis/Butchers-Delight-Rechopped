@@ -184,12 +184,6 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     }
 
     @Override
-    public String getTextureName(BlockState state) {
-        return state.getValue(AbstractCarcassBlock.MEAT) == MeatState.COOKED
-                ? "cooked" : "base";
-    }
-
-    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
             InteractionResult result = tryDehorn(level, pos, state, player, hand, be, be.getCarcassData());

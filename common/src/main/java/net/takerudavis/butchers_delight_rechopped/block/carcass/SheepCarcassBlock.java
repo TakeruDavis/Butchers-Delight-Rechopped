@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -171,6 +172,19 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
+    public List<ItemStack> getSkinningDrops(BlockState state, CompoundTag carcassData, RandomSource random) {
+        if (state.getValue(STAGE) == ProcessingStage.INTACT) {
+            return getShearDrops(carcassData, random); //temporary, until we start dropping furred hides
+        }
+        return List.of();
+    }
+
+    @Override
+    public void onSkinned(CompoundTag carcassData) {
+        carcassData.remove(WOOL_COLOR_KEY);
+    }
+
+    @Override
     public List<String> getToggleableBones() {
         List<String> bones = new ArrayList<>(List.of("spine", "head", "body"));
         getLimbs().forEach(l -> bones.add(l.boneId()));
@@ -201,12 +215,6 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         }
 
         return hiddenBones;
-    }
-
-    @Override
-    public String getTextureName(BlockState state) {
-        return state.getValue(AbstractCarcassBlock.MEAT) == MeatState.COOKED
-                ? "skinned" : "base"; // Temporary until we have proper cooked textures
     }
 
     @Override

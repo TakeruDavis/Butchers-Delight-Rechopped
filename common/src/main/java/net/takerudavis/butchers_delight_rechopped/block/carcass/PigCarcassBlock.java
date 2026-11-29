@@ -10,7 +10,6 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,11 +36,6 @@ public class PigCarcassBlock extends AbstractHookableCarcassBlock implements IRo
                 new LimbDefinition("leg2", "tooltip.butchers_delight_rechopped.pig_carcass.limb.leg2"),
                 new LimbDefinition("leg3", "tooltip.butchers_delight_rechopped.pig_carcass.limb.leg3")
         );
-    }
-
-    @Override
-    public boolean keepsDrop(ItemStack stack) {
-        return stack.is(Items.SADDLE);
     }
 
     @Override
@@ -136,12 +130,6 @@ public class PigCarcassBlock extends AbstractHookableCarcassBlock implements IRo
         }
 
         return hiddenBones;
-    }
-
-    @Override
-    public String getTextureName(BlockState state) {
-        return state.getValue(AbstractCarcassBlock.MEAT) == MeatState.COOKED
-                ? "cooked" : "base";
     }
 
 }

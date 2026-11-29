@@ -3,10 +3,12 @@ package net.takerudavis.butchers_delight_rechopped.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,6 +41,7 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntit
 import net.takerudavis.butchers_delight_rechopped.client.CarcassGeoModel;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
+import net.takerudavis.butchers_delight_rechopped.common.ModTags;
 import net.takerudavis.butchers_delight_rechopped.item.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
 import org.jetbrains.annotations.NotNull;
@@ -129,10 +132,13 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         return true;
     }
 
-//    @Override
-//    public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
-//        return true;
-//    }
+    public static void hint(Player player, String key) {
+        player.displayClientMessage(Component.translatable("message.butchers_delight_rechopped." + key), true);
+    }
+
+    public String getShearHint() {
+        return "shear_first";
+    }
 
     @Override
     public float getShadeBrightness(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
@@ -146,10 +152,6 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         if (fromPos.equals(pos.below()) && !canSurvive(state, level, pos)) {
             dropAsItem(level, pos, state);
         }
-    }
-
-    public boolean keepsDrop(ItemStack stack) {
-        return false;
     }
 
     protected void dropAsItem(Level level, BlockPos pos, BlockState state) {
@@ -192,6 +194,12 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
     }
 
     public String getTextureName(BlockState state) {
+        if (state.getValue(MEAT) == MeatState.COOKED)
+            return "cooked";
+
+        if (state.getValue(STAGE).compareTo(ProcessingStage.SKINNED) >= 0)
+            return "skinned";
+
         return "base";
     }
 
@@ -229,6 +237,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
                 return InteractionResult.sidedSuccess(level.isClientSide());
             } else {
                 if (getShearStage() != null && state.getValue(STAGE) == ProcessingStage.INTACT) {
+                    if (!level.isClientSide()) hint(player, getShearHint());
                     return InteractionResult.sidedSuccess(level.isClientSide());
                 }
                 if (!level.isClientSide()) {
@@ -240,13 +249,29 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
             }
         }
 
-        if (heldItem.isEmpty()) {
-            if (!level.isClientSide()) {
-                ItemStack drop = getCloneItemStack(level, pos, state);
-                level.removeBlock(pos, false);
-                player.getInventory().add(drop);
+        if (heldItem.is(ModTags.SKINNING_TOOLS)) {
+            if (isSkinnable() && state.getValue(STAGE).compareTo(ProcessingStage.SKINNED) < 0) {
+                if (isBeheadable() && !state.getValue(BEHEADED)) {
+                    if (!level.isClientSide()) hint(player, "behead_first");
+                    return InteractionResult.FAIL;
+                }
+                if (!level.isClientSide()) {
+                    level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 0.5f);
+                    level.setBlock(pos, getSkinnedState(state), Block.UPDATE_ALL);
+
+                    CompoundTag carcassData = level.getBlockEntity(pos) instanceof CarcassBlockEntity be
+                            ? be.getCarcassData() : new CompoundTag();
+                    for (ItemStack drop : getSkinningDrops(state, carcassData, level.random)) {
+                        Block.popResource(level, pos, drop);
+                    }
+                    evaluateLootTable(lootTable("skin"), level, pos, player, heldItem, state);
+                    onSkinned(carcassData);
+                    if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) be.setChanged();
+                    heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+                }
+
+                return InteractionResult.sidedSuccess(level.isClientSide());
             }
-            return InteractionResult.sidedSuccess(level.isClientSide());
         }
 
         ProcessingStage shearStage = getShearStage();
@@ -265,8 +290,31 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
 
+        if (heldItem.isEmpty() && hand == InteractionHand.MAIN_HAND) {
+            if (!level.isClientSide()) {
+                ItemStack drop = getCloneItemStack(level, pos, state);
+                level.removeBlock(pos, false);
+                player.getInventory().add(drop);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide());
+        }
+
         return InteractionResult.PASS;
     }
+
+    public boolean isSkinnable() {
+        return true;
+    }
+
+    public List<ItemStack> getSkinningDrops(BlockState state, CompoundTag carcassData, RandomSource random) {
+        return List.of();
+    }
+
+    public BlockState getSkinnedState(BlockState state) {
+        return state.setValue(STAGE, ProcessingStage.SKINNED);
+    }
+
+    public void onSkinned(CompoundTag carcassData) { }
 
     public boolean isBeheadable() {
         return true;

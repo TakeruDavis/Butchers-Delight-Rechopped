@@ -103,6 +103,7 @@ public class RoasterBlock extends BaseEntityBlock {
 
                 if (acb.getShearStage() != null
                         && ProcessingStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName()))) {
+                    AbstractCarcassBlock.hint(player, acb.getShearHint());
                     return InteractionResult.SUCCESS;
                 }
                 BlockState carcassState = AbstractCarcassBlock.applyBlockStateTag(acb.defaultBlockState(), bst);
@@ -145,8 +146,10 @@ public class RoasterBlock extends BaseEntityBlock {
                 // TODO: play retrieval sound
                 return InteractionResult.SUCCESS;
             }
-        } else if (held.getItem() instanceof BlockItem bi && bi.getBlock() instanceof IRoastableCarcassBlock) {
+        } else if (held.getItem() instanceof BlockItem bi && bi.getBlock() instanceof IRoastableCarcassBlock roastable) {
             CompoundTag bst = held.getTagElement("BlockStateTag");
+            BlockState carcassState = AbstractCarcassBlock.applyBlockStateTag(bi.getBlock().defaultBlockState(), bst);
+            if (!roastable.canRoast(carcassState)) return InteractionResult.PASS;
             if (bst != null && ProcessingStage.DELIMBED.getSerializedName().equals(
                     bst.getString(AbstractCarcassBlock.STAGE.getName()))) return InteractionResult.PASS;
             be.setCarcass(held.copyWithCount(1));

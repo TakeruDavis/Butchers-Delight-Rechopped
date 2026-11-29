@@ -95,6 +95,13 @@ public class ModItems {
             ButchersConstants.GOAT_HEAD_ID, ModBlocks.GOAT_HEAD
     );
 
+    public static final RegistryObject<CarcassBlockItem> LLAMA_CARCASS = ITEMS.register(ButchersConstants.LLAMA_CARCASS_ID, () -> new LlamaCarcassBlockItem(ModBlocks.LLAMA_CARCASS.get(), new Item.Properties()) {
+        @Override
+        public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+            consumer.accept(newCarcassExtensions());
+        }
+    });
+
     public static final RegistryObject<StandingAndWallBlockItem> LLAMA_HEAD = registerHeadItem(
             ButchersConstants.LLAMA_HEAD_ID, ModBlocks.LLAMA_HEAD
     );

@@ -1,6 +1,6 @@
 {
   "textures": {
-    "particle": "butchers_delight_rechopped:block/carcass/goat/base"
+    "particle": "minecraft:block/white_wool"
   },
   "elements": [
     {

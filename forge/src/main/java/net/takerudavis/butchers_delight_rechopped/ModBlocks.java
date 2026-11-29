@@ -118,6 +118,12 @@ public class ModBlocks {
             GoatHeadBlockEntity::new
     );
 
+    public static final RegistryObject<LlamaCarcassBlock> LLAMA_CARCASS = registerCarcass(
+            BLOCKS.register(ButchersConstants.LLAMA_CARCASS_ID, () -> new LlamaCarcassBlock(BlockBehaviour.Properties.of().noOcclusion())), EntityType.LLAMA
+    );
+
+    static { registerCarcass(LLAMA_CARCASS, EntityType.TRADER_LLAMA); }
+
     public static final HeadRegistration<LlamaHeadBlockEntity> LLAMA_HEAD = registerHead(
             ButchersConstants.LLAMA_HEAD_ID,
             ButchersConstants.LLAMA_WALL_HEAD_ID,

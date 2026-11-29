@@ -29,8 +29,8 @@
 								"east": {"uv": [34, 14], "uv_size": [8, 16], "uv_rotation": 90},
 								"south": {"uv": [50, 8], "uv_size": [-8, 6], "uv_rotation": 270},
 								"west": {"uv": [48, 14], "uv_size": [8, 16], "uv_rotation": 270},
-								"up": {"uv": [34, 30], "uv_size": [-6, -16]},
-								"down": {"uv": [48, 30], "uv_size": [-6, -16], "uv_rotation": 180}
+								"up": {"uv": [62, 30], "uv_size": [-6, -16]},
+								"down": {"uv": [62, 30], "uv_size": [-6, -16], "uv_rotation": 180}
 							}
 						}
 					]

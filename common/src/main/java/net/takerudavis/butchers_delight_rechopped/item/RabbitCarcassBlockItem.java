@@ -1,8 +1,8 @@
 package net.takerudavis.butchers_delight_rechopped.item;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.level.block.Block;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.RabbitCarcassBlock;
 
@@ -21,7 +21,9 @@ public class RabbitCarcassBlockItem extends CarcassBlockItem {
         String variant = carcassData.getString(RabbitCarcassBlock.VARIANT_KEY);
         tooltip.add(Component.translatable("tooltip.butchers_delight_rechopped.variant",
                         Component.translatable("tooltip.butchers_delight_rechopped.variant.rabbit." + variant))
-                .withStyle(ChatFormatting.DARK_GRAY));
+                .withStyle(style -> style.withColor(TextColor.fromRgb(
+                        RabbitCarcassBlock.variantToColor(variant).getTextColor())))
+        );
     }
 
     @Override

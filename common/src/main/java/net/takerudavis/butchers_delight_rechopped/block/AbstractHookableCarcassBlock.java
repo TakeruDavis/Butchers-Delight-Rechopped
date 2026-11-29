@@ -77,6 +77,7 @@ abstract public class AbstractHookableCarcassBlock extends AbstractCarcassBlock 
         if (state.getValue(HOOKED) && heldItem.getItem() instanceof CleaverItem
                 && state.getValue(BEHEADED)) {
             if (getShearStage() != null && state.getValue(STAGE) == ProcessingStage.INTACT) {
+                if (!level.isClientSide()) hint(player, getShearHint());
                 return InteractionResult.sidedSuccess(level.isClientSide());
             }
             if (!level.isClientSide()) {

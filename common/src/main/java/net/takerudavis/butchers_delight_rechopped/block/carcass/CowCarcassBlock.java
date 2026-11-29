@@ -132,11 +132,4 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
         return hiddenBones;
     }
 
-    @Override
-    public String getTextureName(BlockState state) {
-        return state.getValue(AbstractCarcassBlock.MEAT) == MeatState.COOKED
-                ? "cooked" : "base";
-
-    }
-
 }

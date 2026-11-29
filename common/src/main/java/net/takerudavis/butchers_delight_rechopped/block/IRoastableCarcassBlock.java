@@ -22,4 +22,8 @@ public interface IRoastableCarcassBlock {
         return null;
     }
 
+    default boolean canRoast(BlockState carcassState) {
+        return true;
+    }
+
 }

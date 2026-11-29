@@ -47,6 +47,16 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
     }
 
     @Override
+    public boolean isSkinnable() {
+        return false;
+    }
+
+    @Override
+    public String getShearHint() {
+        return "pluck_first";
+    }
+
+    @Override
     public ProcessingStage getShearStage() {
         return ProcessingStage.SHEARED;
     }
