@@ -20,7 +20,7 @@ import net.takerudavis.butchers_delight_rechopped.block.IRoastableCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.MeatState;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.block.entity.LlamaHeadBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.block.entity.head.LlamaHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import org.jetbrains.annotations.Nullable;
 

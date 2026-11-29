@@ -26,10 +26,13 @@ import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.RabbitCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.*;
+import net.takerudavis.butchers_delight_rechopped.block.entity.head.*;
 import net.takerudavis.butchers_delight_rechopped.client.*;
+import net.takerudavis.butchers_delight_rechopped.client.carcass.*;
+import net.takerudavis.butchers_delight_rechopped.client.head.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
-import net.takerudavis.butchers_delight_rechopped.item.CarcassBlockItem;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.minecraft.client.renderer.item.ItemProperties;
 
 @Mod(ButchersConstants.MODID)

@@ -25,7 +25,7 @@ import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.IRoastableCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.MeatState;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
-import net.takerudavis.butchers_delight_rechopped.client.CarcassGeoModel;
+import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoBlockEntity;

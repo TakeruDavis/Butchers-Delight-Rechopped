@@ -13,7 +13,9 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.takerudavis.butchers_delight_rechopped.block.*;
+import net.takerudavis.butchers_delight_rechopped.block.head.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.*;
+import net.takerudavis.butchers_delight_rechopped.block.entity.head.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.*;
 

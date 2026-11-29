@@ -17,8 +17,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
-import net.takerudavis.butchers_delight_rechopped.client.CarcassItemRenderer;
+import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassItemRenderer;
 import net.takerudavis.butchers_delight_rechopped.item.*;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.*;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
