@@ -17,6 +17,8 @@ import java.util.List;
 
 public abstract class AbstractHeadBlockEntity extends SkullBlockEntity implements GeoBlockEntity {
 
+    private boolean worn;
+
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     protected AbstractHeadBlockEntity(BlockPos pos, BlockState state) {
@@ -35,6 +37,8 @@ public abstract class AbstractHeadBlockEntity extends SkullBlockEntity implement
         return cache;
     }
 
+    public float getNodAngle(float partialTick) { return 0f; }
+
     public float getWallTilt() { return 0f; }
 
     public float getWallOffset() { return 0f; }
@@ -49,6 +53,14 @@ public abstract class AbstractHeadBlockEntity extends SkullBlockEntity implement
             if (!data.isEmpty()) stack.addTagElement("BlockEntityTag", data);
         }
         return stack;
+    }
+
+    public void setWorn(boolean worn) {
+        this.worn = worn;
+    }
+
+    public boolean isWorn() {
+        return worn;
     }
 
 }

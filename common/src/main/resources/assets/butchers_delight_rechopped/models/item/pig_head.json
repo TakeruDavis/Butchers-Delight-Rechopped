@@ -1,3 +1,22 @@
 {
-  "parent": "minecraft:item/template_skull"
+  "parent": "minecraft:item/template_skull",
+  "display": {
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        7.2,
+        -1.0
+      ],
+      "scale": [
+        1.8,
+        1.8,
+        2.0
+      ]
+    }
+  }
 }

@@ -4,16 +4,24 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.horse.Llama;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.LlamaCarcassBlock;
 import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
 
     public static BlockEntityType<LlamaHeadBlockEntity> TYPE;
 
     private String variant = Llama.Variant.CREAMY.getSerializedName();
+
+    private static final RawAnimation BOB = RawAnimation.begin().thenLoop("bob");
+
+    private int bobTicks;
+
+    private long lastGameTime = -1;
 
     public LlamaHeadBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(blockPos, blockState);
@@ -59,10 +67,30 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
     }
 
     @Override
-    public @Nullable float getWallTilt() {
+    public float getWallTilt() {
         return 15f;
     }
 
     public float getWallOffset() { return 1.5f; }
+
+    @Override
+    public float getNodAngle(float partialTick) {
+        float t = getBobTime(partialTick);
+        return (float) (1 - Math.cos(t * Math.PI / 40)) / 2 * 12f;
+    }
+
+    public float getBobTime(float partialTick) {
+        Level level = getLevel();
+        if  (level == null) return bobTicks;
+
+        long now = level.getGameTime();
+        boolean powered = level.hasNeighborSignal(getBlockPos());
+
+        if (lastGameTime >= 0 && powered)
+            bobTicks += (int) Math.min(now - lastGameTime, 1);
+        lastGameTime = now;
+
+        return bobTicks + (powered ? partialTick : 0);
+    }
 
 }

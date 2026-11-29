@@ -25,7 +25,7 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
         super(renderer);
     }
 
-    record SheepWoolContext(boolean beheaded, float[] rgb) {}
+    public record SheepWoolContext(boolean beheaded, float[] rgb) {}
 
     @Nullable
     protected abstract SheepWoolContext getContext(T animatable);

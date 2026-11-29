@@ -144,6 +144,7 @@ public class ModItems {
                                             pose.translate(-0.5, 0, -0.5);
                                             CompoundTag bet = BlockItem.getBlockEntityData(stack);
                                             be.load(bet != null ? bet : new CompoundTag());
+                                            if (be instanceof AbstractHeadBlockEntity hbe) hbe.setWorn(ctx == ItemDisplayContext.HEAD);
                                             mc.getBlockEntityRenderDispatcher().renderItem(be, pose, buffer, light, overlay);
                                         }
                                     };

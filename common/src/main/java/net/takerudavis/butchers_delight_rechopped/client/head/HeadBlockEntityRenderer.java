@@ -15,6 +15,7 @@ public class HeadBlockEntityRenderer extends GeoBlockRenderer<AbstractHeadBlockE
 
     public HeadBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         super(new HeadGeoModel());
+        addRenderLayer(new SheepWoolHeadRenderLayer(this));
     }
 
     @Override

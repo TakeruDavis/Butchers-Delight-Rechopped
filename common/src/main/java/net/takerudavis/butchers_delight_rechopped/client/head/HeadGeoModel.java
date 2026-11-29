@@ -30,12 +30,16 @@ public class HeadGeoModel extends GeoModel<AbstractHeadBlockEntity> {
         for (String name : animatable.getToggleableBones()) {
             getBone(name).ifPresent(bone -> bone.setHidden(hidden.contains(name)));
         }
-        float wallTilt = animatable.getWallTilt();
 
-        getBone("root").ifPresent(bone -> bone.setRotX(
-                animatable.getBlockState().hasProperty(WallSkullBlock.FACING)
-                ? (float) Math.toRadians(-wallTilt)
-                : bone.getInitialSnapshot().getRotX()));
+        float wallTilt = animatable.getWallTilt();
+        float nod = animatable.getNodAngle(animationState.getPartialTick());
+
+        getBone("root").ifPresent(bone -> {
+            float base = animatable.getBlockState().hasProperty(WallSkullBlock.FACING)
+                    ? (float) Math.toRadians(-wallTilt)
+                    : bone.getInitialSnapshot().getRotX();
+            bone.setRotX(base - (float) Math.toRadians(nod));
+        });
     }
 
 }

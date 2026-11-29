@@ -77,7 +77,7 @@ public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
     }
 
     @Override
-    public @Nullable float getWallTilt() {
+    public float getWallTilt() {
         return 35f;
     }
 
@@ -87,7 +87,7 @@ public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public List<String> getToggleableBones() {
-        return List.of("horn_left", "horn_right");
+        return List.of("horn_left", "horn_right", "fur_beard", "jaw");
     }
 
     @Override
@@ -95,6 +95,10 @@ public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
         List<String> hiddenBones = super.getHiddenBones();
         if (!hornData.getBoolean(GoatCarcassBlock.LEFT_HORN_KEY)) hiddenBones.add("horn_left");
         if (!hornData.getBoolean(GoatCarcassBlock.RIGHT_HORN_KEY)) hiddenBones.add("horn_right");
+        if (isWorn()) {
+            hiddenBones.add("fur_beard");
+            hiddenBones.add("jaw");
+        }
         return hiddenBones;
     }
 

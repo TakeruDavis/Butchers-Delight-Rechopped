@@ -1,0 +1,18 @@
+package net.takerudavis.butchers_delight_rechopped.client.head;
+
+import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.block.entity.head.SheepHeadBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.client.carcass.AbstractSheepWoolRenderLayer;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.renderer.GeoRenderer;
+
+public class SheepWoolHeadRenderLayer extends AbstractSheepWoolRenderLayer<AbstractHeadBlockEntity> {
+    public SheepWoolHeadRenderLayer(GeoRenderer<AbstractHeadBlockEntity> renderer) { super(renderer); }
+
+    @Override
+    protected @Nullable AbstractSheepWoolRenderLayer.SheepWoolContext getContext(AbstractHeadBlockEntity animatable) {
+        if (!(animatable instanceof SheepHeadBlockEntity sheepHead)) return null;
+
+        return new SheepWoolContext(false, sheepHead.getWoolColor().getTextureDiffuseColors());
+    }
+}
