@@ -16,11 +16,13 @@
   "block.butchers_delight_rechopped.pig_head": "Pig Head",
   "block.butchers_delight_rechopped.goat_head": "Goat Head",
   "block.butchers_delight_rechopped.llama_head": "Llama Head",
+  "block.butchers_delight_rechopped.cow_skull": "Cow Skull",
 
 
   "subtitles.butchers_delight_rechopped.item.cleaver.chop": "Cleaver chops",
   "subtitles.butchers_delight_rechopped.block.roaster.singe": "Roaster singes",
   "subtitles.butchers_delight_rechopped.block.roaster.sizzle": "Roaster sizzles",
+  "subtitles.butchers_delight_rechopped.block.cow_skull.note": "Cow skull moans",
 
   "tooltip.butchers_delight_rechopped.stage.intact": "Intact",
   "tooltip.butchers_delight_rechopped.stage.sheared": "Sheared",

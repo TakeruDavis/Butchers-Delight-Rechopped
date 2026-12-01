@@ -18,6 +18,8 @@ public class ButchersConstants {
     public static final String COW_CARCASS_ID = "cow_carcass";
     public static final String COW_HEAD_ID = "cow_head";
     public static final String COW_WALL_HEAD_ID = "cow_wall_head";
+    public static final String COW_SKULL_ID = "cow_skull";
+    public static final String COW_WALL_SKULL_ID = "cow_wall_skull";
 
     public static final String PIG_CARCASS_ID = "pig_carcass";
     public static final String PIG_HEAD_ID = "pig_head";

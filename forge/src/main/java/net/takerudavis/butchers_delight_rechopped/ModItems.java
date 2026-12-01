@@ -76,6 +76,11 @@ public class ModItems {
             ButchersConstants.COW_HEAD_ID, ModBlocks.COW_HEAD
     );
 
+
+    public static final RegistryObject<StandingAndWallBlockItem> COW_SKULL = registerHeadItem(
+            ButchersConstants.COW_SKULL_ID, ModBlocks.COW_SKULL
+    );
+
     public static final RegistryObject<CarcassBlockItem> PIG_CARCASS = ITEMS.register(ButchersConstants.PIG_CARCASS_ID, () -> new CarcassBlockItem(ModBlocks.PIG_CARCASS.get(), new Item.Properties()) {
         @Override
         public void initializeClient(Consumer<IClientItemExtensions> consumer) {

@@ -10,5 +10,9 @@
   "block.roaster.sizzle": {
     "subtitle": "subtitles.butchers_delight_rechopped.block.roaster.sizzle",
     "sounds": [{ "name": "minecraft:block.fire.extinguish", "type": "event" }]
+  },
+  "block.cow_skull.note": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.cow_skull.note",
+    "sounds": [{ "name": "minecraft:entity.cow.ambient", "type": "event", "pitch": 0.55, "volume": 0.8 }]
   }
 }

@@ -93,6 +93,7 @@ public class ButchersDelightRechopped {
             CarcassRegistry.getAll().forEach(b-> event.accept(b.getCreativeStack()));
             event.accept(ModItems.SHEEP_HEAD);
             event.accept(ModItems.COW_HEAD);
+            event.accept(ModItems.COW_SKULL);
             event.accept(ModItems.PIG_HEAD);
             event.accept(ModItems.GOAT_HEAD);
             event.accept(ModItems.LLAMA_HEAD);
