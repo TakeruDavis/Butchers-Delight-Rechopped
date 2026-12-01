@@ -2,9 +2,12 @@ package net.takerudavis.butchers_delight_rechopped.client.carcass;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
@@ -25,7 +28,7 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
         super(renderer);
     }
 
-    public record SheepWoolContext(boolean beheaded, float[] rgb) {}
+    public record SheepWoolContext(boolean beheaded, float[] rgb, boolean rainbow, int offset) {}
 
     @Nullable
     protected abstract SheepWoolContext getContext(T animatable);
@@ -51,6 +54,11 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
         }
 
         float[] rgb = ctx.rgb();
+        if (ctx.rainbow()) {
+            Level level = Minecraft.getInstance().level;
+            long time = level != null ? level.getGameTime() : 0;
+            rgb = SheepCarcassBlockItem.rainbowTick((int) time, partialTick, ctx.offset());
+        }
         RenderType furRenderType = RenderType.entityCutoutNoCull(FUR_TEXTURE);
         getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, furRenderType,
                 bufferSource.getBuffer(furRenderType), partialTick, packedLight, packedOverlay,

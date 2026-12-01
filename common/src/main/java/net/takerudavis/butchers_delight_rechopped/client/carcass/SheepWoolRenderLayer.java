@@ -20,6 +20,8 @@ public class SheepWoolRenderLayer extends AbstractSheepWoolRenderLayer<CarcassBl
         BlockState state = animatable.getBlockState();
         if (state.getValue(AbstractCarcassBlock.STAGE) != ProcessingStage.INTACT) return null;
         DyeColor color = DyeColor.byId(animatable.getCarcassData().getInt(SheepCarcassBlock.WOOL_COLOR_KEY));
-        return new SheepWoolContext(state.getValue(AbstractCarcassBlock.BEHEADED), color.getTextureDiffuseColors());
+        boolean rainbow = animatable.getCarcassData().getBoolean(SheepCarcassBlock.RAINBOW_MODE);
+        int offset = animatable.getBlockPos().hashCode();
+        return new SheepWoolContext(state.getValue(AbstractCarcassBlock.BEHEADED), color.getTextureDiffuseColors(), rainbow, offset);
     }
 }

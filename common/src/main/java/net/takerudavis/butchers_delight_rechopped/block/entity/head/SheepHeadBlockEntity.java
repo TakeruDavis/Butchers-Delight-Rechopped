@@ -17,6 +17,8 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
 
     private int woolColor = DyeColor.WHITE.getId();
 
+    private boolean rainbow = false;
+
     public SheepHeadBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(blockPos, blockState);
     }
@@ -30,6 +32,7 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
     protected void saveAdditional(CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
         compoundTag.putInt(SheepCarcassBlock.WOOL_COLOR_KEY, woolColor);
+        compoundTag.putBoolean(SheepCarcassBlock.RAINBOW_MODE,  rainbow);
     }
 
     @Override
@@ -39,6 +42,9 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
         woolColor = compoundTag.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
                 ? compoundTag.getInt(SheepCarcassBlock.WOOL_COLOR_KEY)
                 : DyeColor.WHITE.getId();
+
+        rainbow = compoundTag.contains(SheepCarcassBlock.RAINBOW_MODE)
+                && compoundTag.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
     }
 
     @Override
@@ -58,6 +64,10 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
 
     public DyeColor getWoolColor() {
         return DyeColor.byId(woolColor);
+    }
+
+    public boolean isRainbow() {
+        return rainbow;
     }
 
     @Override

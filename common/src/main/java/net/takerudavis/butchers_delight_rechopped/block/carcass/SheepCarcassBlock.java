@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -33,6 +34,7 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
 public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements IRoastableCarcassBlock {
 
     public static final String WOOL_COLOR_KEY = "WoolColor";
+    public static final String RAINBOW_MODE = "Jeb";
     public static final List<String> WOOL_BONES =
             List.of("wool_body", "wool_head", "wool_leg0", "wool_leg1", "wool_leg2", "wool_leg3");
 
@@ -63,6 +65,8 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
             if (sheep.isBaby()) return null;
             CompoundTag data = new CompoundTag();
             data.putInt(WOOL_COLOR_KEY, sheep.getColor().getId());
+            Component customName = sheep.getCustomName();
+            data.putBoolean(RAINBOW_MODE, customName != null && customName.getString().equals("jeb_"));
             return data;
         }
         return null;
@@ -83,6 +87,11 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         if (carcassData.contains(WOOL_COLOR_KEY)) {
             stack.getOrCreateTagElement("BlockEntityTag")
                     .putInt(WOOL_COLOR_KEY, carcassData.getInt(WOOL_COLOR_KEY));
+        }
+
+        if (carcassData.contains(RAINBOW_MODE)) {
+            stack.getOrCreateTagElement("BlockEntityTag")
+                    .putBoolean(RAINBOW_MODE, carcassData.getBoolean(RAINBOW_MODE));
         }
 
         return List.of(stack);
@@ -184,6 +193,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public void onSkinned(CompoundTag carcassData) {
         carcassData.remove(WOOL_COLOR_KEY);
+        carcassData.remove(RAINBOW_MODE);
     }
 
     @Override

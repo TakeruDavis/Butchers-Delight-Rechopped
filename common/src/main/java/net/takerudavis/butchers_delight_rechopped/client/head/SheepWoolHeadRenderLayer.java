@@ -12,7 +12,8 @@ public class SheepWoolHeadRenderLayer extends AbstractSheepWoolRenderLayer<Abstr
     @Override
     protected @Nullable AbstractSheepWoolRenderLayer.SheepWoolContext getContext(AbstractHeadBlockEntity animatable) {
         if (!(animatable instanceof SheepHeadBlockEntity sheepHead)) return null;
-
-        return new SheepWoolContext(false, sheepHead.getWoolColor().getTextureDiffuseColors());
+        boolean rainbow = sheepHead.isRainbow();
+        int offset = animatable.getBlockPos().hashCode();
+        return new SheepWoolContext(false, sheepHead.getWoolColor().getTextureDiffuseColors(), rainbow, offset);
     }
 }
