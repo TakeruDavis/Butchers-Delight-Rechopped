@@ -90,7 +90,7 @@ public class ButchersDelightRechopped {
             event.accept(ModItems.CLEAVER);
             event.accept(ModBlocks.HOOK_BLOCK);
             event.accept(ModBlocks.ROASTER);
-            CarcassRegistry.getAll().forEach(event::accept);
+            CarcassRegistry.getAll().forEach(b-> event.accept(b.getCreativeStack()));
             event.accept(ModItems.SHEEP_HEAD);
             event.accept(ModItems.COW_HEAD);
             event.accept(ModItems.PIG_HEAD);

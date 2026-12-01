@@ -43,6 +43,22 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     }
 
     @Override
+    public ItemStack getCreativeStack() {
+        ItemStack stack = super.getCreativeStack();
+        CompoundTag data = new CompoundTag();
+        CompoundTag beTag = new CompoundTag();
+
+        data.putBoolean(LEFT_HORN_KEY, true);
+        data.putBoolean(RIGHT_HORN_KEY, true);
+
+        beTag.put("CarcassData", data);
+
+        BlockItem.setBlockEntityData(stack, CarcassBlockEntity.TYPE, beTag);
+
+        return stack;
+    }
+
+    @Override
     public CompoundTag extractAnimalData(LivingEntity entity) {
         if (entity instanceof Goat goat) {
             if (goat.isBaby()) return null;

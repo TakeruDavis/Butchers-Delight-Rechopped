@@ -9,15 +9,12 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.LlamaCarcassBlock;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.core.animation.RawAnimation;
 
 public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
 
     public static BlockEntityType<LlamaHeadBlockEntity> TYPE;
 
     private String variant = Llama.Variant.CREAMY.getSerializedName();
-
-    private static final RawAnimation BOB = RawAnimation.begin().thenLoop("bob");
 
     private int bobTicks;
 

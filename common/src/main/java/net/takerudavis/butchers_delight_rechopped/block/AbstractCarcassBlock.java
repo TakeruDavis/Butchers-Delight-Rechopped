@@ -81,6 +81,10 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         return geoId;
     }
 
+    public ItemStack getCreativeStack() {
+        return new ItemStack(this);
+    }
+
     protected ResourceLocation lootTable(String event) {
         return new ResourceLocation(ButchersConstants.MODID, "gameplay/" + getGeoId() + "_carcass/" + event);
     }
