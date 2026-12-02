@@ -183,4 +183,16 @@ public class RoasterBlock extends BaseEntityBlock {
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
+
+    @Override
+    public void onRemove(BlockState blockState, Level level, BlockPos blockPos, BlockState blockState2, boolean bl) {
+        if (!blockState.is(blockState2.getBlock())) {
+            if (level.getBlockEntity(blockPos) instanceof RoasterBlockEntity be) {
+                Block.popResource(level, blockPos, be.removeCarcass());
+            }
+        }
+
+        super.onRemove(blockState, level, blockPos, blockState2, bl);
+    }
+
 }
