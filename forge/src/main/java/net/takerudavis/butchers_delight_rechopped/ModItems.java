@@ -36,9 +36,11 @@ public class ModItems {
                     () -> new CleaverItem(Tiers.IRON, new Item.Properties())
     );
 
-    public static final RegistryObject<BlockItem> HOOK = ITEMS.register(ButchersConstants.HOOK_ID, () -> new BlockItem(ModBlocks.HOOK_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<BlockItem> HOOK = ITEMS.register(ButchersConstants.HOOK_ID, () -> new BlockItem(ModBlocks.HOOK.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockItem> ROASTER = ITEMS.register(ButchersConstants.ROASTER_ID, () -> new RoasterBlockItem(ModBlocks.ROASTER.get(), new Item.Properties()));
+
+    public static final RegistryObject<BlockItem> TANNING_RACK = ITEMS.register(ButchersConstants.TANNING_RACK_ID, () -> new BlockItem(ModBlocks.TANNING_RACK.get(), new Item.Properties()));
 
     public static final RegistryObject<CarcassBlockItem> CHICKEN_CARCASS = ITEMS.register(ButchersConstants.CHICKEN_CARCASS_ID, () -> new CarcassBlockItem(ModBlocks.CHICKEN_CARCASS.get(), new Item.Properties()) {
         @Override

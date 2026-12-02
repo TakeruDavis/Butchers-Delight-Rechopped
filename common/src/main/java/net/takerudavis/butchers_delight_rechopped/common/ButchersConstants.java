@@ -6,6 +6,7 @@ public class ButchersConstants {
     public static final String CLEAVER_ID = "cleaver";
     public static final String HOOK_ID = "hook";
     public static final String ROASTER_ID = "roaster";
+    public static final String TANNING_RACK_ID = "tanning_rack";
 
     public static final String CARCASS_BLOCK_ENTITY_ID = "carcass";
     public static final String CHICKEN_CARCASS_ID = "chicken_carcass";

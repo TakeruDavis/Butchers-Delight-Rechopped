@@ -3,6 +3,7 @@ package net.takerudavis.butchers_delight_rechopped;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -34,6 +35,7 @@ public class ModBlocks {
         modEventBus.addListener((FMLCommonSetupEvent event) -> {
             CarcassBlockEntity.TYPE = CARCASS_BLOCK_ENTITY.get();
             RoasterBlockEntity.TYPE = ROASTER_BLOCK_ENTITY.get();
+            TanningRackBlockEntity.TYPE = TANNING_RACK_BLOCK_ENTITY.get();
             SheepHeadBlockEntity.TYPE = SHEEP_HEAD.blockEntity().get();
             CowHeadBlockEntity.TYPE = COW_HEAD.blockEntity().get();
             CowSkullBlockEntity.TYPE = COW_SKULL.blockEntity().get();
@@ -45,19 +47,35 @@ public class ModBlocks {
 
     public static final List<HeadRegistration<? extends AbstractHeadBlockEntity>> HEADS = new ArrayList<>();
 
-    public static final RegistryObject<HookBlock> HOOK_BLOCK = BLOCKS.register(
+    public static final RegistryObject<HookBlock> HOOK = BLOCKS.register(
             ButchersConstants.HOOK_ID,
-            () -> new HookBlock(BlockBehaviour.Properties.of().noOcclusion())
+            () -> new HookBlock(
+                    BlockBehaviour.Properties.of().noOcclusion().sound(SoundType.CHAIN)
+            )
     );
 
     public static final RegistryObject<RoasterBlock> ROASTER = BLOCKS.register(
             ButchersConstants.ROASTER_ID,
-            () -> new RoasterBlock(BlockBehaviour.Properties.of().noOcclusion())
+            () -> new RoasterBlock(
+                    BlockBehaviour.Properties.of().noOcclusion().sound(SoundType.WOOD)
+            )
     );
 
     public static final RegistryObject<BlockEntityType<RoasterBlockEntity>> ROASTER_BLOCK_ENTITY = BLOCK_ENTITIES.register(
             ButchersConstants.ROASTER_ID,
             () -> BlockEntityType.Builder.of(RoasterBlockEntity::new, ROASTER.get()).build(null)
+    );
+
+    public static final RegistryObject<TanningRackBlock> TANNING_RACK = BLOCKS.register(
+            ButchersConstants.TANNING_RACK_ID,
+            () -> new TanningRackBlock(
+                    BlockBehaviour.Properties.of().noOcclusion().sound(SoundType.WOOD)
+            )
+    );
+
+    public static final RegistryObject<BlockEntityType<TanningRackBlockEntity>> TANNING_RACK_BLOCK_ENTITY = BLOCK_ENTITIES.register(
+            ButchersConstants.TANNING_RACK_ID,
+            () -> BlockEntityType.Builder.of(TanningRackBlockEntity::new, TANNING_RACK.get()).build(null)
     );
 
     public static <T extends AbstractCarcassBlock> RegistryObject<T> registerCarcass(

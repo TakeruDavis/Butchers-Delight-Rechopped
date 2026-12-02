@@ -25,8 +25,7 @@ import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.RabbitCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.entity.*;
-import net.takerudavis.butchers_delight_rechopped.block.entity.head.*;
+import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.*;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.*;
 import net.takerudavis.butchers_delight_rechopped.client.head.*;
@@ -88,8 +87,9 @@ public class ButchersDelightRechopped {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == MAIN_TAB.getKey()) {
             event.accept(ModItems.CLEAVER);
-            event.accept(ModBlocks.HOOK_BLOCK);
+            event.accept(ModBlocks.HOOK);
             event.accept(ModBlocks.ROASTER);
+            event.accept(ModBlocks.TANNING_RACK);
             CarcassRegistry.getAll().forEach(b-> event.accept(b.getCreativeStack()));
             event.accept(ModItems.SHEEP_HEAD);
             event.accept(ModItems.COW_HEAD);

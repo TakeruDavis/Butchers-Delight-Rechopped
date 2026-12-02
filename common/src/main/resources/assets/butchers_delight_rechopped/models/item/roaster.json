@@ -1,21 +1,16 @@
 {
   "parent": "butchers_delight_rechopped:block/roaster",
   "display": {
-    "thirdperson": {
-      "rotation": [
-        10,
-        -45,
-        170
-      ],
+    "ground": {
       "translation": [
         0,
-        1.5,
-        -2.75
+        3,
+        0
       ],
       "scale": [
-        0.375,
-        0.375,
-        0.375
+        0.25,
+        0.25,
+        0.25
       ]
     }
   }
