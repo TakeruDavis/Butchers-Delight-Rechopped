@@ -3,7 +3,7 @@ package net.takerudavis.butchers_delight_rechopped.item.hide;
 import net.minecraft.resources.ResourceLocation;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 
-public class GoatHide extends AbstractHideItem {
+final public class GoatHide extends AbstractHideItem {
 
     public GoatHide(Properties properties) {
         super(properties);

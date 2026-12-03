@@ -72,9 +72,9 @@ public class ModItems {
             ButchersConstants.SHEEP_HEAD_ID, ModBlocks.SHEEP_HEAD
     );
 
-    public static final RegistryObject<SheepFur> SHEEP_FUR = ITEMS.register(ButchersConstants.SHEEP_FUR_ID, () -> new SheepFur(new Item.Properties()));
-
     public static final RegistryObject<SheepHide> SHEEP_HIDE = ITEMS.register(ButchersConstants.SHEEP_HIDE_ID, () -> new SheepHide(new Item.Properties()));
+
+    public static final RegistryObject<SheepFur> SHEEP_FUR = ITEMS.register(ButchersConstants.SHEEP_FUR_ID, () -> new SheepFur(new Item.Properties(), SHEEP_HIDE));
 
 
 
@@ -123,9 +123,9 @@ public class ModItems {
             ButchersConstants.GOAT_HEAD_ID, ModBlocks.GOAT_HEAD
     );
 
-    public static final RegistryObject<GoatFur> GOAT_FUR = ITEMS.register(ButchersConstants.GOAT_FUR_ID, () -> new GoatFur(new Item.Properties()));
-
     public static final RegistryObject<GoatHide> GOAT_HIDE = ITEMS.register(ButchersConstants.GOAT_HIDE_ID, () -> new GoatHide(new Item.Properties()));
+
+    public static final RegistryObject<GoatFur> GOAT_FUR = ITEMS.register(ButchersConstants.GOAT_FUR_ID, () -> new GoatFur(new Item.Properties(), GOAT_HIDE));
 
 
 
@@ -140,9 +140,9 @@ public class ModItems {
             ButchersConstants.LLAMA_HEAD_ID, ModBlocks.LLAMA_HEAD
     );
 
-    public static final RegistryObject<LlamaFur> LLAMA_FUR = ITEMS.register(ButchersConstants.LLAMA_FUR_ID, () -> new LlamaFur(new Item.Properties()));
-
     public static final RegistryObject<LlamaHide> LLAMA_HIDE = ITEMS.register(ButchersConstants.LLAMA_HIDE_ID, () -> new LlamaHide(new Item.Properties()));
+
+    public static final RegistryObject<LlamaFur> LLAMA_FUR = ITEMS.register(ButchersConstants.LLAMA_FUR_ID, () -> new LlamaFur(new Item.Properties(), LLAMA_HIDE));
 
 
 

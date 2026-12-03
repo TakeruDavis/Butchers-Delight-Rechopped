@@ -1,12 +1,18 @@
 package net.takerudavis.butchers_delight_rechopped.item.hide;
 
+import java.util.function.Supplier;
 
-abstract public class AbstractFurItem extends AbstractHideItem {
+abstract public class AbstractFurItem<T extends AbstractHideItem> extends AbstractHideItem {
 
-    public AbstractFurItem(Properties properties) {
+    private final Supplier<T> hide;
+
+    public AbstractFurItem(Properties properties, Supplier<T> hide) {
         super(properties);
+        this.hide = hide;
     }
 
-    public abstract AbstractHideItem getHide();
+    public T getHide() {
+        return hide.get();
+    }
 
 }
