@@ -97,6 +97,15 @@ public class ButchersDelightRechopped {
             event.accept(ModItems.PIG_HEAD);
             event.accept(ModItems.GOAT_HEAD);
             event.accept(ModItems.LLAMA_HEAD);
+            event.accept(ModItems.LEATHER_SCRAP);
+            event.accept(ModItems.SHEEP_FUR);
+            event.accept(ModItems.SHEEP_HIDE);
+            event.accept(ModItems.COW_HIDE);
+            event.accept(ModItems.PIG_HIDE);
+            event.accept(ModItems.GOAT_FUR);
+            event.accept(ModItems.GOAT_HIDE);
+            event.accept(ModItems.LLAMA_FUR);
+            event.accept(ModItems.LLAMA_HIDE);
         }
     }
 

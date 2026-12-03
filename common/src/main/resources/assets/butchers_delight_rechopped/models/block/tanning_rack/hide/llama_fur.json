@@ -1,0 +1,8 @@
+{
+  "parent": "butchers_delight_rechopped:custom/tanning_rack_hide_fur",
+  "textures": {
+    "hide": "butchers_delight_rechopped:block/hide/llama",
+    "particle": "butchers_delight_rechopped:block/hide/llama"
+  },
+  "render_type": "cutout_mipped"
+}

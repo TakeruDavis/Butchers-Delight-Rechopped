@@ -1,7 +1,0 @@
-{
-  "parent": "butchers_delight_rechopped:custom/tanning_rack_hide",
-  "textures": {
-    "hide": "butchers_delight_rechopped:block/hide/cow"
-  },
-  "render_type": "cutout_mipped"
-}

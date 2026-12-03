@@ -1,0 +1,84 @@
+{
+  "textures": {
+    "particle": "#hide"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        3,
+        1
+      ],
+      "to": [
+        14,
+        15,
+        1
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "x",
+        "origin": [
+          8,
+          2,
+          0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            8.5,
+            7,
+            15.5
+          ],
+          "texture": "#hide"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            0.5,
+            14
+          ],
+          "texture": "#hide"
+        },
+        "south": {
+          "uv": [
+            1,
+            0.5,
+            7,
+            7.5
+          ],
+          "texture": "#hide"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            0.5,
+            14
+          ],
+          "texture": "#hide"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6,
+            8.5
+          ],
+          "texture": "#hide"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            6,
+            8.5
+          ],
+          "texture": "#hide"
+        }
+      }
+    }
+  ]
+}

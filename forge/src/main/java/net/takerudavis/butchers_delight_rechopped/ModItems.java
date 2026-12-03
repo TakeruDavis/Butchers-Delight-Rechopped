@@ -22,6 +22,7 @@ import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassItemRenderer;
 import net.takerudavis.butchers_delight_rechopped.item.*;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.*;
+import net.takerudavis.butchers_delight_rechopped.item.hide.*;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -42,6 +43,8 @@ public class ModItems {
 
     public static final RegistryObject<BlockItem> TANNING_RACK = ITEMS.register(ButchersConstants.TANNING_RACK_ID, () -> new BlockItem(ModBlocks.TANNING_RACK.get(), new Item.Properties()));
 
+    public static final RegistryObject<LeatherScrap> LEATHER_SCRAP = ITEMS.register(ButchersConstants.LEATHER_SCRAP_ID, () -> new LeatherScrap(new Item.Properties()));
+
     public static final RegistryObject<CarcassBlockItem> CHICKEN_CARCASS = ITEMS.register(ButchersConstants.CHICKEN_CARCASS_ID, () -> new CarcassBlockItem(ModBlocks.CHICKEN_CARCASS.get(), new Item.Properties()) {
         @Override
         public void initializeClient(Consumer<IClientItemExtensions> consumer) {
@@ -56,6 +59,8 @@ public class ModItems {
         }
     });
 
+
+
     public static final RegistryObject<SheepCarcassBlockItem> SHEEP_CARCASS = ITEMS.register(ButchersConstants.SHEEP_CARCASS_ID, () -> new SheepCarcassBlockItem(ModBlocks.SHEEP_CARCASS.get(), new Item.Properties()) {
         @Override
         public void initializeClient(Consumer<IClientItemExtensions> consumer) {
@@ -66,6 +71,12 @@ public class ModItems {
     public static final RegistryObject<StandingAndWallBlockItem> SHEEP_HEAD = registerHeadItem(
             ButchersConstants.SHEEP_HEAD_ID, ModBlocks.SHEEP_HEAD
     );
+
+    public static final RegistryObject<SheepFur> SHEEP_FUR = ITEMS.register(ButchersConstants.SHEEP_FUR_ID, () -> new SheepFur(new Item.Properties()));
+
+    public static final RegistryObject<SheepHide> SHEEP_HIDE = ITEMS.register(ButchersConstants.SHEEP_HIDE_ID, () -> new SheepHide(new Item.Properties()));
+
+
 
     public static final RegistryObject<CarcassBlockItem> COW_CARCASS = ITEMS.register(ButchersConstants.COW_CARCASS_ID, () -> new CarcassBlockItem(ModBlocks.COW_CARCASS.get(), new Item.Properties()) {
         @Override
@@ -78,10 +89,13 @@ public class ModItems {
             ButchersConstants.COW_HEAD_ID, ModBlocks.COW_HEAD
     );
 
-
     public static final RegistryObject<StandingAndWallBlockItem> COW_SKULL = registerHeadItem(
             ButchersConstants.COW_SKULL_ID, ModBlocks.COW_SKULL
     );
+
+    public static final RegistryObject<CowHide> COW_HIDE = ITEMS.register(ButchersConstants.COW_HIDE_ID, () -> new CowHide(new Item.Properties()));
+
+
 
     public static final RegistryObject<CarcassBlockItem> PIG_CARCASS = ITEMS.register(ButchersConstants.PIG_CARCASS_ID, () -> new CarcassBlockItem(ModBlocks.PIG_CARCASS.get(), new Item.Properties()) {
         @Override
@@ -94,6 +108,10 @@ public class ModItems {
             ButchersConstants.PIG_HEAD_ID, ModBlocks.PIG_HEAD
     );
 
+    public static final RegistryObject<PigHide> PIG_HIDE = ITEMS.register(ButchersConstants.PIG_HIDE_ID, () -> new PigHide(new Item.Properties()));
+
+
+
     public static final RegistryObject<CarcassBlockItem> GOAT_CARCASS = ITEMS.register(ButchersConstants.GOAT_CARCASS_ID, () -> new GoatCarcassBlockItem(ModBlocks.GOAT_CARCASS.get(), new Item.Properties()) {
         @Override
         public void initializeClient(Consumer<IClientItemExtensions> consumer) {
@@ -105,6 +123,12 @@ public class ModItems {
             ButchersConstants.GOAT_HEAD_ID, ModBlocks.GOAT_HEAD
     );
 
+    public static final RegistryObject<GoatFur> GOAT_FUR = ITEMS.register(ButchersConstants.GOAT_FUR_ID, () -> new GoatFur(new Item.Properties()));
+
+    public static final RegistryObject<GoatHide> GOAT_HIDE = ITEMS.register(ButchersConstants.GOAT_HIDE_ID, () -> new GoatHide(new Item.Properties()));
+
+
+
     public static final RegistryObject<CarcassBlockItem> LLAMA_CARCASS = ITEMS.register(ButchersConstants.LLAMA_CARCASS_ID, () -> new LlamaCarcassBlockItem(ModBlocks.LLAMA_CARCASS.get(), new Item.Properties()) {
         @Override
         public void initializeClient(Consumer<IClientItemExtensions> consumer) {
@@ -115,6 +139,12 @@ public class ModItems {
     public static final RegistryObject<StandingAndWallBlockItem> LLAMA_HEAD = registerHeadItem(
             ButchersConstants.LLAMA_HEAD_ID, ModBlocks.LLAMA_HEAD
     );
+
+    public static final RegistryObject<LlamaFur> LLAMA_FUR = ITEMS.register(ButchersConstants.LLAMA_FUR_ID, () -> new LlamaFur(new Item.Properties()));
+
+    public static final RegistryObject<LlamaHide> LLAMA_HIDE = ITEMS.register(ButchersConstants.LLAMA_HIDE_ID, () -> new LlamaHide(new Item.Properties()));
+
+
 
     public static <E extends AbstractHeadBlockEntity> RegistryObject<StandingAndWallBlockItem> registerHeadItem(String id, ModBlocks.HeadRegistration<E> head) {
         return ITEMS.register(
