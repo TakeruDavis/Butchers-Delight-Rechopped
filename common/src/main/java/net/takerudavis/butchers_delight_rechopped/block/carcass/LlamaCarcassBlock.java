@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.horse.Llama;
 import net.minecraft.world.entity.player.Player;
@@ -144,17 +143,7 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
-        DyeColor color = variantToColor(carcassData.getString(VARIANT_KEY));
-        Block wool = BuiltInRegistries.BLOCK.get(new ResourceLocation(color.getName() + "_wool"));
-        return List.of(new ItemStack(wool, 1 + random.nextInt(3)));
-    }
-
-    @Override
-    public List<ItemStack> getSkinningDrops(BlockState state, CompoundTag carcassData, RandomSource random) {
-        if (state.getValue(STAGE) == ProcessingStage.INTACT) {
-            return getShearDrops(carcassData, random); //temporary, until we start dropping furred hides
-        }
-        return List.of();
+        return List.of(SheepCarcassBlock.woolStack(variantToColor(carcassData.getString(VARIANT_KEY)), 1 + random.nextInt(3)));
     }
 
     @Override

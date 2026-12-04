@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -77,6 +76,11 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         return new ResourceLocation("minecraft", "textures/entity/sheep/sheep.png");
     }
 
+    public static ItemStack woolStack(DyeColor color, int count) {
+        Block wool = BuiltInRegistries.BLOCK.get(new ResourceLocation(color.getName() + "_wool"));
+        return new ItemStack(wool, count);
+    }
+
     @Override
     public List<ItemStack> getHeadDrops(CompoundTag carcassData) {
         Item head = BuiltInRegistries.ITEM.get(
@@ -141,6 +145,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     public boolean applyDye(DyeColor color, CompoundTag blockStateTag, CompoundTag carcassData) {
         if (!ProcessingStage.INTACT.getSerializedName().equals(
                 blockStateTag.getString(AbstractCarcassBlock.STAGE.getName()))) return false;
+        if (carcassData.getInt(WOOL_COLOR_KEY) == color.getId()) return false;
         carcassData.putInt(WOOL_COLOR_KEY, color.getId());
         return true;
     }
@@ -177,17 +182,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
-        DyeColor color = DyeColor.byId(carcassData.getInt(WOOL_COLOR_KEY));
-        Block wool = BuiltInRegistries.BLOCK.get(new ResourceLocation(color.getName() + "_wool"));
-        return List.of(new ItemStack(wool, 1 + random.nextInt(3)));
-    }
-
-    @Override
-    public List<ItemStack> getSkinningDrops(BlockState state, CompoundTag carcassData, RandomSource random) {
-        if (state.getValue(STAGE) == ProcessingStage.INTACT) {
-            return getShearDrops(carcassData, random); //temporary, until we start dropping furred hides
-        }
-        return List.of();
+        return List.of(woolStack(DyeColor.byId(carcassData.getInt(WOOL_COLOR_KEY)), 1 + random.nextInt(3)));
     }
 
     @Override

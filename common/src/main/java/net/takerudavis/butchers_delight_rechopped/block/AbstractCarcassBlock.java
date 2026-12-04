@@ -8,7 +8,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -264,9 +263,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
                     CompoundTag carcassData = level.getBlockEntity(pos) instanceof CarcassBlockEntity be
                             ? be.getCarcassData() : new CompoundTag();
-                    for (ItemStack drop : getSkinningDrops(state, carcassData, level.random)) {
-                        Block.popResource(level, pos, drop);
-                    }
+
                     evaluateLootTable(lootTable("skin"), level, pos, player, heldItem, state);
                     onSkinned(carcassData);
                     if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) be.setChanged();
@@ -307,10 +304,6 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
     public boolean isSkinnable() {
         return true;
-    }
-
-    public List<ItemStack> getSkinningDrops(BlockState state, CompoundTag carcassData, RandomSource random) {
-        return List.of();
     }
 
     public BlockState getSkinnedState(BlockState state) {
@@ -356,6 +349,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
             .optional(LootContextParams.THIS_ENTITY)
             .optional(LootContextParams.TOOL)
             .optional(LootContextParams.BLOCK_STATE)
+            .optional(LootContextParams.BLOCK_ENTITY)
             .build();
 
     @Override
@@ -372,6 +366,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
                 .withOptionalParameter(LootContextParams.THIS_ENTITY, player)
                 .withOptionalParameter(LootContextParams.TOOL, tool)
                 .withOptionalParameter(LootContextParams.BLOCK_STATE, blockState)
+                .withOptionalParameter(LootContextParams.BLOCK_ENTITY, level.getBlockEntity(pos))
                 .create(CARCASS_PROCESSING);
         table.getRandomItems(params).forEach(drop -> Block.popResource(level, pos, drop));
     }

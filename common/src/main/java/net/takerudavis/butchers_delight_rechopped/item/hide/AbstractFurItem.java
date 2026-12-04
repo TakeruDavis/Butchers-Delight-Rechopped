@@ -1,7 +1,9 @@
 package net.takerudavis.butchers_delight_rechopped.item.hide;
 
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 abstract public class AbstractFurItem<T extends AbstractHideItem> extends AbstractHideItem {
@@ -15,6 +17,10 @@ abstract public class AbstractFurItem<T extends AbstractHideItem> extends Abstra
 
     public T getHide() {
         return hide.get();
+    }
+
+    public List<ItemStack> getShearDrops(ItemStack stack, RandomSource random) {
+        return List.of();
     }
 
     public boolean isRainbow(ItemStack stack) {

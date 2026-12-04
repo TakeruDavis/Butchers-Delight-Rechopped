@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "butchers_delight_rechopped:sheep_fur",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "CarcassData.WoolColor",
+                  "target": "WoolColor",
+                  "op": "replace"
+                },
+                {
+                  "source": "CarcassData.Jeb",
+                  "target": "Jeb",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "butchers_delight_rechopped:sheep_carcass",
+          "properties": {
+            "stage": "intact"
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "butchers_delight_rechopped:sheep_hide"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "butchers_delight_rechopped:sheep_carcass",
+          "properties": {
+            "stage": "sheared"
+          }
+        }
+      ]
+    }
+  ]
+}

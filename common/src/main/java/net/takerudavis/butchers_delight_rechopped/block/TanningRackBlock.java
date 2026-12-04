@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.TanningRackBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
@@ -29,6 +30,7 @@ import net.takerudavis.butchers_delight_rechopped.common.ModTags;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
+import net.takerudavis.butchers_delight_rechopped.item.hide.SheepFur;
 import org.jetbrains.annotations.Nullable;
 
 public class TanningRackBlock extends Block implements EntityBlock {
@@ -113,10 +115,24 @@ public class TanningRackBlock extends Block implements EntityBlock {
 
             if (held.is(Items.SHEARS)) {
                 if (!(hide.getItem() instanceof AbstractFurItem<?> fur)) return InteractionResult.PASS;
+                for (ItemStack drop : fur.getShearDrops(hide, level.random)) {
+                    Block.popResource(level, pos, drop);
+                }
                 AbstractCarcassBlock.evaluateLootTable(lootTable(hide, "shear"), level, pos, player, held, state);
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 be.setHide(new ItemStack(fur.getHide()));
                 level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
+                level.sendBlockUpdated(pos, state, state, 3);
+                return InteractionResult.SUCCESS;
+            }
+
+            if (held.getItem() instanceof DyeItem dyeItem) {
+                if (!(hide.getItem() instanceof SheepFur)) return InteractionResult.PASS;
+                if (SheepFur.woolColor(hide) == dyeItem.getDyeColor()) return InteractionResult.PASS;
+                ItemStack dyed = hide.copy();
+                dyed.getOrCreateTag().putInt(SheepCarcassBlock.WOOL_COLOR_KEY, dyeItem.getDyeColor().getId());
+                be.setHide(dyed);
+                if (!player.isCreative()) held.shrink(1);
                 level.sendBlockUpdated(pos, state, state, 3);
                 return InteractionResult.SUCCESS;
             }
