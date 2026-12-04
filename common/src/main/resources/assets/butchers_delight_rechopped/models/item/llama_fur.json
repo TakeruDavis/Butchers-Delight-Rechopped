@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "butchers_delight_rechopped:item/goat_fur"
+    "layer0": "butchers_delight_rechopped:item/llama_fur"
   }
 }

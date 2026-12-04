@@ -6,11 +6,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
@@ -37,6 +39,8 @@ import net.takerudavis.butchers_delight_rechopped.client.head.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
+import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
 
 @Mod(ButchersConstants.MODID)
@@ -196,6 +200,19 @@ public class ButchersDelightRechopped {
                     event.register(hide.getRackModel());
                 }
             }
+        }
+
+        @SubscribeEvent
+        public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+            event.register(
+                    (stack, tintIndex) -> {
+                        if (tintIndex != 0 || !(stack.getItem() instanceof AbstractFurItem<?> fur)) return -1;
+
+                        float[] rgb = fur.isRainbow(stack) ? SheepCarcassBlockItem.rainbowNow() :  fur.getRackTint(stack);
+                        return Mth.color(rgb[0], rgb[1], rgb[2]);
+                    },
+                    ModItems.SHEEP_FUR.get(), ModItems.LLAMA_FUR.get()
+            );
         }
 
     }

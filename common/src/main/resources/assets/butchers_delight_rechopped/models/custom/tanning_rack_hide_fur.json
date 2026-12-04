@@ -31,7 +31,8 @@
             7,
             15.5
           ],
-          "texture": "#hide"
+          "texture": "#hide",
+          "tintindex": 0
         },
         "east": {
           "uv": [

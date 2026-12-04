@@ -61,8 +61,7 @@ public class SheepCarcassBlockItem extends CarcassBlockItem {
     protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
         if (!carcassData.contains(SheepCarcassBlock.WOOL_COLOR_KEY)) return;
         DyeColor color = DyeColor.byId(carcassData.getInt(SheepCarcassBlock.WOOL_COLOR_KEY));
-        boolean rainbow = carcassData.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
-        tooltip.add(woolLine(color, rainbow));
+        tooltip.add(woolLine(color, carcassData.getBoolean(SheepCarcassBlock.RAINBOW_MODE)));
     }
 
     @Override

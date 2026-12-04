@@ -9,8 +9,12 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.takerudavis.butchers_delight_rechopped.block.TanningRackBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.TanningRackBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
+import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
 
 import java.util.function.Function;
@@ -28,7 +32,8 @@ public class TanningRackBlockEntityRenderer implements BlockEntityRenderer<Tanni
     @Override
     public void render(TanningRackBlockEntity blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight, int packedOverlay) {
         if (!blockEntity.hasHide()) return;
-        if (!(blockEntity.getHide().getItem() instanceof AbstractHideItem hide)) return;
+        ItemStack stack = blockEntity.getHide();
+        if (!(stack.getItem() instanceof AbstractHideItem hide)) return;
         BakedModel model = MODEL_LOOKUP.apply(hide.getRackModel());
         poseStack.pushPose();
         poseStack.translate(0.5f, 0.0D, 0.5f);
@@ -36,8 +41,18 @@ public class TanningRackBlockEntityRenderer implements BlockEntityRenderer<Tanni
                 Axis.YN.rotationDegrees(blockEntity.getBlockState().getValue(TanningRackBlock.FACING).getOpposite().toYRot())
         );
         poseStack.translate(-0.5f, 0.0D, -0.5f);
-        modelRenderer.renderModel(poseStack.last(), multiBufferSource.getBuffer(RenderType.cutout()),
-                blockEntity.getBlockState(), model, 1f, 1f, 1f, packedLight, packedOverlay);
+
+        Level level = blockEntity.getLevel();
+        long time = level != null ? level.getGameTime() : 0;
+
+        float[] rgb = hide instanceof AbstractFurItem<?> fur
+                ? (fur.isRainbow(stack) ? SheepCarcassBlockItem.rainbowTick((int) time, partialTick, blockEntity.getBlockPos().hashCode()) : fur.getRackTint(stack))
+                : new float[] {1f, 1f, 1f};
+
+        modelRenderer.renderModel(
+                poseStack.last(), multiBufferSource.getBuffer(RenderType.cutout()), blockEntity.getBlockState(), model,
+                rgb[0], rgb[1], rgb[2], packedLight, packedOverlay
+        );
         poseStack.popPose();
     }
 
