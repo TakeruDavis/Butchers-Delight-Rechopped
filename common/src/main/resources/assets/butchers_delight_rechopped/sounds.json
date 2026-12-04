@@ -18,5 +18,9 @@
   "block.tanning_rack.place": {
     "subtitle": "subtitles.butchers_delight_rechopped.block.tanning_rack.place",
     "sounds": [{ "name": "minecraft:item.armor.equip_leather", "type": "event" }]
+  },
+  "block.tanning_rack.cut": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.tanning_rack.cut",
+    "sounds": [{ "name": "minecraft:entity.sheep.shear", "type": "event", "pitch": 0.8 }]
   }
 }

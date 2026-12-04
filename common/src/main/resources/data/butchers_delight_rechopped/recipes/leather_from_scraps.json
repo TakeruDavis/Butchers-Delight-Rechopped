@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "butchers_delight_rechopped:leather_scrap" },
+    { "item": "butchers_delight_rechopped:leather_scrap" },
+    { "item": "butchers_delight_rechopped:leather_scrap" },
+    { "item": "butchers_delight_rechopped:leather_scrap" }
+  ],
+  "result": { "item": "minecraft:leather" }
+}

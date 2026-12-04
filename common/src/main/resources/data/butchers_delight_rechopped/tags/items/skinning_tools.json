@@ -5,6 +5,10 @@
     "minecraft:golden_sword",
     "minecraft:iron_sword",
     "minecraft:diamond_sword",
-    "minecraft:netherite_sword"
+    "minecraft:netherite_sword",
+    {
+      "id": "#forge:tools/knives",
+      "required": false
+    }
   ]
 }

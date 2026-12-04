@@ -2,6 +2,10 @@ package net.takerudavis.butchers_delight_rechopped.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -19,7 +23,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.takerudavis.butchers_delight_rechopped.block.entity.TanningRackBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
+import net.takerudavis.butchers_delight_rechopped.common.ModTags;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
+import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
 import org.jetbrains.annotations.Nullable;
 
@@ -30,6 +38,11 @@ public class TanningRackBlock extends Block implements EntityBlock {
     public TanningRackBlock(Block.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+    }
+
+    protected ResourceLocation lootTable(ItemStack hide, String event) {
+        String item = BuiltInRegistries.ITEM.getKey(hide.getItem()).getPath();
+        return new ResourceLocation(ButchersConstants.MODID, "gameplay/" + item + "/" + event);
     }
 
     @Override
@@ -83,6 +96,30 @@ public class TanningRackBlock extends Block implements EntityBlock {
         if (be.hasHide()) {
             ItemStack hide = be.getHide();
             if (!(hide.getItem() instanceof AbstractHideItem item)) return InteractionResult.PASS;
+            CompoundTag hideData = CarcassBlockItem.getCarcassData(hide);
+
+            if (held.is(ModTags.SKINNING_TOOLS)) {
+                if (item instanceof AbstractFurItem<?>) {
+                    AbstractCarcassBlock.hint(player, "shear_first");
+                    return InteractionResult.SUCCESS;
+                }
+                level.playSound(null, pos, CommonSounds.TANNING_CUT, SoundSource.BLOCKS, 1.0f, 1.0f);
+                AbstractCarcassBlock.evaluateLootTable(lootTable(hide, "scrape"), level, pos, player, held, state);
+                held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+                be.removeHide();
+                level.sendBlockUpdated(pos, state, state, 3);
+                return InteractionResult.SUCCESS;
+            }
+
+            if (held.is(Items.SHEARS)) {
+                if (!(hide.getItem() instanceof AbstractFurItem<?> fur)) return InteractionResult.PASS;
+                AbstractCarcassBlock.evaluateLootTable(lootTable(hide, "shear"), level, pos, player, held, state);
+                held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+                be.setHide(new ItemStack(fur.getHide()));
+                level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
+                level.sendBlockUpdated(pos, state, state, 3);
+                return InteractionResult.SUCCESS;
+            }
 
             if (held.isEmpty() && hand == InteractionHand.MAIN_HAND) {
                 player.getInventory().add(be.removeHide());

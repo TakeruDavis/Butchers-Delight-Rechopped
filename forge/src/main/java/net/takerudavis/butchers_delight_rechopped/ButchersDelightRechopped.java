@@ -87,6 +87,7 @@ public class ButchersDelightRechopped {
         CommonSounds.ROASTER_SINGE  = ModSounds.ROASTER_SINGE.get();
         CommonSounds.ROASTER_SIZZLE = ModSounds.ROASTER_SIZZLE.get();
         CommonSounds.TANNING_PLACE   = ModSounds.TANNING_PLACE.get();
+        CommonSounds.TANNING_CUT   = ModSounds.TANNING_CUT.get();
     }
 
     // Add the mod's items to the mod's main tab

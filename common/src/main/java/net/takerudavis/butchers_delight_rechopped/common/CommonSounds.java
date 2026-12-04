@@ -7,4 +7,5 @@ public class CommonSounds {
     public static SoundEvent ROASTER_SINGE;
     public static SoundEvent ROASTER_SIZZLE;
     public static SoundEvent TANNING_PLACE;
+    public static SoundEvent TANNING_CUT;
 }
