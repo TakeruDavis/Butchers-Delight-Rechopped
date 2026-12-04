@@ -8,6 +8,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -36,7 +37,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity {
+public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, Clearable {
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -77,16 +78,19 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity {
     }
 
     public void setCarcass(ItemStack stack) {
-        carcass = stack.copy();
+        carcass = stack.copyWithCount(1);
         cookingProgress = 0;
         setChanged();
     }
 
+    @Override
+    public void clearContent() {
+        removeCarcass();
+    }
+
     public ItemStack removeCarcass() {
         ItemStack result = carcass;
-        carcass = ItemStack.EMPTY;
-        cookingProgress = 0;
-        setChanged();
+        setCarcass(ItemStack.EMPTY);
         return result;
     }
 

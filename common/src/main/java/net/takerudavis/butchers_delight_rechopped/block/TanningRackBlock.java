@@ -2,9 +2,11 @@ package net.takerudavis.butchers_delight_rechopped.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -17,6 +19,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.takerudavis.butchers_delight_rechopped.block.entity.TanningRackBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
+import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
 import org.jetbrains.annotations.Nullable;
 
 public class TanningRackBlock extends Block implements EntityBlock {
@@ -70,8 +74,31 @@ public class TanningRackBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
-        return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult blockHitResult) {
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (!(level.getBlockEntity(pos) instanceof TanningRackBlockEntity be)) return InteractionResult.PASS;
+
+        ItemStack held = player.getItemInHand(hand);
+
+        if (be.hasHide()) {
+            ItemStack hide = be.getHide();
+            if (!(hide.getItem() instanceof AbstractHideItem item)) return InteractionResult.PASS;
+
+            if (held.isEmpty() && hand == InteractionHand.MAIN_HAND) {
+                player.getInventory().add(be.removeHide());
+                level.playSound(null, pos, CommonSounds.TANNING_PLACE, SoundSource.BLOCKS, 1.0f, 0.9f);
+                level.sendBlockUpdated(pos, state, state, 3);
+                return InteractionResult.SUCCESS;
+            }
+        } else if (held.getItem() instanceof AbstractHideItem item) {
+            be.setHide(held);
+            if (!player.isCreative()) held.shrink(1);
+            level.playSound(null, pos, CommonSounds.TANNING_PLACE, SoundSource.BLOCKS, 1.0f, 0.9f);
+            level.sendBlockUpdated(pos, state, state, 3);
+            return InteractionResult.SUCCESS;
+        }
+
+        return super.use(state, level, pos, player, hand, blockHitResult);
     }
 
 }

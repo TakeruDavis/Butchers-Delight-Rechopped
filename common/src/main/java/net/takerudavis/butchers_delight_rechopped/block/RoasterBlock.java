@@ -107,7 +107,7 @@ public class RoasterBlock extends BaseEntityBlock {
                     return InteractionResult.SUCCESS;
                 }
                 BlockState carcassState = AbstractCarcassBlock.applyBlockStateTag(acb.defaultBlockState(), bst);
-                level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 0.3f);
+                level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 0.5f);
                 ((IRoastableCarcassBlock) acb).processRoasted(level, pos, carcassState, player);
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 be.removeCarcass();
@@ -125,7 +125,7 @@ public class RoasterBlock extends BaseEntityBlock {
                 AbstractCarcassBlock.evaluateLootTable(acb.getShearLootTable(), level, pos, player, null, null);
                 bst.putString(AbstractCarcassBlock.STAGE.getName(), acb.getShearStage().getSerializedName());
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-                level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.NEUTRAL, 1.0f, 1.0f);
+                level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
                 be.setChanged();
                 level.sendBlockUpdated(pos, state, state, 3);
                 return InteractionResult.SUCCESS;
@@ -140,7 +140,7 @@ public class RoasterBlock extends BaseEntityBlock {
                 return InteractionResult.SUCCESS;
             }
 
-            if (held.isEmpty()) {
+            if (held.isEmpty() && hand == InteractionHand.MAIN_HAND) {
                 player.getInventory().add(be.removeCarcass());
                 level.setBlockAndUpdate(pos, state.setValue(HAS_CARCASS, false));
                 // TODO: play retrieval sound
@@ -152,7 +152,7 @@ public class RoasterBlock extends BaseEntityBlock {
             if (!roastable.canRoast(carcassState)) return InteractionResult.PASS;
             if (bst != null && ProcessingStage.DELIMBED.getSerializedName().equals(
                     bst.getString(AbstractCarcassBlock.STAGE.getName()))) return InteractionResult.PASS;
-            be.setCarcass(held.copyWithCount(1));
+            be.setCarcass(held);
             if (!player.isCreative()) held.shrink(1);
             level.setBlockAndUpdate(pos, state.setValue(HAS_CARCASS, true));
             // TODO: play placement sound

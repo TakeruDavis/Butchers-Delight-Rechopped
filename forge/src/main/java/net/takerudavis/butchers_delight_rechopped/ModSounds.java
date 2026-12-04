@@ -16,6 +16,7 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> CLEAVER_CHOP = register("item.cleaver.chop");
     public static final RegistryObject<SoundEvent> ROASTER_SINGE = register("block.roaster.singe");
     public static final RegistryObject<SoundEvent> ROASTER_SIZZLE = register("block.roaster.sizzle");
+    public static final RegistryObject<SoundEvent> TANNING_PLACE = register("block.tanning_rack.place");
 
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(

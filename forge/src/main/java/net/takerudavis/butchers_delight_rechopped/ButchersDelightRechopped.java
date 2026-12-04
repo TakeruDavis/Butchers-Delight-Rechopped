@@ -1,12 +1,16 @@
 package net.takerudavis.butchers_delight_rechopped;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
@@ -19,6 +23,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
@@ -32,7 +37,7 @@ import net.takerudavis.butchers_delight_rechopped.client.head.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
-import net.minecraft.client.renderer.item.ItemProperties;
+import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
 
 @Mod(ButchersConstants.MODID)
 public class ButchersDelightRechopped {
@@ -81,6 +86,7 @@ public class ButchersDelightRechopped {
         CommonSounds.CLEAVER_CHOP   = ModSounds.CLEAVER_CHOP.get();
         CommonSounds.ROASTER_SINGE  = ModSounds.ROASTER_SINGE.get();
         CommonSounds.ROASTER_SIZZLE = ModSounds.ROASTER_SIZZLE.get();
+        CommonSounds.TANNING_PLACE   = ModSounds.TANNING_PLACE.get();
     }
 
     // Add the mod's items to the mod's main tab
@@ -120,6 +126,8 @@ public class ButchersDelightRechopped {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
+            TanningRackBlockEntityRenderer.MODEL_LOOKUP = id -> Minecraft.getInstance().getModelManager().getModel(id);
+
             event.enqueueWork(
                     () -> {
                         ItemProperties.register(
@@ -166,6 +174,12 @@ public class ButchersDelightRechopped {
                     ModBlocks.ROASTER_BLOCK_ENTITY.get(),
                     RoasterBlockEntityRenderer::new
             );
+
+            event.registerBlockEntityRenderer(
+                    ModBlocks.TANNING_RACK_BLOCK_ENTITY.get(),
+                    TanningRackBlockEntityRenderer::new
+            );
+
             for (ModBlocks.HeadRegistration<? extends AbstractHeadBlockEntity> head : ModBlocks.HEADS) {
                 event.registerBlockEntityRenderer(
                         head.blockEntity().get(),
@@ -173,5 +187,15 @@ public class ButchersDelightRechopped {
                 );
             }
         }
+
+        @SubscribeEvent
+        public static void registerModels(ModelEvent.RegisterAdditional event) {
+            for (Item item : ForgeRegistries.ITEMS.getValues()) {
+                if (item instanceof AbstractHideItem hide) {
+                    event.register(hide.getRackModel());
+                }
+            }
+        }
+
     }
 }
