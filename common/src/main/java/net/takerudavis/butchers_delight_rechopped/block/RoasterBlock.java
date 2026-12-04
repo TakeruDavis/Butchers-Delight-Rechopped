@@ -89,7 +89,7 @@ public class RoasterBlock extends BaseEntityBlock {
             if (held.getItem() instanceof CleaverItem) {
                 boolean beheaded = "true".equals(bst.getString(AbstractCarcassBlock.BEHEADED.getName()));
                 if (acb.isBeheadable() && !beheaded) {
-                    level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 0.45f);
+                    level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                     bst.putString(AbstractCarcassBlock.BEHEADED.getName(), "true");
                     for (ItemStack drop : acb.getHeadDrops(carcassData)) {
                         Block.popResource(level, pos, drop);
@@ -107,7 +107,7 @@ public class RoasterBlock extends BaseEntityBlock {
                     return InteractionResult.SUCCESS;
                 }
                 BlockState carcassState = AbstractCarcassBlock.applyBlockStateTag(acb.defaultBlockState(), bst);
-                level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 0.5f);
+                level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                 ((IRoastableCarcassBlock) acb).processRoasted(level, pos, carcassState, player);
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 be.removeCarcass();

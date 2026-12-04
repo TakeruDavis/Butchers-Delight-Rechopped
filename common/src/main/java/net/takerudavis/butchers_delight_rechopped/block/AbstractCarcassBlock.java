@@ -225,7 +225,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         if (heldItem.getItem() instanceof CleaverItem) {
             if (isBeheadable() && !state.getValue(BEHEADED)) {
                 if (!level.isClientSide()) {
-                    level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 0.5f);
+                    level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                     level.setBlock(pos, state.setValue(BEHEADED, true), Block.UPDATE_ALL);
 
                     CompoundTag carcassData = level.getBlockEntity(pos) instanceof CarcassBlockEntity be
@@ -238,19 +238,18 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
                     heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 }
 
-                return InteractionResult.sidedSuccess(level.isClientSide());
             } else {
                 if (getShearStage() != null && state.getValue(STAGE) == ProcessingStage.INTACT) {
                     if (!level.isClientSide()) hint(player, getShearHint());
                     return InteractionResult.sidedSuccess(level.isClientSide());
                 }
                 if (!level.isClientSide()) {
-                    level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 0.3f);
+                    level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                     processBasic(level, pos, state, player);
                     heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 }
-                return InteractionResult.sidedSuccess(level.isClientSide());
             }
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
 
         if (heldItem.is(ModTags.SKINNING_TOOLS)) {
@@ -260,7 +259,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
                     return InteractionResult.FAIL;
                 }
                 if (!level.isClientSide()) {
-                    level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 0.5f);
+                    level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                     level.setBlock(pos, getSkinnedState(state), Block.UPDATE_ALL);
 
                     CompoundTag carcassData = level.getBlockEntity(pos) instanceof CarcassBlockEntity be

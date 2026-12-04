@@ -81,7 +81,7 @@ abstract public class AbstractHookableCarcassBlock extends AbstractCarcassBlock 
                 return InteractionResult.sidedSuccess(level.isClientSide());
             }
             if (!level.isClientSide()) {
-                level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 0.4f);
+                level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                 processHooked(level, pos, state, player);
                 heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
             }
