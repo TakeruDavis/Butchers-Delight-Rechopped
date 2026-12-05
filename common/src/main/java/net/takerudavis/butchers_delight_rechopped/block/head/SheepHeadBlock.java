@@ -37,12 +37,12 @@ public class SheepHeadBlock extends SkullBlock implements ItemTooltipProvider {
     @Override
     public void appendItemTooltip(ItemStack stack, List<Component> tooltip) {
         CompoundTag bet = stack.getTagElement("BlockEntityTag");
-        int id = bet != null && bet.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
+        int colorId = bet != null && bet.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
                 ? bet.getInt(SheepCarcassBlock.WOOL_COLOR_KEY) : DyeColor.WHITE.getId();
 
         boolean rainbow = bet != null && bet.contains(SheepCarcassBlock.RAINBOW_MODE) &&
                 bet.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
-        tooltip.add(SheepCarcassBlockItem.woolLine(DyeColor.byId(id), rainbow));
+        tooltip.add(SheepCarcassBlockItem.woolLine(colorId, rainbow));
     }
 
     @Override

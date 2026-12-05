@@ -25,6 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.TanningRackBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.common.ModTags;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
@@ -126,11 +127,12 @@ public class TanningRackBlock extends Block implements EntityBlock {
                 return InteractionResult.SUCCESS;
             }
 
-            if (held.getItem() instanceof DyeItem dyeItem) {
+            Integer colorId = ColorDictionary.fromDye(held.getItem());
+            if (colorId != null) {
                 if (!(hide.getItem() instanceof SheepFur)) return InteractionResult.PASS;
-                if (SheepFur.woolColor(hide) == dyeItem.getDyeColor()) return InteractionResult.PASS;
+                if (SheepFur.woolColor(hide) == colorId) return InteractionResult.PASS;
                 ItemStack dyed = hide.copy();
-                dyed.getOrCreateTag().putInt(SheepCarcassBlock.WOOL_COLOR_KEY, dyeItem.getDyeColor().getId());
+                dyed.getOrCreateTag().putInt(SheepCarcassBlock.WOOL_COLOR_KEY, colorId);
                 be.setHide(dyed);
                 if (!player.isCreative()) held.shrink(1);
                 level.sendBlockUpdated(pos, state, state, 3);

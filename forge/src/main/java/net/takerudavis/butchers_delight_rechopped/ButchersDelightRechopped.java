@@ -18,6 +18,7 @@ import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -38,6 +39,7 @@ import net.takerudavis.butchers_delight_rechopped.client.carcass.*;
 import net.takerudavis.butchers_delight_rechopped.client.head.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
+import net.takerudavis.butchers_delight_rechopped.compat.DyenamicsCompat;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
@@ -92,6 +94,10 @@ public class ButchersDelightRechopped {
         CommonSounds.ROASTER_SIZZLE = ModSounds.ROASTER_SIZZLE.get();
         CommonSounds.TANNING_PLACE   = ModSounds.TANNING_PLACE.get();
         CommonSounds.TANNING_CUT   = ModSounds.TANNING_CUT.get();
+
+        if (ModList.get().isLoaded("dyenamics")) {
+            event.enqueueWork(DyenamicsCompat::init);
+        }
     }
 
     // Add the mod's items to the mod's main tab

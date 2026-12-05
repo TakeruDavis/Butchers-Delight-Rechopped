@@ -25,6 +25,7 @@ import net.takerudavis.butchers_delight_rechopped.client.carcass.SheepWoolRender
 import net.takerudavis.butchers_delight_rechopped.client.carcass.SheepWoolRoasterRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
@@ -63,7 +64,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         if (entity instanceof Sheep sheep) {
             if (sheep.isBaby()) return null;
             CompoundTag data = new CompoundTag();
-            data.putInt(WOOL_COLOR_KEY, sheep.getColor().getId());
+            data.putInt(WOOL_COLOR_KEY, ColorDictionary.fromSheep(sheep));
             Component customName = sheep.getCustomName();
             data.putBoolean(RAINBOW_MODE, customName != null && customName.getString().equals("jeb_"));
             return data;
@@ -76,8 +77,8 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         return new ResourceLocation("minecraft", "textures/entity/sheep/sheep.png");
     }
 
-    public static ItemStack woolStack(DyeColor color, int count) {
-        Block wool = BuiltInRegistries.BLOCK.get(new ResourceLocation(color.getName() + "_wool"));
+    public static ItemStack woolStack(int colorId, int count) {
+        Block wool = BuiltInRegistries.BLOCK.get( ColorDictionary.getColorEntry(colorId).woolBlockId());
         return new ItemStack(wool, count);
     }
 
@@ -142,11 +143,11 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
-    public boolean applyDye(DyeColor color, CompoundTag blockStateTag, CompoundTag carcassData) {
+    public boolean applyDye(int colorId, CompoundTag blockStateTag, CompoundTag carcassData) {
         if (!ProcessingStage.INTACT.getSerializedName().equals(
                 blockStateTag.getString(AbstractCarcassBlock.STAGE.getName()))) return false;
-        if (carcassData.getInt(WOOL_COLOR_KEY) == color.getId()) return false;
-        carcassData.putInt(WOOL_COLOR_KEY, color.getId());
+        if (carcassData.getInt(WOOL_COLOR_KEY) == colorId) return false;
+        carcassData.putInt(WOOL_COLOR_KEY, colorId);
         return true;
     }
 
@@ -182,7 +183,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
-        return List.of(woolStack(DyeColor.byId(carcassData.getInt(WOOL_COLOR_KEY)), 1 + random.nextInt(3)));
+        return List.of(woolStack(carcassData.getInt(WOOL_COLOR_KEY), 1 + random.nextInt(3)));
     }
 
     @Override
@@ -228,10 +229,12 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         ItemStack stack = player.getItemInHand(hand);
 
-        if (stack.getItem() instanceof DyeItem dyeItem && state.getValue(STAGE) == ProcessingStage.INTACT) {
+        Integer colorId = ColorDictionary.fromDye(stack.getItem());
+        if (colorId != null && state.getValue(STAGE) == ProcessingStage.INTACT) {
             if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
                 CompoundTag data = be.getCarcassData();
-                data.putInt(WOOL_COLOR_KEY, dyeItem.getDyeColor().getId());
+                if (data.getInt(WOOL_COLOR_KEY) == colorId) return InteractionResult.PASS;
+                data.putInt(WOOL_COLOR_KEY, colorId);
                 be.setChanged();
                 level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
                 if (!player.isCreative()) stack.shrink(1);

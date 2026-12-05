@@ -89,5 +89,24 @@
   "tooltip.butchers_delight_rechopped.rabbit_carcass.limb.leg0": "Front Left Leg",
   "tooltip.butchers_delight_rechopped.rabbit_carcass.limb.leg1": "Front Right Leg",
   "tooltip.butchers_delight_rechopped.rabbit_carcass.limb.leg2": "Back Left Leg",
-  "tooltip.butchers_delight_rechopped.rabbit_carcass.limb.leg3": "Back Right Leg"
+  "tooltip.butchers_delight_rechopped.rabbit_carcass.limb.leg3": "Back Right Leg",
+
+  "color.dyenamics.peach": "Peach",
+  "color.dyenamics.aquamarine": "Aquamarine",
+  "color.dyenamics.fluorescent": "Fluorescent",
+  "color.dyenamics.mint": "Mint",
+  "color.dyenamics.maroon": "Maroon",
+  "color.dyenamics.bubblegum": "Bubblegum",
+  "color.dyenamics.lavender": "Lavender",
+  "color.dyenamics.persimmon": "Persimmon",
+  "color.dyenamics.cherenkov": "Cherenkov",
+  "color.dyenamics.amber": "Amber",
+  "color.dyenamics.honey": "Honey",
+  "color.dyenamics.ultramarine": "Ultramarine",
+  "color.dyenamics.spring_green": "Spring Green",
+  "color.dyenamics.rose": "Rose",
+  "color.dyenamics.navy": "Navy",
+  "color.dyenamics.icy_blue": "Icy Blue",
+  "color.dyenamics.wine": "Wine",
+  "color.dyenamics.conifer": "Conifer"
 }

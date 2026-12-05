@@ -39,6 +39,10 @@ dependencies {
     modImplementation files('../libs/mclib-forge-20.jar')
     mclibSource "com.eliotlash.mclib:mclib:20"
 
+    // Optional soft-compat testing: Dyenamics 3.2.0 (MC 1.20.1 Forge)
+    modCompileOnly "curse.maven:dyenamics-509276:5353528"
+    modLocalRuntime "curse.maven:dyenamics-509276:5353528"
+
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
 }

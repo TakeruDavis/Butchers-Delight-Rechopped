@@ -9,7 +9,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -28,6 +27,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
@@ -131,8 +131,9 @@ public class RoasterBlock extends BaseEntityBlock {
                 return InteractionResult.SUCCESS;
             }
 
-            if (held.getItem() instanceof DyeItem dyeItem) {
-                if (!acb.applyDye(dyeItem.getDyeColor(), bst, carcassData)) return InteractionResult.PASS;
+            Integer colorId = ColorDictionary.fromDye(held.getItem());
+            if (colorId != null) {
+                if (!acb.applyDye(colorId, bst, carcassData)) return InteractionResult.PASS;
                 carcass.getOrCreateTagElement("BlockEntityTag").put("CarcassData", carcassData);
                 if (!player.isCreative()) held.shrink(1);
                 be.setChanged();

@@ -143,7 +143,10 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
-        return List.of(SheepCarcassBlock.woolStack(variantToColor(carcassData.getString(VARIANT_KEY)), 1 + random.nextInt(3)));
+        return List.of(SheepCarcassBlock.woolStack(
+                variantToColor(carcassData.getString(VARIANT_KEY)).getId(),
+                1 + random.nextInt(3))
+        );
     }
 
     @Override

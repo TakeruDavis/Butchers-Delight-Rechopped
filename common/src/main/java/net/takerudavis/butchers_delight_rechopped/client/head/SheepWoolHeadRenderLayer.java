@@ -3,6 +3,7 @@ package net.takerudavis.butchers_delight_rechopped.client.head;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.SheepHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.AbstractSheepWoolRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoRenderer;
 
@@ -14,6 +15,7 @@ public class SheepWoolHeadRenderLayer extends AbstractSheepWoolRenderLayer<Abstr
         if (!(animatable instanceof SheepHeadBlockEntity sheepHead)) return null;
         boolean rainbow = sheepHead.isRainbow();
         int offset = animatable.getBlockPos().hashCode();
-        return new SheepWoolContext(false, sheepHead.getWoolColor().getTextureDiffuseColors(), rainbow, offset);
+        int colorId = sheepHead.getWoolColor();
+        return new SheepWoolContext(false, ColorDictionary.getColorEntry(colorId).rgb(), rainbow, offset);
     }
 }

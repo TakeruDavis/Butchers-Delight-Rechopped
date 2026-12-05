@@ -10,6 +10,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 
@@ -27,10 +28,10 @@ final public class SheepFur extends AbstractFurItem<SheepHide> {
         return new ResourceLocation(ButchersConstants.MODID, "block/tanning_rack/hide/sheep_fur");
     }
 
-    public static DyeColor woolColor(ItemStack stack) {
+    public static int woolColor(ItemStack stack) {
         CompoundTag tag = stack.getTag();
-        if (tag == null || !tag.contains(SheepCarcassBlock.WOOL_COLOR_KEY)) return DyeColor.WHITE;
-        return DyeColor.byId(tag.getInt(SheepCarcassBlock.WOOL_COLOR_KEY));
+        if (tag == null || !tag.contains(SheepCarcassBlock.WOOL_COLOR_KEY)) return DyeColor.WHITE.getId();
+        return tag.getInt(SheepCarcassBlock.WOOL_COLOR_KEY);
     }
 
     @Override
@@ -46,7 +47,7 @@ final public class SheepFur extends AbstractFurItem<SheepHide> {
 
     @Override
     public float[] getRackTint(ItemStack stack) {
-         return woolColor(stack).getTextureDiffuseColors();
+         return ColorDictionary.getColorEntry(woolColor(stack)).rgb();
     }
 
     @Override

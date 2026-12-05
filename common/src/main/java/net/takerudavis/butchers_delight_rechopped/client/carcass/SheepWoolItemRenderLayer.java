@@ -1,11 +1,11 @@
 package net.takerudavis.butchers_delight_rechopped.client.carcass;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
@@ -26,8 +26,8 @@ public class SheepWoolItemRenderLayer extends AbstractSheepWoolRenderLayer<Carca
         if (!ProcessingStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName()))) return null;
         boolean beheaded = "true".equals(bst.getString(AbstractCarcassBlock.BEHEADED.getName()));
         CompoundTag carcassData = CarcassBlockItem.getCarcassData(stack);
-        DyeColor color = DyeColor.byId(carcassData.getInt(SheepCarcassBlock.WOOL_COLOR_KEY));
+        int colorId = carcassData.getInt(SheepCarcassBlock.WOOL_COLOR_KEY);
         boolean rainbow = carcassData.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
-        return new SheepWoolContext(beheaded, color.getTextureDiffuseColors(), rainbow, 0);
+        return new SheepWoolContext(beheaded, ColorDictionary.getColorEntry(colorId).rgb(), rainbow, 0);
     }
 }
