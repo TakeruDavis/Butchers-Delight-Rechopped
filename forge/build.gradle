@@ -43,6 +43,12 @@ dependencies {
     modCompileOnly "curse.maven:dyenamics-509276:5353528"
     modLocalRuntime "curse.maven:dyenamics-509276:5353528"
 
+    // Dye Depot (Forge 1.20.1, 1.2.3) - dev runtime only, for colour compat testing
+    modLocalRuntime "maven.modrinth:dye-depot:TxJLqc2c"
+    // Dye Depot bundles MixinExtras via jar-in-jar, which the classpath dev run does not unpack
+    modLocalRuntime "io.github.llamalad7:mixinextras-forge:0.4.1"
+    forgeRuntimeLibrary "io.github.llamalad7:mixinextras-common:0.4.1"
+
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
 }

@@ -131,7 +131,7 @@ public class RoasterBlock extends BaseEntityBlock {
                 return InteractionResult.SUCCESS;
             }
 
-            Integer colorId = ColorDictionary.fromDye(held.getItem());
+            String colorId = ColorDictionary.fromDye(held.getItem());
             if (colorId != null) {
                 if (!acb.applyDye(colorId, bst, carcassData)) return InteractionResult.PASS;
                 carcass.getOrCreateTagElement("BlockEntityTag").put("CarcassData", carcassData);

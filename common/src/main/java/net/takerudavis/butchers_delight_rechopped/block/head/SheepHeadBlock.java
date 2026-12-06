@@ -59,8 +59,9 @@ public class SheepHeadBlock extends SkullBlock implements ItemTooltipProvider {
     @Override
     public void appendItemTooltip(ItemStack stack, List<Component> tooltip) {
         CompoundTag bet = stack.getTagElement("BlockEntityTag");
-        int colorId = bet != null && bet.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
-                ? bet.getInt(SheepCarcassBlock.WOOL_COLOR_KEY) : DyeColor.WHITE.getId();
+        String colorId = bet != null && bet.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
+                ? bet.getString(SheepCarcassBlock.WOOL_COLOR_KEY)
+                : "minecraft:" + DyeColor.WHITE.getSerializedName();
 
         boolean rainbow = bet != null && bet.contains(SheepCarcassBlock.RAINBOW_MODE) &&
                 bet.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
@@ -83,7 +84,7 @@ public class SheepHeadBlock extends SkullBlock implements ItemTooltipProvider {
 
     public static InteractionResult applyDye(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        Integer colorId = ColorDictionary.fromDye(stack.getItem());
+        String colorId = ColorDictionary.fromDye(stack.getItem());
         if (colorId == null) return InteractionResult.PASS;
         if (!(level.getBlockEntity(pos) instanceof SheepHeadBlockEntity be) || be.getWoolColor() == colorId) {
             return InteractionResult.PASS;

@@ -110,7 +110,7 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
             if (bst == null || !bst.contains(AbstractCarcassBlock.STAGE.getName())
                     || bst.getString(AbstractCarcassBlock.STAGE.getName()).equals(ProcessingStage.INTACT.getSerializedName())) {
 
-                int colorId = CarcassBlockItem.getCarcassData(carcass).getInt(SheepCarcassBlock.WOOL_COLOR_KEY);
+                String colorId = CarcassBlockItem.getCarcassData(carcass).getString(SheepCarcassBlock.WOOL_COLOR_KEY);
                 lum = ColorDictionary.getColorEntry(colorId).luminosity();
             }
         }

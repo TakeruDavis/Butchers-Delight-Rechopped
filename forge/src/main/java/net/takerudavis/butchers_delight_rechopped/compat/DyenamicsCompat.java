@@ -18,7 +18,7 @@ public class DyenamicsCompat {
         for (DyenamicDyeColor color : DyenamicDyeColor.dyenamicValues()) {
             ColorDictionary.register(
                     new ColorDictionary.Entry(
-                            color.getId(),
+                            "dyenamics:" + color.getSerializedName(),
                             color.getColorComponentValues(),
                             "color.dyenamics." + color.getSerializedName(),
                             new ResourceLocation(Dyenamics.MOD_ID, color.getSerializedName() + "_wool"),
@@ -29,11 +29,11 @@ public class DyenamicsCompat {
         }
 
         ColorDictionary.registerSheepExtractor(
-                entity -> entity instanceof DyenamicSheep ds ? ds.getDyenamicColor().getId() : null
+                entity -> entity instanceof DyenamicSheep ds ? "dyenamics:" + ds.getDyenamicColor().getSerializedName() : null
         );
 
         ColorDictionary.registerDyeExtractor(
-                item -> item instanceof DyenamicDyeItem di ? di.getDyeColor().getId() : null
+                item -> item instanceof DyenamicDyeItem di ? "dyenamics:" + di.getDyeColor().getSerializedName() : null
         );
     }
 

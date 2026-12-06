@@ -71,7 +71,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         if (entity instanceof Sheep sheep) {
             if (sheep.isBaby()) return null;
             CompoundTag data = new CompoundTag();
-            data.putInt(WOOL_COLOR_KEY, ColorDictionary.fromSheep(sheep));
+            data.putString(WOOL_COLOR_KEY, ColorDictionary.fromSheep(sheep));
             Component customName = sheep.getCustomName();
             data.putBoolean(RAINBOW_MODE, customName != null && customName.getString().equals("jeb_"));
             return data;
@@ -88,7 +88,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         if (level.isClientSide()) return;
         if (!(level.getBlockEntity(pos) instanceof CarcassBlockEntity be)) return;
         int lum = state.getValue(STAGE) == ProcessingStage.INTACT ?
-                ColorDictionary.getColorEntry(be.getCarcassData().getInt(WOOL_COLOR_KEY)).luminosity() : 0;
+                ColorDictionary.getColorEntry(be.getCarcassData().getString(WOOL_COLOR_KEY)).luminosity() : 0;
 
         if (state.getValue(ColorDictionary.LIGHT) != lum) {
             level.setBlock(pos, state.setValue(ColorDictionary.LIGHT, lum), Block.UPDATE_ALL);
@@ -101,7 +101,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         syncLight(level, blockPos, blockState);
     }
 
-    public static ItemStack woolStack(int colorId, int count) {
+    public static ItemStack woolStack(String colorId, int count) {
         Block wool = BuiltInRegistries.BLOCK.get( ColorDictionary.getColorEntry(colorId).woolBlockId());
         return new ItemStack(wool, count);
     }
@@ -115,7 +115,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
         if (carcassData.contains(WOOL_COLOR_KEY)) {
             stack.getOrCreateTagElement("BlockEntityTag")
-                    .putInt(WOOL_COLOR_KEY, carcassData.getInt(WOOL_COLOR_KEY));
+                    .putString(WOOL_COLOR_KEY, carcassData.getString(WOOL_COLOR_KEY));
         }
 
         if (carcassData.contains(RAINBOW_MODE)) {
@@ -167,11 +167,11 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
-    public boolean applyDye(int colorId, CompoundTag blockStateTag, CompoundTag carcassData) {
+    public boolean applyDye(String colorId, CompoundTag blockStateTag, CompoundTag carcassData) {
         if (!ProcessingStage.INTACT.getSerializedName().equals(
                 blockStateTag.getString(AbstractCarcassBlock.STAGE.getName()))) return false;
-        if (carcassData.getInt(WOOL_COLOR_KEY) == colorId) return false;
-        carcassData.putInt(WOOL_COLOR_KEY, colorId);
+        if (carcassData.getString(WOOL_COLOR_KEY).equals(colorId)) return false;
+        carcassData.putString(WOOL_COLOR_KEY, colorId);
         return true;
     }
 
@@ -213,7 +213,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
-        return List.of(woolStack(carcassData.getInt(WOOL_COLOR_KEY), 1 + random.nextInt(3)));
+        return List.of(woolStack(carcassData.getString(WOOL_COLOR_KEY), 1 + random.nextInt(3)));
     }
 
     @Override
@@ -265,12 +265,12 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         ItemStack stack = player.getItemInHand(hand);
 
-        Integer colorId = ColorDictionary.fromDye(stack.getItem());
+        String colorId = ColorDictionary.fromDye(stack.getItem());
         if (colorId != null && state.getValue(STAGE) == ProcessingStage.INTACT) {
             if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
                 CompoundTag data = be.getCarcassData();
-                if (data.getInt(WOOL_COLOR_KEY) == colorId) return InteractionResult.PASS;
-                data.putInt(WOOL_COLOR_KEY, colorId);
+                if (data.getString(WOOL_COLOR_KEY).equals(colorId)) return InteractionResult.PASS;
+                data.putString(WOOL_COLOR_KEY, colorId);
                 be.setChanged();
                 syncLight(level, pos, state);
                 level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);

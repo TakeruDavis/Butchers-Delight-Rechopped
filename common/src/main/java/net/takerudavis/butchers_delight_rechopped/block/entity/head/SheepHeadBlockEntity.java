@@ -15,7 +15,7 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
 
     public static BlockEntityType<SheepHeadBlockEntity> TYPE;
 
-    private int woolColor = DyeColor.WHITE.getId();
+    private String woolColor = "minecraft:" + DyeColor.WHITE.getSerializedName();
 
     private boolean rainbow = false;
 
@@ -31,7 +31,7 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
     @Override
     protected void saveAdditional(CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
-        compoundTag.putInt(SheepCarcassBlock.WOOL_COLOR_KEY, woolColor);
+        compoundTag.putString(SheepCarcassBlock.WOOL_COLOR_KEY, woolColor);
         compoundTag.putBoolean(SheepCarcassBlock.RAINBOW_MODE,  rainbow);
     }
 
@@ -40,8 +40,8 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
         super.load(compoundTag);
 
         woolColor = compoundTag.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
-                ? compoundTag.getInt(SheepCarcassBlock.WOOL_COLOR_KEY)
-                : DyeColor.WHITE.getId();
+                ? compoundTag.getString(SheepCarcassBlock.WOOL_COLOR_KEY)
+                : "minecraft:" + DyeColor.WHITE.getSerializedName();
 
         rainbow = compoundTag.contains(SheepCarcassBlock.RAINBOW_MODE)
                 && compoundTag.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
@@ -62,12 +62,12 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
         return new ResourceLocation("minecraft", "entity.sheep.ambient");
     }
 
-    public void setWoolColor(int woolColor) {
+    public void setWoolColor(String woolColor) {
         this.woolColor = woolColor;
         setChanged();
     }
 
-    public int getWoolColor() {
+    public String getWoolColor() {
         return woolColor;
     }
 

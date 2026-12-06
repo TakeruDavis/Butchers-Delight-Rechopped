@@ -15,7 +15,7 @@ public class SheepWoolHeadRenderLayer extends AbstractSheepWoolRenderLayer<Abstr
         if (!(animatable instanceof SheepHeadBlockEntity sheepHead)) return null;
         boolean rainbow = sheepHead.isRainbow();
         int offset = animatable.getBlockPos().hashCode();
-        int colorId = sheepHead.getWoolColor();
+        String colorId = sheepHead.getWoolColor();
         return new SheepWoolContext(false, ColorDictionary.getColorEntry(colorId), rainbow, offset);
     }
 }

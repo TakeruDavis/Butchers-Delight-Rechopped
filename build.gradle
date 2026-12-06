@@ -28,6 +28,10 @@ subprojects {
             url 'https://cursemaven.com'
             content { includeGroup 'curse.maven' }
         }
+        maven {
+            url 'https://api.modrinth.com/maven'
+            content { includeGroup 'maven.modrinth' }
+        }
     }
 
     dependencies {

@@ -37,7 +37,7 @@ final public class LlamaFur extends AbstractFurItem<LlamaHide> {
     @Override
     public List<ItemStack> getShearDrops(ItemStack stack, RandomSource random) {
         return List.of(SheepCarcassBlock.woolStack(
-                LlamaCarcassBlock.variantToColor(variant(stack)).getId(),
+                LlamaCarcassBlock.variantToColor(variant(stack)),
                 1 + random.nextInt(2))
         );
     }

@@ -28,7 +28,7 @@ public class SheepWoolRoasterRenderLayer extends AbstractSheepWoolRenderLayer<Ro
         if (!ProcessingStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName()))) return null;
         boolean beheaded = "true".equals(bst.getString(AbstractCarcassBlock.BEHEADED.getName()));
         CompoundTag carcassData = CarcassBlockItem.getCarcassData(carcassStack);
-        int colorId = carcassData.getInt(SheepCarcassBlock.WOOL_COLOR_KEY);
+        String colorId = carcassData.getString(SheepCarcassBlock.WOOL_COLOR_KEY);
         boolean rainbow = carcassData.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
         int offset = animatable.getBlockPos().hashCode();
         return new SheepWoolContext(beheaded, ColorDictionary.getColorEntry(colorId), rainbow, offset);

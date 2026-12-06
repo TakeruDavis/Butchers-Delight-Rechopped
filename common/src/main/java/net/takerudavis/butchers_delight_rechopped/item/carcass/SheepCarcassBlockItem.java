@@ -41,7 +41,7 @@ public class SheepCarcassBlockItem extends CarcassBlockItem {
         return rainbowTick((int) (now / 50), (now % 50) / 50f, 0);
     }
 
-    public static Component woolLine(int colorId, boolean rainbow) {
+    public static Component woolLine(String colorId, boolean rainbow) {
         float[] c;
         ColorDictionary.Entry colorEntry = ColorDictionary.getColorEntry(colorId);
         if (rainbow) {
@@ -71,7 +71,7 @@ public class SheepCarcassBlockItem extends CarcassBlockItem {
     protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
         if (!carcassData.contains(SheepCarcassBlock.WOOL_COLOR_KEY)) return;
         tooltip.add(woolLine(
-                carcassData.getInt(SheepCarcassBlock.WOOL_COLOR_KEY),
+                carcassData.getString(SheepCarcassBlock.WOOL_COLOR_KEY),
                 carcassData.getBoolean(SheepCarcassBlock.RAINBOW_MODE))
         );
     }

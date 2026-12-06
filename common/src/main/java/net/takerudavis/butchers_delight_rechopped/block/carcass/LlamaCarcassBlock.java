@@ -133,18 +133,19 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
         return lootTable("burn_outer");
     }
 
-    public static DyeColor variantToColor(String variant) {
+    public static String variantToColor(String variant) {
         return switch (variant) {
-            case "brown" -> DyeColor.BROWN;
-            case "gray" -> DyeColor.LIGHT_GRAY;
-            default -> DyeColor.WHITE;
+            case "brown" -> "minecraft:" + DyeColor.BROWN.getSerializedName();
+            case "gray" -> "minecraft:" + DyeColor.LIGHT_GRAY.getSerializedName();
+            case "creamy" -> "dye_depot:beige";
+            default -> "minecraft:" + DyeColor.WHITE.getSerializedName();
         };
     }
 
     @Override
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
         return List.of(SheepCarcassBlock.woolStack(
-                variantToColor(carcassData.getString(VARIANT_KEY)).getId(),
+                variantToColor(carcassData.getString(VARIANT_KEY)),
                 1 + random.nextInt(3))
         );
     }

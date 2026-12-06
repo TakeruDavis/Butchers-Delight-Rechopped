@@ -28,10 +28,10 @@ final public class SheepFur extends AbstractFurItem<SheepHide> {
         return new ResourceLocation(ButchersConstants.MODID, "block/tanning_rack/hide/sheep_fur");
     }
 
-    public static int woolColor(ItemStack stack) {
+    public static String woolColor(ItemStack stack) {
         CompoundTag tag = stack.getTag();
-        if (tag == null || !tag.contains(SheepCarcassBlock.WOOL_COLOR_KEY)) return DyeColor.WHITE.getId();
-        return tag.getInt(SheepCarcassBlock.WOOL_COLOR_KEY);
+        if (tag == null || !tag.contains(SheepCarcassBlock.WOOL_COLOR_KEY)) return "minecraft:" + DyeColor.WHITE.getSerializedName();
+        return tag.getString(SheepCarcassBlock.WOOL_COLOR_KEY);
     }
 
     @Override

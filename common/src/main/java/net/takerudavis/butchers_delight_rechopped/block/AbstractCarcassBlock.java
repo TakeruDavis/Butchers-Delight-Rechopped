@@ -344,7 +344,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
     public void attachItemRenderLayers(GeoItemRenderer<CarcassBlockItem> renderer) {}
     public void attachRoasterRenderLayers(GeoBlockRenderer<RoasterBlockEntity> renderer) {}
 
-    public boolean applyDye(int colorId, CompoundTag blockStateTag, CompoundTag carcassData) {
+    public boolean applyDye(String colorId, CompoundTag blockStateTag, CompoundTag carcassData) {
         return false;
     }
 

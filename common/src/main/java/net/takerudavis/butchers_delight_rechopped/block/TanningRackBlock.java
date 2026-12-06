@@ -127,12 +127,12 @@ public class TanningRackBlock extends Block implements EntityBlock {
                 return InteractionResult.SUCCESS;
             }
 
-            Integer colorId = ColorDictionary.fromDye(held.getItem());
+            String colorId = ColorDictionary.fromDye(held.getItem());
             if (colorId != null) {
                 if (!(hide.getItem() instanceof SheepFur)) return InteractionResult.PASS;
-                if (SheepFur.woolColor(hide) == colorId) return InteractionResult.PASS;
+                if (SheepFur.woolColor(hide).equals(colorId)) return InteractionResult.PASS;
                 ItemStack dyed = hide.copy();
-                dyed.getOrCreateTag().putInt(SheepCarcassBlock.WOOL_COLOR_KEY, colorId);
+                dyed.getOrCreateTag().putString(SheepCarcassBlock.WOOL_COLOR_KEY, colorId);
                 be.setHide(dyed);
                 if (!player.isCreative()) held.shrink(1);
                 level.sendBlockUpdated(pos, state, state, 3);
