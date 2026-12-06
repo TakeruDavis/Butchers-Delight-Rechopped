@@ -6,6 +6,7 @@ import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -22,6 +23,8 @@ public class ColorDictionary {
 
     private static final List<Function<Item, Integer>> DYE_EXTRACTORS = new ArrayList<>();
 
+    public static final IntegerProperty LIGHT = IntegerProperty.create("light", 0, 15);
+
     public record Entry(
             int id,
             float[] rgb,
@@ -29,7 +32,12 @@ public class ColorDictionary {
             ResourceLocation woolBlockId,
             DyeColor vanillaFallback,
             int luminosity
-    ) {}
+    ) {
+        @Override
+        public float[] rgb() {
+            return rgb.clone();
+        }
+    }
 
     static {
         for (DyeColor dyeColor : DyeColor.values()) {

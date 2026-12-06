@@ -38,6 +38,7 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntit
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.common.ModTags;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
@@ -277,7 +278,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         if (heldItem.is(Items.SHEARS) && shearStage != null) {
             if (state.getValue(STAGE) == ProcessingStage.INTACT && !level.isClientSide()) {
                 level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.NEUTRAL, 1.0f, 1.0f);
-                level.setBlock(pos, state.setValue(STAGE, shearStage), Block.UPDATE_ALL);
+                level.setBlock(pos, getShearedState(state), Block.UPDATE_ALL);
                 CompoundTag carcassData = level.getBlockEntity(pos) instanceof CarcassBlockEntity be
                         ? be.getCarcassData() : new CompoundTag();
                 for (ItemStack drop : getShearDrops(carcassData, level.random)) {
@@ -303,6 +304,10 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
     public boolean isSkinnable() {
         return true;
+    }
+
+    public BlockState getShearedState(BlockState state) {
+        return state.setValue(STAGE, ProcessingStage.SHEARED);
     }
 
     public BlockState getSkinnedState(BlockState state) {
@@ -400,7 +405,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         CompoundTag blockStateTag = new CompoundTag();
         for (Property<?> property : state.getProperties()) {
             if (property == FACING) continue;
-            if (property.getName().equals("hooked")) continue;
+            if (property == AbstractHookableCarcassBlock.HOOKED) continue;
+            if (property == ColorDictionary.LIGHT) continue;
             writeProperty(blockStateTag, property, state);
         }
         if (!blockStateTag.isEmpty()) {

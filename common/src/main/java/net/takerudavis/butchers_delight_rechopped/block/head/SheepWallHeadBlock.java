@@ -1,20 +1,42 @@
 package net.takerudavis.butchers_delight_rechopped.block.head;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.WallSkullBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.phys.BlockHitResult;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.SheepHeadBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class SheepWallHeadBlock extends WallSkullBlock {
     public SheepWallHeadBlock(Properties properties) {
         super(SkullBlock.Types.PLAYER, properties);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(ColorDictionary.LIGHT);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        SheepHeadBlock.syncLight(level, pos, state);
     }
 
     @Override
@@ -32,4 +54,15 @@ public class SheepWallHeadBlock extends WallSkullBlock {
         return AbstractHeadBlockEntity.withData(super.getCloneItemStack(level, pos, state), level, pos);
     }
 
+    public static InteractionResult applyDye(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return SheepHeadBlock.applyDye(state, level, pos, player, hand);
+    }
+
+    @Override
+    public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        InteractionResult result = applyDye(blockState, level, blockPos, player, interactionHand);
+        if (result != InteractionResult.PASS) return result;
+
+        return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
+    }
 }

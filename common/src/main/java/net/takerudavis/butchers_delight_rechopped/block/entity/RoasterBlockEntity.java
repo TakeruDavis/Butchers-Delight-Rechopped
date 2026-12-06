@@ -26,8 +26,11 @@ import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.IRoastableCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.MeatState;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -81,6 +84,7 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
         carcass = stack.copyWithCount(1);
         cookingProgress = 0;
         setChanged();
+        syncLight();
     }
 
     @Override
@@ -92,6 +96,28 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
         ItemStack result = carcass;
         setCarcass(ItemStack.EMPTY);
         return result;
+    }
+
+    protected void syncLight() {
+        if (level == null || level.isClientSide()) return;
+        BlockState current = level.getBlockState(worldPosition);
+        if (!current.is(getBlockState().getBlock())) return;
+
+        int lum = 0;
+
+        if (carcass.getItem() instanceof BlockItem bi && bi.getBlock() instanceof SheepCarcassBlock) {
+            CompoundTag bst = carcass.getTagElement("BlockStateTag");
+            if (bst == null || !bst.contains(AbstractCarcassBlock.STAGE.getName())
+                    || bst.getString(AbstractCarcassBlock.STAGE.getName()).equals(ProcessingStage.INTACT.getSerializedName())) {
+
+                int colorId = CarcassBlockItem.getCarcassData(carcass).getInt(SheepCarcassBlock.WOOL_COLOR_KEY);
+                lum = ColorDictionary.getColorEntry(colorId).luminosity();
+            }
+        }
+
+        if (current.getValue(ColorDictionary.LIGHT) != lum) {
+            level.setBlock(worldPosition, current.setValue(ColorDictionary.LIGHT, lum), Block.UPDATE_ALL);
+        }
     }
 
     public boolean hasCarcass() {
@@ -111,7 +137,7 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
 
         CompoundTag blockStateTag = be.carcass.getOrCreateTagElement("BlockStateTag");
 
-        int effectiveCookTime = soulFire ? (int)(COOK_TIME / 1.25f) : COOK_TIME;
+        int effectiveCookTime = soulFire ? (int) (COOK_TIME / 1.25f) : COOK_TIME;
 
         if (be.carcass.getItem() instanceof BlockItem bi && bi.getBlock() instanceof IRoastableCarcassBlock roastable) {
             ProcessingStage burnTarget = roastable.burnOuterStage();
@@ -135,6 +161,7 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
 
                         be.setChanged();
                         level.sendBlockUpdated(pos, state, state, 3);
+                        be.syncLight();
                     }
                     return;
                 }

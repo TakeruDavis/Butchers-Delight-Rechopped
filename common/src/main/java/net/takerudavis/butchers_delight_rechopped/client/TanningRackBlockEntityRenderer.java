@@ -2,6 +2,7 @@ package net.takerudavis.butchers_delight_rechopped.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.ModelBlockRenderer;
@@ -49,9 +50,13 @@ public class TanningRackBlockEntityRenderer implements BlockEntityRenderer<Tanni
                 ? (fur.isRainbow(stack) ? SheepCarcassBlockItem.rainbowTick((int) time, partialTick, blockEntity.getBlockPos().hashCode()) : fur.getRackTint(stack))
                 : new float[] {1f, 1f, 1f};
 
+        int rackLight = hide instanceof AbstractFurItem<?> fur
+                ? LightTexture.pack(Math.max(LightTexture.block(packedLight), fur.getRackLuminosity(stack)), LightTexture.sky(packedLight))
+                : packedLight;
+
         modelRenderer.renderModel(
                 poseStack.last(), multiBufferSource.getBuffer(RenderType.cutout()), blockEntity.getBlockState(), model,
-                rgb[0], rgb[1], rgb[2], packedLight, packedOverlay
+                rgb[0], rgb[1], rgb[2], rackLight, packedOverlay
         );
         poseStack.popPose();
     }

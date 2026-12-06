@@ -17,6 +17,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
@@ -40,6 +41,12 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     public SheepCarcassBlock(Properties properties) {
         super("sheep", properties);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(ColorDictionary.LIGHT);
     }
 
     @Override
@@ -75,6 +82,23 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public @Nullable ResourceLocation getVanillaSkin(CompoundTag carcassData) {
         return new ResourceLocation("minecraft", "textures/entity/sheep/sheep.png");
+    }
+
+    protected static void syncLight(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide()) return;
+        if (!(level.getBlockEntity(pos) instanceof CarcassBlockEntity be)) return;
+        int lum = state.getValue(STAGE) == ProcessingStage.INTACT ?
+                ColorDictionary.getColorEntry(be.getCarcassData().getInt(WOOL_COLOR_KEY)).luminosity() : 0;
+
+        if (state.getValue(ColorDictionary.LIGHT) != lum) {
+            level.setBlock(pos, state.setValue(ColorDictionary.LIGHT, lum), Block.UPDATE_ALL);
+        }
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos blockPos, BlockState blockState, @Nullable LivingEntity livingEntity, ItemStack itemStack) {
+        super.setPlacedBy(level, blockPos, blockState, livingEntity, itemStack);
+        syncLight(level, blockPos, blockState);
     }
 
     public static ItemStack woolStack(int colorId, int count) {
@@ -172,6 +196,12 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
+    public BlockState getShearedState(BlockState state) {
+        return super.getShearedState(state)
+                .setValue(ColorDictionary.LIGHT, 0);
+    }
+
+    @Override
     public ProcessingStage burnOuterStage() {
         return ProcessingStage.SHEARED;
     }
@@ -184,6 +214,12 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
         return List.of(woolStack(carcassData.getInt(WOOL_COLOR_KEY), 1 + random.nextInt(3)));
+    }
+
+    @Override
+    public BlockState getSkinnedState(BlockState state) {
+        return super.getSkinnedState(state)
+                .setValue(ColorDictionary.LIGHT, 0);
     }
 
     @Override
@@ -236,6 +272,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
                 if (data.getInt(WOOL_COLOR_KEY) == colorId) return InteractionResult.PASS;
                 data.putInt(WOOL_COLOR_KEY, colorId);
                 be.setChanged();
+                syncLight(level, pos, state);
                 level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
                 if (!player.isCreative()) stack.shrink(1);
                 return InteractionResult.SUCCESS;

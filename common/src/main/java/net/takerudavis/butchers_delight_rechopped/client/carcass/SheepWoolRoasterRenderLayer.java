@@ -31,6 +31,6 @@ public class SheepWoolRoasterRenderLayer extends AbstractSheepWoolRenderLayer<Ro
         int colorId = carcassData.getInt(SheepCarcassBlock.WOOL_COLOR_KEY);
         boolean rainbow = carcassData.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
         int offset = animatable.getBlockPos().hashCode();
-        return new SheepWoolContext(beheaded, ColorDictionary.getColorEntry(colorId).rgb(), rainbow, offset);
+        return new SheepWoolContext(beheaded, ColorDictionary.getColorEntry(colorId), rainbow, offset);
     }
 }

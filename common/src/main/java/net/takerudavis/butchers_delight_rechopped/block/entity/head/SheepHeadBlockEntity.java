@@ -62,6 +62,11 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
         return new ResourceLocation("minecraft", "entity.sheep.ambient");
     }
 
+    public void setWoolColor(int woolColor) {
+        this.woolColor = woolColor;
+        setChanged();
+    }
+
     public int getWoolColor() {
         return woolColor;
     }

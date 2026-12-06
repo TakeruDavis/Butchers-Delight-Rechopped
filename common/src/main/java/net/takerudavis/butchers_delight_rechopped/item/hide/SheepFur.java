@@ -51,6 +51,11 @@ final public class SheepFur extends AbstractFurItem<SheepHide> {
     }
 
     @Override
+    public int getRackLuminosity(ItemStack stack) {
+        return ColorDictionary.getColorEntry(woolColor(stack)).luminosity();
+    }
+
+    @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
         tooltip.add(SheepCarcassBlockItem.woolLine(woolColor(stack), isRainbow(stack)));

@@ -55,7 +55,7 @@ public class TanningRackBlock extends Block implements EntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, ColorDictionary.LIGHT);
     }
 
     @Override

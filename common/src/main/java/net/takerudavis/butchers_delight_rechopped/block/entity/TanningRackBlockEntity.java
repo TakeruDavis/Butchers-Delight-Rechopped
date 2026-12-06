@@ -7,9 +7,12 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
 import org.jetbrains.annotations.Nullable;
 
 public class TanningRackBlockEntity extends BlockEntity implements Clearable {
@@ -29,6 +32,14 @@ public class TanningRackBlockEntity extends BlockEntity implements Clearable {
     public void setHide(ItemStack stack) {
         hide = stack.copyWithCount(1);
         setChanged();
+
+        if (level == null || level.isClientSide()) return;
+        BlockState current = level.getBlockState(worldPosition);
+        if (!current.is(getBlockState().getBlock())) return;
+        int lum = hide.getItem() instanceof AbstractFurItem<?> fur ? fur.getRackLuminosity(stack) : 0;
+        if (current.getValue(ColorDictionary.LIGHT) != lum) {
+            level.setBlock(worldPosition, current.setValue(ColorDictionary.LIGHT, lum), Block.UPDATE_ALL);
+        }
     }
 
     @Override

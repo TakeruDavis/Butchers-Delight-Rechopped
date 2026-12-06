@@ -31,4 +31,8 @@ abstract public class AbstractFurItem<T extends AbstractHideItem> extends Abstra
         return new float[] {1f, 1f, 1f};
     }
 
+    public int getRackLuminosity(ItemStack stack) {
+        return 0;
+    }
+
 }

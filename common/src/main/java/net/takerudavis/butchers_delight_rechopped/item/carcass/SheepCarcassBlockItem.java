@@ -42,18 +42,26 @@ public class SheepCarcassBlockItem extends CarcassBlockItem {
     }
 
     public static Component woolLine(int colorId, boolean rainbow) {
-        int rgb;
+        float[] c;
         ColorDictionary.Entry colorEntry = ColorDictionary.getColorEntry(colorId);
         if (rainbow) {
-            float[] c = rainbowNow();
-            rgb = Mth.color(c[0], c[1], c[2]);
+            c = rainbowNow();
         } else {
-            float[] diffuse = colorEntry.rgb();
-            int r = (int) (diffuse[0] * 255);
-            int g = (int) (diffuse[1] * 255);
-            int b = (int) (diffuse[2] * 255);
-            rgb = (r << 16) | (g << 8) | b;
+            c = colorEntry.rgb();
+            int lum = colorEntry.luminosity();
+            if (lum > 0) {
+                float strength = Mth.clamp(lum / 15f, 0f, 1f);
+
+                float pulse = 0.5f + 0.5f * (float) Math.sin(Util.getMillis() / 350.0);
+                float dimFactor = Mth.lerp(strength, 0.85f, 0.72f);
+                float whiteMix = 0.55f * strength;
+
+                c[0] = Mth.lerp(pulse, c[0] * dimFactor, Mth.lerp(whiteMix, c[0], 1f));
+                c[1] = Mth.lerp(pulse, c[1] * dimFactor, Mth.lerp(whiteMix, c[1], 1f));
+                c[2] = Mth.lerp(pulse, c[2] * dimFactor, Mth.lerp(whiteMix, c[2], 1f));
+            }
         }
+        int rgb = Mth.color(c[0], c[1], c[2]);
         return Component.translatable("item.butchers_delight_rechopped.sheep_carcass.wool_color",
                         Component.translatable(colorEntry.translationKey()))
                 .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(rgb)));

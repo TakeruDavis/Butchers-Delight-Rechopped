@@ -1,19 +1,20 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "butchers_delight_rechopped:block/roaster"
+  "multipart": [
+    {
+      "when": { "facing": "north" },
+      "apply": { "model": "butchers_delight_rechopped:block/roaster" }
     },
-    "facing=east": {
-      "model": "butchers_delight_rechopped:block/roaster",
-      "y": 90
+    {
+      "when": { "facing": "east" },
+      "apply": { "model": "butchers_delight_rechopped:block/roaster", "y": 90 }
     },
-    "facing=south": {
-      "model": "butchers_delight_rechopped:block/roaster",
-      "y": 180
+    {
+      "when": { "facing": "south" },
+      "apply": { "model": "butchers_delight_rechopped:block/roaster", "y": 180 }
     },
-    "facing=west": {
-      "model": "butchers_delight_rechopped:block/roaster",
-      "y": 270
+    {
+      "when": { "facing": "west" },
+      "apply": { "model": "butchers_delight_rechopped:block/roaster", "y": 270 }
     }
-  }
+  ]
 }

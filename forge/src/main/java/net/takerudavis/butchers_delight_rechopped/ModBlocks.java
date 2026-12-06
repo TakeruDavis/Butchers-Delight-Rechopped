@@ -18,10 +18,12 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.*;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class ModBlocks {
 
@@ -58,6 +60,7 @@ public class ModBlocks {
             ButchersConstants.ROASTER_ID,
             () -> new RoasterBlock(
                     BlockBehaviour.Properties.of().noOcclusion().sound(SoundType.WOOD)
+                            .lightLevel(state -> state.getValue(ColorDictionary.LIGHT))
             )
     );
 
@@ -70,6 +73,7 @@ public class ModBlocks {
             ButchersConstants.TANNING_RACK_ID,
             () -> new TanningRackBlock(
                     BlockBehaviour.Properties.of().noOcclusion().sound(SoundType.WOOD)
+                            .lightLevel(state -> state.getValue(ColorDictionary.LIGHT))
             )
     );
 
@@ -87,15 +91,22 @@ public class ModBlocks {
     }
 
     public static final RegistryObject<ChickenCarcassBlock> CHICKEN_CARCASS = registerCarcass(
-            BLOCKS.register(ButchersConstants.CHICKEN_CARCASS_ID, () -> new ChickenCarcassBlock(BlockBehaviour.Properties.of().noOcclusion())), EntityType.CHICKEN
+            BLOCKS.register(ButchersConstants.CHICKEN_CARCASS_ID, () -> new ChickenCarcassBlock(
+                    BlockBehaviour.Properties.of().noOcclusion())),
+            EntityType.CHICKEN
     );
 
     public static final RegistryObject<RabbitCarcassBlock> RABBIT_CARCASS = registerCarcass(
-            BLOCKS.register(ButchersConstants.RABBIT_CARCASS_ID, () -> new RabbitCarcassBlock(BlockBehaviour.Properties.of().noOcclusion())), EntityType.RABBIT
+            BLOCKS.register(ButchersConstants.RABBIT_CARCASS_ID, () -> new RabbitCarcassBlock(
+                    BlockBehaviour.Properties.of().noOcclusion())),
+            EntityType.RABBIT
     );
 
     public static final RegistryObject<SheepCarcassBlock> SHEEP_CARCASS = registerCarcass(
-        BLOCKS.register(ButchersConstants.SHEEP_CARCASS_ID, () -> new SheepCarcassBlock(BlockBehaviour.Properties.of().noOcclusion())), EntityType.SHEEP
+        BLOCKS.register(ButchersConstants.SHEEP_CARCASS_ID, () -> new SheepCarcassBlock(
+                BlockBehaviour.Properties.of().noOcclusion()
+                        .lightLevel(state -> state.getValue(ColorDictionary.LIGHT)))
+        ), EntityType.SHEEP
     );
 
     public static final HeadRegistration<SheepHeadBlockEntity> SHEEP_HEAD = registerHead(
@@ -103,7 +114,8 @@ public class ModBlocks {
             ButchersConstants.SHEEP_WALL_HEAD_ID,
             SheepHeadBlock::new,
             SheepWallHeadBlock::new,
-            SheepHeadBlockEntity::new
+            SheepHeadBlockEntity::new,
+            true
     );
 
     public static final RegistryObject<CowCarcassBlock> COW_CARCASS = registerCarcass(
@@ -183,15 +195,29 @@ public class ModBlocks {
             RegistryObject<BlockEntityType<E>> blockEntity,
             BlockEntityType.BlockEntitySupplier<E> factory) {}
 
+
     public static <E extends AbstractHeadBlockEntity> HeadRegistration<E> registerHead(
             String id, String wallId,
             Function<BlockBehaviour.Properties, ? extends Block> standingFactory,
             Function<BlockBehaviour.Properties, ? extends Block> wallFactory,
             BlockEntityType.BlockEntitySupplier<E> beFactory
     ) {
-        RegistryObject<Block> standing = BLOCKS.register(id, () -> standingFactory.apply(headProperties()));
-        RegistryObject<Block> wall = BLOCKS.register(wallId, () -> wallFactory.apply(headProperties()));
+        return registerHead(id, wallId, standingFactory, wallFactory, beFactory, false);
+    }
 
+    public static <E extends AbstractHeadBlockEntity> HeadRegistration<E> registerHead(
+            String id, String wallId,
+            Function<BlockBehaviour.Properties, ? extends Block> standingFactory,
+            Function<BlockBehaviour.Properties, ? extends Block> wallFactory,
+            BlockEntityType.BlockEntitySupplier<E> beFactory,
+            boolean emmisive
+    ) {
+        Supplier<BlockBehaviour.Properties> props = () ->
+               emmisive
+                    ? headProperties().lightLevel(state -> state.getValue(ColorDictionary.LIGHT))
+                    : headProperties();
+        RegistryObject<Block> standing = BLOCKS.register(id, () -> standingFactory.apply(props.get()));
+        RegistryObject<Block> wall = BLOCKS.register(wallId, () -> wallFactory.apply(props.get()));
         HeadRegistration<E> headRegistration = new HeadRegistration<>(
                 standing,
                 wall,

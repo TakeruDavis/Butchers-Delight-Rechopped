@@ -49,7 +49,7 @@ public class RoasterBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, HAS_CARCASS);
+        builder.add(FACING, HAS_CARCASS, ColorDictionary.LIGHT);
     }
 
     @Override
@@ -110,8 +110,8 @@ public class RoasterBlock extends BaseEntityBlock {
                 level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                 ((IRoastableCarcassBlock) acb).processRoasted(level, pos, carcassState, player);
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-                be.removeCarcass();
                 level.setBlockAndUpdate(pos, state.setValue(HAS_CARCASS, false));
+                be.removeCarcass();
                 return InteractionResult.SUCCESS;
             }
 
@@ -142,8 +142,8 @@ public class RoasterBlock extends BaseEntityBlock {
             }
 
             if (held.isEmpty() && hand == InteractionHand.MAIN_HAND) {
-                player.getInventory().add(be.removeCarcass());
                 level.setBlockAndUpdate(pos, state.setValue(HAS_CARCASS, false));
+                player.getInventory().add(be.removeCarcass());
                 // TODO: play retrieval sound
                 return InteractionResult.SUCCESS;
             }
@@ -153,9 +153,9 @@ public class RoasterBlock extends BaseEntityBlock {
             if (!roastable.canRoast(carcassState)) return InteractionResult.PASS;
             if (bst != null && ProcessingStage.DELIMBED.getSerializedName().equals(
                     bst.getString(AbstractCarcassBlock.STAGE.getName()))) return InteractionResult.PASS;
+            level.setBlockAndUpdate(pos, state.setValue(HAS_CARCASS, true));
             be.setCarcass(held);
             if (!player.isCreative()) held.shrink(1);
-            level.setBlockAndUpdate(pos, state.setValue(HAS_CARCASS, true));
             // TODO: play placement sound
             return InteractionResult.SUCCESS;
         }
