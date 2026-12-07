@@ -1,5 +1,6 @@
 package net.takerudavis.butchers_delight_rechopped.client.carcass;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
@@ -20,9 +21,10 @@ public class SheepWoolRenderLayer extends AbstractSheepWoolRenderLayer<CarcassBl
         BlockState state = animatable.getBlockState();
         if (!(state.getBlock() instanceof SheepCarcassBlock)) return null;
         if (state.getValue(AbstractCarcassBlock.STAGE) != ProcessingStage.INTACT) return null;
-        String colorId = animatable.getCarcassData().getString(SheepCarcassBlock.WOOL_COLOR_KEY);
-        boolean rainbow = animatable.getCarcassData().getBoolean(SheepCarcassBlock.RAINBOW_MODE);
+        CompoundTag carcassData = animatable.getCarcassData();
+        String colorId = carcassData.getString(SheepCarcassBlock.WOOL_COLOR_KEY);
+        boolean rainbow = carcassData.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
         int offset = animatable.getBlockPos().hashCode();
-        return new SheepWoolContext(state.getValue(AbstractCarcassBlock.BEHEADED), ColorDictionary.getColorEntry(colorId), rainbow, offset);
+        return new SheepWoolContext(state.getValue(AbstractCarcassBlock.BEHEADED), ColorDictionary.getColorEntry(colorId), SheepCarcassBlock.getWoolTexture(carcassData), rainbow, offset);
     }
 }

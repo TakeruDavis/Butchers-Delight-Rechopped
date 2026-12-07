@@ -18,6 +18,10 @@ public class MoreMobVariantsCompat {
                 "moremobvariants",
                 (animal, path) -> new ResourceLocation("moremobvariants", "textures/entity/" + animal + "/" + path + ".png")
         );
+        VariantDictionary.registerWoolResolver(
+                "moremobvariants",
+                (path) -> new ResourceLocation("moremobvariants", "textures/entity/sheep/wool/" + path + ".png")
+        );
     }
 
     private static CompoundTag nbt(LivingEntity entity) {

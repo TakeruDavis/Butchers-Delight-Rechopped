@@ -29,6 +29,6 @@ public class SheepWoolItemRenderLayer extends AbstractSheepWoolRenderLayer<Carca
         CompoundTag carcassData = CarcassBlockItem.getCarcassData(stack);
         String colorId = carcassData.getString(SheepCarcassBlock.WOOL_COLOR_KEY);
         boolean rainbow = carcassData.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
-        return new SheepWoolContext(beheaded, ColorDictionary.getColorEntry(colorId), rainbow, 0);
+        return new SheepWoolContext(beheaded, ColorDictionary.getColorEntry(colorId), SheepCarcassBlock.getWoolTexture(carcassData), rainbow, 0);
     }
 }

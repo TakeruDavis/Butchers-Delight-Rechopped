@@ -20,6 +20,8 @@ public class VariantDictionary {
 
     private static final Map<String, BiFunction<String, String, ResourceLocation>> SKIN_RESOLVERS = new HashMap<>();
 
+    private static final Map<String, Function<String, ResourceLocation>> WOOL_RESOLVERS = new HashMap<>();
+
     public static void registerExtractor(Function<LivingEntity, @Nullable ResourceLocation> extractor) {
         VARIANT_EXTRACTORS.add(extractor);
     }
@@ -30,6 +32,10 @@ public class VariantDictionary {
 
     public static void registerSkinResolver(String namespace, BiFunction<String, String, ResourceLocation> resolver) {
         SKIN_RESOLVERS.put(namespace, resolver);
+    }
+
+    public static void registerWoolResolver(String namespace, Function<String, ResourceLocation> resolver) {
+        WOOL_RESOLVERS.put(namespace, resolver);
     }
 
     public static @Nullable ResourceLocation fromEntity(LivingEntity entity) {
@@ -54,6 +60,12 @@ public class VariantDictionary {
         BiFunction<String, String, ResourceLocation> resolver = SKIN_RESOLVERS.get(id.getNamespace());
         if (resolver == null) return null;
         return resolver.apply(animal, id.getPath());
+    }
+
+    public static @Nullable ResourceLocation woolFor(ResourceLocation id) {
+        Function<String, ResourceLocation> resolver = WOOL_RESOLVERS.get(id.getNamespace());
+        if (resolver == null) return null;
+        return resolver.apply(id.getPath());
     }
 
 }

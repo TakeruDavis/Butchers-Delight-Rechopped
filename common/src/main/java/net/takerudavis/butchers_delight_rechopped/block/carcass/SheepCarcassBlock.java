@@ -100,6 +100,14 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         return DEFAULT_VARIANT;
     }
 
+    public static ResourceLocation getWoolTexture(CompoundTag data) {
+        ResourceLocation wl = VariantDictionary.woolFor(variantId(data.getString(VARIANT_KEY), DEFAULT_VARIANT));
+
+        return wl != null && TEXTURE_EXISTS.test(wl)
+                ? wl
+                : new ResourceLocation("minecraft", "textures/entity/sheep/sheep_fur.png");
+    }
+
     @Override
     public List<String> getHornBones() {
         return HORN_BONES;

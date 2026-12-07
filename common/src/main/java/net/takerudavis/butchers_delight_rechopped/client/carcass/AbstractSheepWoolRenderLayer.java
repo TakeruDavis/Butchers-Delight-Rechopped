@@ -23,8 +23,6 @@ import java.util.List;
 
 public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> extends GeoRenderLayer<T> {
 
-    private static final ResourceLocation FUR_TEXTURE =
-            new ResourceLocation("minecraft", "textures/entity/sheep/sheep_fur.png");
     private static final List<String> PARENT_BONES =
             List.of(Bones.body(), Bones.leg(SheepCarcassBlock.FRONT_LEFT), Bones.leg(SheepCarcassBlock.FRONT_RIGHT), Bones.leg(SheepCarcassBlock.HIND_LEFT), Bones.leg(SheepCarcassBlock.HIND_RIGHT));
 
@@ -32,7 +30,7 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
         super(renderer);
     }
 
-    public record SheepWoolContext(boolean beheaded, ColorDictionary.Entry colorEntry, boolean rainbow, int offset) {}
+    public record SheepWoolContext(boolean beheaded, ColorDictionary.Entry colorEntry, ResourceLocation woolTexture, boolean rainbow, int offset) {}
 
     @Nullable
     protected abstract SheepWoolContext getContext(T animatable);
@@ -63,7 +61,7 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
             long time = level != null ? level.getGameTime() : 0;
             rgb = SheepCarcassBlockItem.rainbowTick((int) time, partialTick, ctx.offset());
         }
-        RenderType furRenderType = RenderType.entityCutoutNoCull(FUR_TEXTURE);
+        RenderType furRenderType = RenderType.entityCutoutNoCull(ctx.woolTexture());
         int woolLight = LightTexture.pack(
                 Math.max(LightTexture.block(packedLight), ctx.colorEntry().luminosity()),
                 LightTexture.sky(packedLight)
