@@ -19,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
+import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.SheepWoolItemRenderLayer;
@@ -27,6 +28,7 @@ import net.takerudavis.butchers_delight_rechopped.client.carcass.SheepWoolRoaste
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
@@ -34,10 +36,17 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
 
 public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements IRoastableCarcassBlock {
 
+    public static final String FRONT_LEFT = "front_left";
+    public static final String FRONT_RIGHT = "front_right";
+    public static final String HIND_LEFT = "hind_left";
+    public static final String HIND_RIGHT = "hind_right";
+
+    public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", "base");
+
     public static final String WOOL_COLOR_KEY = "WoolColor";
     public static final String RAINBOW_MODE = "Jeb";
     public static final List<String> WOOL_BONES =
-            List.of("wool_body", "wool_head", "wool_leg_front_left", "wool_leg_front_right", "wool_leg_hind_left", "wool_leg_hind_right");
+            List.of(Bones.wool(Bones.body()), Bones.wool(Bones.head()), Bones.wool(Bones.leg(FRONT_LEFT)), Bones.wool(Bones.leg(FRONT_RIGHT)), Bones.wool(Bones.leg(HIND_LEFT)), Bones.wool(Bones.leg(HIND_RIGHT)));
 
     public SheepCarcassBlock(Properties properties) {
         super("sheep", properties);
@@ -52,10 +61,10 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public List<LimbDefinition> getLimbs() {
         return List.of(
-                new LimbDefinition("leg_front_right", "tooltip.butchers_delight_rechopped.sheep_carcass.limb.leg_front_right"),
-                new LimbDefinition("leg_front_left", "tooltip.butchers_delight_rechopped.sheep_carcass.limb.leg_front_left"),
-                new LimbDefinition("leg_hind_right", "tooltip.butchers_delight_rechopped.sheep_carcass.limb.leg_hind_right"),
-                new LimbDefinition("leg_hind_left", "tooltip.butchers_delight_rechopped.sheep_carcass.limb.leg_hind_left")
+                new LimbDefinition(Bones.leg(FRONT_RIGHT), "tooltip.butchers_delight_rechopped.sheep_carcass.limb." + Bones.leg(FRONT_RIGHT)),
+                new LimbDefinition(Bones.leg(FRONT_LEFT), "tooltip.butchers_delight_rechopped.sheep_carcass.limb." + Bones.leg(FRONT_LEFT)),
+                new LimbDefinition(Bones.leg(HIND_RIGHT), "tooltip.butchers_delight_rechopped.sheep_carcass.limb." + Bones.leg(HIND_RIGHT)),
+                new LimbDefinition(Bones.leg(HIND_LEFT), "tooltip.butchers_delight_rechopped.sheep_carcass.limb." + Bones.leg(HIND_LEFT))
         );
     }
 
@@ -74,6 +83,9 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
             data.putString(WOOL_COLOR_KEY, ColorDictionary.fromSheep(sheep));
             Component customName = sheep.getCustomName();
             data.putBoolean(RAINBOW_MODE, customName != null && customName.getString().equals("jeb_"));
+            ResourceLocation id = VariantDictionary.fromEntity(entity);
+            if (id == null) id = DEFAULT_VARIANT;
+            data.putString(VARIANT_KEY, id.toString());
             return data;
         }
         return null;
@@ -230,7 +242,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public List<String> getToggleableBones() {
-        List<String> bones = new ArrayList<>(List.of("spine", "head", "body"));
+        List<String> bones = new ArrayList<>(List.of(Bones.spine(), Bones.head(), Bones.body()));
         getLimbs().forEach(l -> bones.add(l.boneId()));
         bones.addAll(WOOL_BONES);
         return bones;
@@ -241,9 +253,9 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         List<String> hiddenBones = new ArrayList<>();
 
         if (state.getValue(STAGE) != ProcessingStage.BUTCHERED) {
-            hiddenBones.add("spine");
+            hiddenBones.add(Bones.spine());
         } else {
-            hiddenBones.add("body");
+            hiddenBones.add(Bones.body());
         }
 
         List<LimbDefinition> limbs = getLimbs();
@@ -255,7 +267,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         hiddenBones.addAll(WOOL_BONES);
 
         if (state.getValue(BEHEADED)) {
-            hiddenBones.add("head");
+            hiddenBones.add(Bones.head());
         }
 
         return hiddenBones;

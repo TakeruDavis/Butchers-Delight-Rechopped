@@ -3,6 +3,9 @@ package net.takerudavis.butchers_delight_rechopped.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -37,10 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
-import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
-import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
-import net.takerudavis.butchers_delight_rechopped.common.ModTags;
+import net.takerudavis.butchers_delight_rechopped.common.*;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
 import org.jetbrains.annotations.NotNull;
@@ -56,6 +56,10 @@ import java.util.stream.IntStream;
 abstract public class AbstractCarcassBlock extends Block implements EntityBlock {
 
     public static final String VARIANT_KEY = "Variant";
+
+    public static final String HORNS_KEY = "Horns";
+
+    public static final String HORN_COLOR_KEY = "HornColor";
 
     public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.Plane.HORIZONTAL);
 
@@ -228,6 +232,13 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
     abstract public CompoundTag extractAnimalData(LivingEntity entity);
 
+    public final @Nullable CompoundTag createCarcassData(LivingEntity entity) {
+        CompoundTag data = extractAnimalData(entity);
+        if (data == null) return null;
+        VariantDictionary.applyData(entity, data);
+        return data;
+    }
+
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack heldItem = player.getItemInHand(hand);
@@ -388,6 +399,10 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
     abstract public List<LimbDefinition> getLimbs();
 
+    public List<String> getHornBones() {
+        return List.of();
+    }
+
     public static boolean isLimbRemoved(CompoundTag carcassData, int index) {
         return IntStream.of(carcassData.getIntArray(LIMBS_REMOVED_KEY)).anyMatch(n -> n == index);
     }
@@ -397,6 +412,26 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         int[] updated = Arrays.copyOf(current, current.length + 1);
         updated[current.length] = index;
         carcassData.putIntArray(LIMBS_REMOVED_KEY, updated);
+    }
+
+    public static boolean hasHorn(CompoundTag carcassData, String horn) {
+        ListTag horns = carcassData.getList(HORNS_KEY, Tag.TAG_STRING);
+        return horns.contains(StringTag.valueOf(horn));
+    }
+
+    public static boolean removeHorn(CompoundTag carcassData, String horn) {
+        ListTag horns = carcassData.getList(HORNS_KEY, Tag.TAG_STRING);
+        boolean removed = horns.remove(StringTag.valueOf(horn));
+        carcassData.put(HORNS_KEY, horns);
+        return removed;
+    }
+
+    public static void setHorns(CompoundTag carcassData, List<String> horns) {
+        ListTag list = new ListTag();
+        for (String s : horns) {
+            list.add(StringTag.valueOf(s));
+        }
+        carcassData.put(HORNS_KEY, list);
     }
 
     public List<String> getToggleableBones() {

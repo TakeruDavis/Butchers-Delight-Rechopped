@@ -9,13 +9,20 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 public class RabbitCarcassBlock extends AbstractCarcassBlock {
+
+    public static final String FRONT_LEFT = "front_left";
+    public static final String FRONT_RIGHT = "front_right";
+    public static final String HIND_LEFT = "hind_left";
+    public static final String HIND_RIGHT = "hind_right";
 
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", Rabbit.Variant.BROWN.getSerializedName());
 
@@ -27,10 +34,10 @@ public class RabbitCarcassBlock extends AbstractCarcassBlock {
     public List<LimbDefinition> getLimbs() {
         // Currently unused since the rabbit carcass doesn't have beheading or limb harvesting stages, but planned for later.
         return List.of(
-                new LimbDefinition("leg_front_left", "tooltip.butchers_delight_rechopped.rabbit_carcass.limb.leg_front_left"),
-                new LimbDefinition("leg_front_right", "tooltip.butchers_delight_rechopped.rabbit_carcass.limb.leg_front_right"),
-                new LimbDefinition("leg_hind_left", "tooltip.butchers_delight_rechopped.rabbit_carcass.limb.leg_hind_left"),
-                new LimbDefinition("leg_hind_right", "tooltip.butchers_delight_rechopped.rabbit_carcass.limb.leg_hind_right")
+                new LimbDefinition(Bones.leg(FRONT_LEFT), "tooltip.butchers_delight_rechopped.rabbit_carcass.limb." + Bones.leg(FRONT_LEFT)),
+                new LimbDefinition(Bones.leg(FRONT_RIGHT), "tooltip.butchers_delight_rechopped.rabbit_carcass.limb." + Bones.leg(FRONT_RIGHT)),
+                new LimbDefinition(Bones.leg(HIND_LEFT), "tooltip.butchers_delight_rechopped.rabbit_carcass.limb." + Bones.leg(HIND_LEFT)),
+                new LimbDefinition(Bones.leg(HIND_RIGHT), "tooltip.butchers_delight_rechopped.rabbit_carcass.limb." + Bones.leg(HIND_RIGHT))
         );
     }
 
@@ -39,9 +46,13 @@ public class RabbitCarcassBlock extends AbstractCarcassBlock {
         if (entity instanceof Rabbit rabbit) {
             if (rabbit.isBaby()) return null;
             CompoundTag data = new CompoundTag();
-            Rabbit.Variant variant = rabbit.getVariant();
-            if (variant == Rabbit.Variant.EVIL) variant = Rabbit.Variant.WHITE;
-            data.putString(VARIANT_KEY, "minecraft:" + variant.getSerializedName());
+            ResourceLocation id = VariantDictionary.fromEntity(entity);
+            if (id == null) {
+                Rabbit.Variant variant = rabbit.getVariant();
+                if (variant == Rabbit.Variant.EVIL) variant = Rabbit.Variant.WHITE;
+                id = new ResourceLocation("minecraft", variant.getSerializedName());
+            }
+            data.putString(VARIANT_KEY, id.toString());
             return data;
         }
         return null;

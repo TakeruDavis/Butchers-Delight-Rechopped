@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
@@ -25,7 +26,7 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
     private static final ResourceLocation FUR_TEXTURE =
             new ResourceLocation("minecraft", "textures/entity/sheep/sheep_fur.png");
     private static final List<String> PARENT_BONES =
-            List.of("body", "leg_front_left", "leg_front_right", "leg_hind_left", "leg_hind_right");
+            List.of(Bones.body(), Bones.leg(SheepCarcassBlock.FRONT_LEFT), Bones.leg(SheepCarcassBlock.FRONT_RIGHT), Bones.leg(SheepCarcassBlock.HIND_LEFT), Bones.leg(SheepCarcassBlock.HIND_RIGHT));
 
     protected AbstractSheepWoolRenderLayer(GeoRenderer<T> renderer) {
         super(renderer);
@@ -49,10 +50,10 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
         for (String name : PARENT_BONES) {
             model.getBone(name).ifPresent(bone -> { bone.setHidden(true); bone.setChildrenHidden(false); });
         }
-        model.getBone("head").ifPresent(bone -> { bone.setHidden(true); bone.setChildrenHidden(false); });
+        model.getBone(Bones.head()).ifPresent(bone -> { bone.setHidden(true); bone.setChildrenHidden(false); });
 
         for (String name : SheepCarcassBlock.WOOL_BONES) {
-            boolean hide = name.equals("wool_head") && ctx.beheaded();
+            boolean hide = name.equals(Bones.wool(Bones.head())) && ctx.beheaded();
             model.getBone(name).ifPresent(bone -> bone.setHidden(hide));
         }
 
@@ -75,7 +76,7 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
             model.getBone(name).ifPresent(bone -> bone.setHidden(false));
         }
 
-        model.getBone("head").ifPresent(bone -> bone.setHidden(ctx.beheaded()));
+        model.getBone(Bones.head()).ifPresent(bone -> bone.setHidden(ctx.beheaded()));
 
         for (String name : SheepCarcassBlock.WOOL_BONES) {
             model.getBone(name).ifPresent(bone -> bone.setHidden(true));

@@ -8,12 +8,19 @@ import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
+import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
 
 import java.util.List;
 
 public class ChickenCarcassBlock extends AbstractCarcassBlock {
+
+    public static final String LEFT = "left";
+    public static final String RIGHT = "right";
+
+    public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", "temperate");
 
     public ChickenCarcassBlock(Properties properties) {
         super("chicken", properties);
@@ -23,10 +30,10 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
     public List<LimbDefinition> getLimbs() {
         // Currently unused since the chicken carcass doesn't have beheading or limb harvesting stages, but planned for later.
         return List.of(
-                new LimbDefinition("wing_left", "tooltip.butchers_delight_rechopped.chicken_carcass.limb.wing_left"),
-                new LimbDefinition("wing_right", "tooltip.butchers_delight_rechopped.chicken_carcass.limb.wing_right"),
-                new LimbDefinition("leg_left", "tooltip.butchers_delight_rechopped.chicken_carcass.limb.leg_left"),
-                new LimbDefinition("leg_right", "tooltip.butchers_delight_rechopped.chicken_carcass.limb.leg_right")
+                new LimbDefinition(Bones.wing(LEFT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.wing(LEFT)),
+                new LimbDefinition(Bones.wing(RIGHT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.wing(RIGHT)),
+                new LimbDefinition(Bones.leg(LEFT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.leg(LEFT)),
+                new LimbDefinition(Bones.leg(RIGHT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.leg(RIGHT))
         );
     }
 
@@ -35,7 +42,9 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
         if (entity instanceof Chicken chicken) {
             if (chicken.isBaby()) return null;
             CompoundTag data = new CompoundTag();
-            data.putInt("Variant", 0); // for 1.21+; chickens don't have variants yet in 1.20.1
+            ResourceLocation id = VariantDictionary.fromEntity(entity);
+            if (id == null) id = DEFAULT_VARIANT;
+            data.putString(VARIANT_KEY, id.toString());
             return data;
         }
         return null;

@@ -4,6 +4,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.takerudavis.butchers_delight_rechopped.block.carcass.CowCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -38,7 +40,7 @@ public class CowHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public List<String> getToggleableBones() {
-        return List.of("horn_left", "horn_right");
+        return List.of(Bones.horn(CowCarcassBlock.LEFT), Bones.horn(CowCarcassBlock.RIGHT));
     }
 
     @Override

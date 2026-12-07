@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import org.jetbrains.annotations.Nullable;
 
@@ -77,7 +78,7 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public List<String> getToggleableBones() {
-        return List.of("wool_head");
+        return List.of(Bones.wool(Bones.head()));
     }
 
     @Override

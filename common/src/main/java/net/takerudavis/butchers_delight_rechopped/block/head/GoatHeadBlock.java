@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.GoatHeadBlockEntity;
@@ -52,8 +53,7 @@ public class GoatHeadBlock extends SkullBlock implements ItemTooltipProvider {
         CompoundTag bet = stack.getTagElement("BlockEntityTag");
         if (bet == null) {
             bet = new CompoundTag();
-            bet.putBoolean(GoatCarcassBlock.LEFT_HORN_KEY, true);
-            bet.putBoolean(GoatCarcassBlock.RIGHT_HORN_KEY, true);
+            AbstractCarcassBlock.setHorns(bet, GoatCarcassBlock.HORN_BONES);
         }
         tooltip.add(GoatCarcassBlockItem.hornTooltip(bet));
     }

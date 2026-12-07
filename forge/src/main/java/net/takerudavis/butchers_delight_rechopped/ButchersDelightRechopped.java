@@ -36,6 +36,7 @@ import net.takerudavis.butchers_delight_rechopped.client.head.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.common.compat.DyeDepotCompat;
+import net.takerudavis.butchers_delight_rechopped.common.compat.MoreMobVariantsCompat;
 import net.takerudavis.butchers_delight_rechopped.compat.DyenamicsCompat;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
@@ -102,6 +103,10 @@ public class ButchersDelightRechopped {
 
         if (ModList.get().isLoaded("dye_depot")) {
             event.enqueueWork(DyeDepotCompat::init);
+        }
+
+        if (ModList.get().isLoaded("moremobvariants")) {
+            event.enqueueWork(MoreMobVariantsCompat::init);
         }
     }
 
