@@ -59,6 +59,16 @@ public class RabbitCarcassBlock extends AbstractCarcassBlock {
     }
 
     @Override
+    protected ResourceLocation getDefaultVariant() {
+        return DEFAULT_VARIANT;
+    }
+
+    @Override
+    protected ResourceLocation getVanillaSkin(ResourceLocation id) {
+        return new ResourceLocation("minecraft", "textures/entity/" + getGeoId() + "/" + id.getPath() + ".png");
+    }
+
+    @Override
     public @Nullable ResourceLocation getOverlay(BlockState state, CompoundTag carcassData) {
         if (!getTextureName(state).equals("base")) return null;
         ResourceLocation id = variantId(carcassData.getString(VARIANT_KEY), DEFAULT_VARIANT);
@@ -69,20 +79,6 @@ public class RabbitCarcassBlock extends AbstractCarcassBlock {
         );
         if (!TEXTURE_EXISTS.test(path)) path = new ResourceLocation(ButchersConstants.MODID,
                 "textures/block/carcass/rabbit/" + DEFAULT_VARIANT.getNamespace() + "/overlay_" + DEFAULT_VARIANT.getPath() + ".png");
-
-        return path;
-    }
-
-    @Override
-    public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
-        ResourceLocation id = variantId(carcassData.getString(VARIANT_KEY), DEFAULT_VARIANT);
-
-        ResourceLocation path = new ResourceLocation(
-                ButchersConstants.MODID,
-                "textures/block/carcass/rabbit/" + id.getNamespace() + "/"  + id.getPath() + ".png"
-        );
-        if (!TEXTURE_EXISTS.test(path)) path = new ResourceLocation(ButchersConstants.MODID,
-                "textures/block/carcass/rabbit/" + DEFAULT_VARIANT.getNamespace() + "/" + DEFAULT_VARIANT.getPath() + ".png");
 
         return path;
     }

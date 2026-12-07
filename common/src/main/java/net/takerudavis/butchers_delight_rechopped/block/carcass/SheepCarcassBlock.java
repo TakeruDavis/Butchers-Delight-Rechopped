@@ -96,8 +96,8 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
-    public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
-        return new ResourceLocation("minecraft", "textures/entity/sheep/sheep.png");
+    protected ResourceLocation getDefaultVariant() {
+        return DEFAULT_VARIANT;
     }
 
     @Override

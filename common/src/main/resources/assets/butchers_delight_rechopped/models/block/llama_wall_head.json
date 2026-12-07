@@ -1,6 +1,6 @@
 {
   "textures": {
-    "particle": "butchers_delight_rechopped:block/carcass/llama/minecraft/brown"
+    "particle": "butchers_delight_rechopped:block/carcass/llama/skinned"
   },
   "elements": [
     {

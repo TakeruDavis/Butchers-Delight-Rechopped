@@ -21,7 +21,6 @@ import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,17 +61,13 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
-    public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
-        ResourceLocation id = variantId(carcassData.getString(VARIANT_KEY), DEFAULT_VARIANT);
+    protected ResourceLocation getDefaultVariant() {
+        return DEFAULT_VARIANT;
+    }
 
-        ResourceLocation path = new ResourceLocation(
-                ButchersConstants.MODID,
-                "textures/block/carcass/llama/" + id.getNamespace() + "/"  + id.getPath() + ".png"
-        );
-        if (!TEXTURE_EXISTS.test(path)) path = new ResourceLocation(ButchersConstants.MODID,
-                "textures/block/carcass/llama/" + DEFAULT_VARIANT.getNamespace() + "/" + DEFAULT_VARIANT.getPath() + ".png");
-
-        return path;
+    @Override
+    protected ResourceLocation getVanillaSkin(ResourceLocation id) {
+        return new ResourceLocation("minecraft", "textures/entity/" + getGeoId() + "/" + id.getPath() + ".png");
     }
 
     @Override

@@ -103,8 +103,21 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         return new ResourceLocation(ButchersConstants.MODID, "gameplay/" + getGeoId() + "_carcass/" + event);
     }
 
+    abstract protected ResourceLocation getDefaultVariant();
+
     public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
-        return null;
+        ResourceLocation id = variantId(carcassData.getString(VARIANT_KEY), getDefaultVariant());
+        if (!id.getNamespace().equals("minecraft")) {
+            ResourceLocation rl = VariantDictionary.originalSkinFor(getGeoId(), id);
+            if (rl != null && TEXTURE_EXISTS.test(rl)) return rl;
+        }
+        ResourceLocation vs = getVanillaSkin(id);
+        if (vs != null && TEXTURE_EXISTS.test(vs)) return vs;
+        return getVanillaSkin(getDefaultVariant());
+    }
+
+    protected ResourceLocation getVanillaSkin(ResourceLocation id) {
+        return new ResourceLocation("minecraft", "textures/entity/" + getGeoId() + "/" + getGeoId() + ".png");
     }
 
     public @Nullable ResourceLocation getOverlay(BlockState state, CompoundTag carcassData) {

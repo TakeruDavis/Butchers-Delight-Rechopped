@@ -23,7 +23,6 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntit
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -88,8 +87,8 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     }
 
     @Override
-    public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
-        return new ResourceLocation("minecraft", "textures/entity/goat/goat.png");
+    protected ResourceLocation getDefaultVariant() {
+        return DEFAULT_VARIANT;
     }
 
     @Override

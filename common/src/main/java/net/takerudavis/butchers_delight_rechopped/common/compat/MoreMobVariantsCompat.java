@@ -14,6 +14,10 @@ public class MoreMobVariantsCompat {
     public static void init() {
         VariantDictionary.registerExtractor(MoreMobVariantsCompat::extract);
         VariantDictionary.registerDataExtractor(MoreMobVariantsCompat::extractData);
+        VariantDictionary.registerSkinResolver(
+                "moremobvariants",
+                (animal, path) -> new ResourceLocation("moremobvariants", "textures/entity/" + animal + "/" + path + ".png")
+        );
     }
 
     private static CompoundTag nbt(LivingEntity entity) {

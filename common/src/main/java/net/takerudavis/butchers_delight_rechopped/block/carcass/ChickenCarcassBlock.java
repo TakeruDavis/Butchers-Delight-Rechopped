@@ -51,6 +51,16 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
     }
 
     @Override
+    protected ResourceLocation getDefaultVariant() {
+        return DEFAULT_VARIANT;
+    }
+
+    @Override
+    protected ResourceLocation getVanillaSkin(ResourceLocation id) {
+        return new ResourceLocation("minecraft", "textures/entity/" + getGeoId() + ".png");
+    }
+
+    @Override
     public String getTextureName(BlockState state) {
         if (state.getValue(STAGE).compareTo(ProcessingStage.SHEARED) >= 0) {
             return switch (state.getValue(MEAT)) {

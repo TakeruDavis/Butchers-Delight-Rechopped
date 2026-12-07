@@ -6,7 +6,10 @@ import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 public class VariantDictionary {
@@ -15,12 +18,18 @@ public class VariantDictionary {
 
     private static final List<Function<LivingEntity, CompoundTag>> DATA_EXTRACTORS = new ArrayList<>();
 
+    private static final Map<String, BiFunction<String, String, ResourceLocation>> SKIN_RESOLVERS = new HashMap<>();
+
     public static void registerExtractor(Function<LivingEntity, @Nullable ResourceLocation> extractor) {
         VARIANT_EXTRACTORS.add(extractor);
     }
 
     public static void registerDataExtractor(Function<LivingEntity, @Nullable CompoundTag> extractor) {
         DATA_EXTRACTORS.add(extractor);
+    }
+
+    public static void registerSkinResolver(String namespace, BiFunction<String, String, ResourceLocation> resolver) {
+        SKIN_RESOLVERS.put(namespace, resolver);
     }
 
     public static @Nullable ResourceLocation fromEntity(LivingEntity entity) {
@@ -39,6 +48,12 @@ public class VariantDictionary {
                 data.merge(extracted);
             }
         }
+    }
+
+    public static @Nullable ResourceLocation originalSkinFor(String animal, ResourceLocation id) {
+        BiFunction<String, String, ResourceLocation> resolver = SKIN_RESOLVERS.get(id.getNamespace());
+        if (resolver == null) return null;
+        return resolver.apply(animal, id.getPath());
     }
 
 }

@@ -19,7 +19,6 @@ import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -81,8 +80,8 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
     }
 
     @Override
-    public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
-        return new ResourceLocation("minecraft", "textures/entity/cow/cow.png");
+    protected ResourceLocation getDefaultVariant() {
+        return DEFAULT_VARIANT;
     }
 
     @Override
