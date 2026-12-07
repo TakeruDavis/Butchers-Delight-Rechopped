@@ -36,12 +36,16 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
 
 public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements IRoastableCarcassBlock {
 
+    public static final String LEFT = "left";
+    public static final String RIGHT = "right";
     public static final String FRONT_LEFT = "front_left";
     public static final String FRONT_RIGHT = "front_right";
     public static final String HIND_LEFT = "hind_left";
     public static final String HIND_RIGHT = "hind_right";
 
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", "base");
+
+    public static final List<String> HORN_BONES = List.of(Bones.horn(LEFT), Bones.horn(RIGHT));
 
     public static final String WOOL_COLOR_KEY = "WoolColor";
     public static final String RAINBOW_MODE = "Jeb";
@@ -94,6 +98,11 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
         return new ResourceLocation("minecraft", "textures/entity/sheep/sheep.png");
+    }
+
+    @Override
+    public List<String> getHornBones() {
+        return HORN_BONES;
     }
 
     protected static void syncLight(Level level, BlockPos pos, BlockState state) {

@@ -27,7 +27,7 @@ public class EntityDeathHandler {
 
         ItemStack carcassStack = new ItemStack(abstractCarcassBlock.asItem());
 
-        CompoundTag carcassData = abstractCarcassBlock.extractAnimalData(entity);
+        CompoundTag carcassData = abstractCarcassBlock.createCarcassData(entity);
         if (carcassData != null) {
             CompoundTag blockEntityTag = new CompoundTag();
             blockEntityTag.put("CarcassData", carcassData);

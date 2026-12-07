@@ -1,5 +1,6 @@
 package net.takerudavis.butchers_delight_rechopped.block.carcass;
 
+import net.minecraft.nbt.Tag;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -7,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -33,6 +35,8 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
 
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", "temperate");
 
+    public static final List<String> HORN_BONES = List.of(Bones.horn(LEFT), Bones.horn(RIGHT));
+
     public CowCarcassBlock(Properties properties) {
         super("cow", properties);
     }
@@ -48,10 +52,26 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
     }
 
     @Override
+    public ItemStack getCreativeStack() {
+        ItemStack stack = super.getCreativeStack();
+        CompoundTag data = new CompoundTag();
+        CompoundTag beTag = new CompoundTag();
+
+        setHorns(data, HORN_BONES);
+
+        beTag.put("CarcassData", data);
+
+        BlockItem.setBlockEntityData(stack, CarcassBlockEntity.TYPE, beTag);
+
+        return stack;
+    }
+
+    @Override
     public CompoundTag extractAnimalData(LivingEntity entity) {
         if (entity instanceof Cow cow) {
             if (cow.isBaby()) return null;
             CompoundTag data = new CompoundTag();
+            setHorns(data, HORN_BONES);
             ResourceLocation id = VariantDictionary.fromEntity(entity);
             if (id == null) id = DEFAULT_VARIANT;
             data.putString(VARIANT_KEY, id.toString());
@@ -66,12 +86,26 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
     }
 
     @Override
+    public List<String> getHornBones() {
+        return HORN_BONES;
+    }
+
+    @Override
     public List<ItemStack> getHeadDrops(CompoundTag carcassData) {
         Item head = BuiltInRegistries.ITEM.get(
                 new ResourceLocation(ButchersConstants.MODID, ButchersConstants.COW_HEAD_ID)
         );
         ItemStack stack = new ItemStack(head);
-       return List.of(stack);
+        CompoundTag beTag = stack.getOrCreateTagElement("BlockEntityTag");
+        beTag.put(HORNS_KEY, carcassData.getList(HORNS_KEY, Tag.TAG_STRING).copy());
+
+        return List.of(stack);
+    }
+
+    @Override
+    public void onBeheaded(CompoundTag carcassData) {
+        super.onBeheaded(carcassData);
+        carcassData.remove(HORNS_KEY);
     }
 
     @Override
@@ -124,6 +158,10 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
     @Override
     public List<String> getHiddenBones(BlockState state, CompoundTag carcassData) {
         List<String> hiddenBones = new ArrayList<>();
+
+        for (String horn : getHornBones()) {
+            if (!hasHorn(carcassData, horn)) hiddenBones.add(horn);
+        }
 
         if (state.getValue(STAGE) != ProcessingStage.BUTCHERED) {
             hiddenBones.add(Bones.spine());
