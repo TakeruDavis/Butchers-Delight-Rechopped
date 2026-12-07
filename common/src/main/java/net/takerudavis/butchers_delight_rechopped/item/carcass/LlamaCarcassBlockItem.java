@@ -3,6 +3,7 @@ package net.takerudavis.butchers_delight_rechopped.item.carcass;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.LlamaCarcassBlock;
@@ -18,9 +19,12 @@ public class LlamaCarcassBlockItem extends CarcassBlockItem {
 
     public static Component variantLine(String variant) {
         float[] rgb = ColorDictionary.getColorEntry(LlamaCarcassBlock.variantToColor(variant)).rgb();
+        ResourceLocation id = ResourceLocation.tryParse(variant);
+        if (id == null) id = LlamaCarcassBlock.DEFAULT_VARIANT;
         return Component.translatable("tooltip.butchers_delight_rechopped.variant",
-                        Component.translatable("tooltip.butchers_delight_rechopped.variant.llama." + variant))
-                .withStyle(style -> style.withColor(TextColor.fromRgb(Mth.color(rgb[0], rgb[1], rgb[2]))));
+                variantName("llama", id)
+                        .withStyle(style -> style.withColor(TextColor.fromRgb(Mth.color(rgb[0], rgb[1], rgb[2]))))
+        );
     }
 
     @Override

@@ -54,6 +54,8 @@ import java.util.stream.IntStream;
 
 abstract public class AbstractCarcassBlock extends Block implements EntityBlock {
 
+    public static final String VARIANT_KEY = "Variant";
+
     public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.Plane.HORIZONTAL);
 
     public static final EnumProperty<ProcessingStage> STAGE = EnumProperty.create("stage", ProcessingStage.class);
@@ -80,6 +82,12 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         return geoId;
     }
 
+    public static ResourceLocation variantId(String raw, ResourceLocation fallback) {
+        if (raw.isEmpty()) return fallback;
+        ResourceLocation id = ResourceLocation.tryParse(raw);
+        return id == null ? fallback : id;
+    }
+
     public ItemStack getCreativeStack() {
         return new ItemStack(this);
     }
@@ -88,12 +96,12 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         return new ResourceLocation(ButchersConstants.MODID, "gameplay/" + getGeoId() + "_carcass/" + event);
     }
 
-    public @Nullable ResourceLocation getVanillaSkin(CompoundTag carcassData) {
+    public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
         return null;
     }
 
     public @Nullable ResourceLocation getOverlay(BlockState state, CompoundTag carcassData) {
-        if (getTextureName(state).equals("base") && getVanillaSkin(carcassData) != null) {
+        if (getTextureName(state).equals("base") && getOriginalSkin(carcassData) != null) {
             return new ResourceLocation(
                     ButchersConstants.MODID, "textures/block/carcass/" + getGeoId() + "/overlay.png"
             );
@@ -104,9 +112,9 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
     public ResourceLocation getTexture(BlockState state, CompoundTag carcassData) {
         String name = getTextureName(state);
         if (name.equals("base")) {
-            ResourceLocation vanillaSkin = getVanillaSkin(carcassData);
-            if (vanillaSkin != null) {
-                return vanillaSkin;
+            ResourceLocation originalSkin = getOriginalSkin(carcassData);
+            if (originalSkin != null) {
+                return originalSkin;
             }
         }
 

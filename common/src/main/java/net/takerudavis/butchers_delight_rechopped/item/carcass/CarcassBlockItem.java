@@ -4,6 +4,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -21,6 +23,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class CarcassBlockItem extends BlockItem implements GeoItem {
 
@@ -48,6 +51,18 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
     public static CompoundTag getCarcassData(ItemStack stack) {
         CompoundTag bet = stack.getTagElement("BlockEntityTag");
         return bet != null && bet.contains("CarcassData") ? bet.getCompound("CarcassData") : new CompoundTag();
+    }
+
+    public static MutableComponent variantName(String animal, ResourceLocation id) {
+        String key  = "tooltip.butchers_delight_rechopped.variant." + animal + "." + id.getNamespace() + "." + id.getPath();
+        StringBuilder fallbackName = new StringBuilder();
+        for (String word : id.getPath().split("_")) {
+            if (word.isEmpty()) continue;
+            if (!fallbackName.isEmpty()) fallbackName.append(" ");
+            fallbackName.append(word.substring(0, 1).toUpperCase(Locale.ROOT))
+                    .append(word.substring(1));
+        }
+        return Component.translatableWithFallback(key, fallbackName.toString());
     }
 
     @Override

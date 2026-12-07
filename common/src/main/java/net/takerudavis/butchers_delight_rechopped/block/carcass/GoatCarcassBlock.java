@@ -71,7 +71,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     }
 
     @Override
-    public @Nullable ResourceLocation getVanillaSkin(CompoundTag carcassData) {
+    public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
         return new ResourceLocation("minecraft", "textures/entity/goat/goat.png");
     }
 

@@ -46,7 +46,7 @@ public class PigCarcassBlock extends AbstractHookableCarcassBlock implements IRo
     }
 
     @Override
-    public @Nullable ResourceLocation getVanillaSkin(CompoundTag carcassData) {
+    public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
         return new ResourceLocation("minecraft", "textures/entity/pig/pig.png");
     }
 

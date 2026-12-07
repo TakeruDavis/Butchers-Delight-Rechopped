@@ -25,7 +25,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements IRoastableCarcassBlock {
-    public static final String VARIANT_KEY = "Variant";
+
+    public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", Llama.Variant.CREAMY.getSerializedName());
 
     public LlamaCarcassBlock(Properties properties) {
         super("llama", properties);
@@ -45,17 +46,17 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     public CompoundTag extractAnimalData(LivingEntity entity) {
         if (entity instanceof Llama llama) {
             CompoundTag data = new CompoundTag();
-            data.putString(VARIANT_KEY, llama.getVariant().getSerializedName());
+            data.putString(VARIANT_KEY, "minecraft:" + llama.getVariant().getSerializedName());
             return data;
         }
         return null;
     }
 
     @Override
-    public @Nullable ResourceLocation getVanillaSkin(CompoundTag carcassData) {
+    public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
         String variant = carcassData.getString(VARIANT_KEY);
-        if (variant.isEmpty()) variant = "creamy";
-        return new ResourceLocation("minecraft", "textures/entity/llama/" + variant + ".png");
+        ResourceLocation id = variantId(variant, DEFAULT_VARIANT);
+        return new ResourceLocation(id.getNamespace(), "textures/entity/llama/" + id.getPath() + ".png");
     }
 
     @Override
@@ -135,9 +136,9 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     public static String variantToColor(String variant) {
         return switch (variant) {
-            case "brown" -> "minecraft:" + DyeColor.BROWN.getSerializedName();
-            case "gray" -> "minecraft:" + DyeColor.LIGHT_GRAY.getSerializedName();
-            case "creamy" -> "dye_depot:beige";
+            case "minecraft:brown" -> "minecraft:" + DyeColor.BROWN.getSerializedName();
+            case "minecraft:gray" -> "minecraft:" + DyeColor.LIGHT_GRAY.getSerializedName();
+            case "minecraft:creamy" -> "dye_depot:beige";
             default -> "minecraft:" + DyeColor.WHITE.getSerializedName();
         };
     }
@@ -195,10 +196,11 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public ResourceLocation getTexture(BlockState state, CompoundTag carcassData) {
         if (getTextureName(state).equals("sheared")) {
-            String variant = carcassData.getString(VARIANT_KEY);
-            if (variant.isEmpty()) variant = "creamy";
+            ResourceLocation id = variantId(carcassData.getString(VARIANT_KEY), DEFAULT_VARIANT);
+            if (!id.getNamespace().equals("minecraft")) id = DEFAULT_VARIANT;
+
             return new ResourceLocation(ButchersConstants.MODID,
-                    "textures/block/carcass/llama/sheared_" + variant + ".png");
+                    "textures/block/carcass/llama/sheared_" + id.getPath() + ".png");
         }
         return super.getTexture(state, carcassData);
     }

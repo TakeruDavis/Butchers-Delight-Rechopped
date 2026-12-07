@@ -6,37 +6,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
 public class RabbitCarcassBlock extends AbstractCarcassBlock {
-    public static final String VARIANT_KEY = "Variant";
-
     public RabbitCarcassBlock(Properties properties) {
         super("rabbit", properties);
-    }
-
-    public static final EnumProperty<Rabbit.Variant> VARIANT =
-            EnumProperty.create("variant", Rabbit.Variant.class);
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder);
-        builder.add(VARIANT);
-    }
-
-    @Override
-    protected @NotNull BlockState makeDefaultProperties() {
-        return super.makeDefaultProperties().setValue(VARIANT, Rabbit.Variant.BROWN);
     }
 
     @Override
@@ -57,23 +35,10 @@ public class RabbitCarcassBlock extends AbstractCarcassBlock {
             CompoundTag data = new CompoundTag();
             Rabbit.Variant variant = rabbit.getVariant();
             if (variant == Rabbit.Variant.EVIL) variant = Rabbit.Variant.WHITE;
-            data.putString(VARIANT_KEY, variant.getSerializedName());
+            data.putString(VARIANT_KEY, "minecraft:" + variant.getSerializedName());
             return data;
         }
         return null;
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = super.getStateForPlacement(context);
-        if (state == null) return null;
-        String variant = CarcassBlockItem.getCarcassData(context.getItemInHand()).getString(VARIANT_KEY);
-        for (Rabbit.Variant v : Rabbit.Variant.values()) {
-            if (v.getSerializedName().equals(variant)) {
-                return state.setValue(VARIANT, v);
-            }
-        }
-        return state;
     }
 
     @Override
@@ -92,17 +57,12 @@ public class RabbitCarcassBlock extends AbstractCarcassBlock {
         carcassData.remove(VARIANT_KEY);
     }
 
-    @Override
-    public BlockState getSkinnedState(BlockState state) {
-        return super.getSkinnedState(state).setValue(VARIANT, Rabbit.Variant.BROWN);
-    }
-
     public static DyeColor variantToColor(String variant) {
         return switch (variant) {
-            case "brown" -> DyeColor.BROWN;
-            case "black" -> DyeColor.GRAY;
-            case "salt" -> DyeColor.LIGHT_GRAY;
-            case "gold" -> DyeColor.YELLOW;
+            case "minecraft:brown" -> DyeColor.BROWN;
+            case "minecraft:black" -> DyeColor.GRAY;
+            case "minecraft:salt" -> DyeColor.LIGHT_GRAY;
+            case "minecraft:gold" -> DyeColor.YELLOW;
             default -> DyeColor.WHITE;
         };
     }

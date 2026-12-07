@@ -49,6 +49,10 @@ dependencies {
     modLocalRuntime "io.github.llamalad7:mixinextras-forge:0.4.1"
     forgeRuntimeLibrary "io.github.llamalad7:mixinextras-common:0.4.1"
 
+    // Variant mods - dev runtime only, to check how they store llama / sheep / rabbit variants
+    modLocalRuntime "curse.maven:colourful-llamas-678683:4645887"
+    modLocalRuntime "maven.modrinth:more-mob-variants:qtpseir7"
+
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
 }

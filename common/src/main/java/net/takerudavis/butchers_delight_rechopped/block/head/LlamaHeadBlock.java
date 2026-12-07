@@ -3,7 +3,6 @@ package net.takerudavis.butchers_delight_rechopped.block.head;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.animal.horse.Llama;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.RenderShape;
@@ -38,7 +37,8 @@ public class LlamaHeadBlock extends SkullBlock implements ItemTooltipProvider {
     public void appendItemTooltip(ItemStack stack, List<Component> tooltip) {
         CompoundTag bet = stack.getTagElement("BlockEntityTag");
         String variant = bet != null && bet.contains(LlamaCarcassBlock.VARIANT_KEY)
-                ? bet.getString(LlamaCarcassBlock.VARIANT_KEY) : Llama.Variant.CREAMY.getSerializedName();
+                ? bet.getString(LlamaCarcassBlock.VARIANT_KEY)
+                : LlamaCarcassBlock.DEFAULT_VARIANT.toString();
         tooltip.add(LlamaCarcassBlockItem.variantLine(variant));
     }
 

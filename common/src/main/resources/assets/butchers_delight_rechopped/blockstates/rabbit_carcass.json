@@ -1,132 +1,82 @@
 {
   "multipart": [
     {
-      "when": { "variant": "brown", "stage": "intact|sheared", "facing": "north" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_brown" }
+      "when": {
+        "stage": "intact|sheared",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "butchers_delight_rechopped:block/carcass/rabbit_brown"
+      }
     },
     {
-      "when": { "variant": "brown", "stage": "intact|sheared", "facing": "east" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_brown", "y": 90 }
+      "when": {
+        "stage": "intact|sheared",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "butchers_delight_rechopped:block/carcass/rabbit_brown",
+        "y": 90
+      }
     },
     {
-      "when": { "variant": "brown", "stage": "intact|sheared", "facing": "south" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_brown", "y": 180 }
+      "when": {
+        "stage": "intact|sheared",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "butchers_delight_rechopped:block/carcass/rabbit_brown",
+        "y": 180
+      }
     },
     {
-      "when": { "variant": "brown", "stage": "intact|sheared", "facing": "west" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_brown", "y": 270 }
+      "when": {
+        "stage": "intact|sheared",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "butchers_delight_rechopped:block/carcass/rabbit_brown",
+        "y": 270
+      }
     },
     {
-      "when": { "variant": "white", "stage": "intact|sheared", "facing": "north" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white" }
+      "when": {
+        "stage": "skinned|delimbed|butchered",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned"
+      }
     },
     {
-      "when": { "variant": "white", "stage": "intact|sheared", "facing": "east" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white", "y": 90 }
+      "when": {
+        "stage": "skinned|delimbed|butchered",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned",
+        "y": 90
+      }
     },
     {
-      "when": { "variant": "white", "stage": "intact|sheared", "facing": "south" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white", "y": 180 }
+      "when": {
+        "stage": "skinned|delimbed|butchered",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned",
+        "y": 180
+      }
     },
     {
-      "when": { "variant": "white", "stage": "intact|sheared", "facing": "west" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white", "y": 270 }
-    },
-    {
-      "when": { "variant": "black", "stage": "intact|sheared", "facing": "north" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_black" }
-    },
-    {
-      "when": { "variant": "black", "stage": "intact|sheared", "facing": "east" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_black", "y": 90 }
-    },
-    {
-      "when": { "variant": "black", "stage": "intact|sheared", "facing": "south" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_black", "y": 180 }
-    },
-    {
-      "when": { "variant": "black", "stage": "intact|sheared", "facing": "west" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_black", "y": 270 }
-    },
-    {
-      "when": { "variant": "white_splotched", "stage": "intact|sheared", "facing": "north" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white_splotched" }
-    },
-    {
-      "when": { "variant": "white_splotched", "stage": "intact|sheared", "facing": "east" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white_splotched", "y": 90 }
-    },
-    {
-      "when": { "variant": "white_splotched", "stage": "intact|sheared", "facing": "south" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white_splotched", "y": 180 }
-    },
-    {
-      "when": { "variant": "white_splotched", "stage": "intact|sheared", "facing": "west" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white_splotched", "y": 270 }
-    },
-    {
-      "when": { "variant": "gold", "stage": "intact|sheared", "facing": "north" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_gold" }
-    },
-    {
-      "when": { "variant": "gold", "stage": "intact|sheared", "facing": "east" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_gold", "y": 90 }
-    },
-    {
-      "when": { "variant": "gold", "stage": "intact|sheared", "facing": "south" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_gold", "y": 180 }
-    },
-    {
-      "when": { "variant": "gold", "stage": "intact|sheared", "facing": "west" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_gold", "y": 270 }
-    },
-    {
-      "when": { "variant": "salt", "stage": "intact|sheared", "facing": "north" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_salt" }
-    },
-    {
-      "when": { "variant": "salt", "stage": "intact|sheared", "facing": "east" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_salt", "y": 90 }
-    },
-    {
-      "when": { "variant": "salt", "stage": "intact|sheared", "facing": "south" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_salt", "y": 180 }
-    },
-    {
-      "when": { "variant": "salt", "stage": "intact|sheared", "facing": "west" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_salt", "y": 270 }
-    },
-    {
-      "when": { "variant": "evil", "stage": "intact|sheared", "facing": "north" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white" }
-    },
-    {
-      "when": { "variant": "evil", "stage": "intact|sheared", "facing": "east" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white", "y": 90 }
-    },
-    {
-      "when": { "variant": "evil", "stage": "intact|sheared", "facing": "south" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white", "y": 180 }
-    },
-    {
-      "when": { "variant": "evil", "stage": "intact|sheared", "facing": "west" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_white", "y": 270 }
-    },
-    {
-      "when": { "stage": "skinned|delimbed|butchered", "facing": "north" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned" }
-    },
-    {
-      "when": { "stage": "skinned|delimbed|butchered", "facing": "east" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned", "y": 90 }
-    },
-    {
-      "when": { "stage": "skinned|delimbed|butchered", "facing": "south" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned", "y": 180 }
-    },
-    {
-      "when": { "stage": "skinned|delimbed|butchered", "facing": "west" },
-      "apply": { "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned", "y": 270 }
+      "when": {
+        "stage": "skinned|delimbed|butchered",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned",
+        "y": 270
+      }
     }
   ]
 }

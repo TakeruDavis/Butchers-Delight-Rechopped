@@ -3,6 +3,8 @@ package net.takerudavis.butchers_delight_rechopped.item.carcass;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.level.block.Block;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.RabbitCarcassBlock;
 
@@ -17,12 +19,15 @@ public class RabbitCarcassBlockItem extends CarcassBlockItem {
     @Override
     protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
         if (!carcassData.contains(RabbitCarcassBlock.VARIANT_KEY)) return;
-
         String variant = carcassData.getString(RabbitCarcassBlock.VARIANT_KEY);
+        ResourceLocation id = ResourceLocation.tryParse(variant);
+        if (id == null) id = new ResourceLocation("minecraft", Rabbit.Variant.BROWN.getSerializedName());
         tooltip.add(Component.translatable("tooltip.butchers_delight_rechopped.variant",
-                        Component.translatable("tooltip.butchers_delight_rechopped.variant.rabbit." + variant))
-                .withStyle(style -> style.withColor(TextColor.fromRgb(
-                        RabbitCarcassBlock.variantToColor(variant).getTextColor())))
+                variantName("rabbit", id)
+                        .withStyle(style -> style.withColor(TextColor.fromRgb(
+                                RabbitCarcassBlock.variantToColor(variant).getTextColor()))
+                        )
+                )
         );
     }
 

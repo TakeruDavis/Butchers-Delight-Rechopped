@@ -63,8 +63,9 @@ public class SheepCarcassBlockItem extends CarcassBlockItem {
         }
         int rgb = Mth.color(c[0], c[1], c[2]);
         return Component.translatable("item.butchers_delight_rechopped.sheep_carcass.wool_color",
-                        Component.translatable(colorEntry.translationKey()))
-                .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(rgb)));
+                Component.translatable(colorEntry.translationKey())
+                        .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(rgb)))
+        );
     }
 
     @Override

@@ -3,7 +3,6 @@ package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.animal.horse.Llama;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,7 +13,7 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
 
     public static BlockEntityType<LlamaHeadBlockEntity> TYPE;
 
-    private String variant = Llama.Variant.CREAMY.getSerializedName();
+    private String variant = LlamaCarcassBlock.DEFAULT_VARIANT.toString();
 
     private int bobTicks;
 
@@ -41,7 +40,7 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
 
         variant = compoundTag.contains(LlamaCarcassBlock.VARIANT_KEY)
                 ? compoundTag.getString(LlamaCarcassBlock.VARIANT_KEY)
-                : Llama.Variant.CREAMY.getSerializedName();
+                : LlamaCarcassBlock.DEFAULT_VARIANT.toString();
     }
 
     @Override
@@ -51,7 +50,8 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public ResourceLocation getTexture() {
-        return new ResourceLocation("minecraft", "textures/entity/llama/" + variant + ".png");
+        ResourceLocation id = LlamaCarcassBlock.variantId(variant, LlamaCarcassBlock.DEFAULT_VARIANT);
+        return new ResourceLocation(id.getNamespace(), "textures/entity/llama/" + id.getPath() + ".png");
     }
 
     @Override
