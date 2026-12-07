@@ -1,0 +1,19 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"placed": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"rotation": {
+						"vector": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		}
+	}
+}

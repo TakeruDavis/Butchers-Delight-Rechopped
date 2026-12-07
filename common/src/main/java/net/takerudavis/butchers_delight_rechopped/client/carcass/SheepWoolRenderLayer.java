@@ -18,6 +18,7 @@ public class SheepWoolRenderLayer extends AbstractSheepWoolRenderLayer<CarcassBl
     @Override
     protected @Nullable SheepWoolContext getContext(CarcassBlockEntity animatable) {
         BlockState state = animatable.getBlockState();
+        if (!(state.getBlock() instanceof SheepCarcassBlock)) return null;
         if (state.getValue(AbstractCarcassBlock.STAGE) != ProcessingStage.INTACT) return null;
         String colorId = animatable.getCarcassData().getString(SheepCarcassBlock.WOOL_COLOR_KEY);
         boolean rainbow = animatable.getCarcassData().getBoolean(SheepCarcassBlock.RAINBOW_MODE);

@@ -36,7 +36,7 @@
 					]
 				},
 				{
-					"name": "leg3",
+					"name": "leg_front_right",
 					"parent": "bone",
 					"pivot": [2.5, 4, -6],
 					"cubes": [
@@ -55,8 +55,8 @@
 					]
 				},
 				{
-					"name": "wool_leg3",
-					"parent": "leg3",
+					"name": "wool_leg_front_right",
+					"parent": "leg_front_right",
 					"pivot": [2.5, 4, -6],
 					"cubes": [
 						{
@@ -74,7 +74,7 @@
 					]
 				},
 				{
-					"name": "leg2",
+					"name": "leg_front_left",
 					"parent": "bone",
 					"pivot": [2.5, 4, -6],
 					"cubes": [
@@ -93,8 +93,8 @@
 					]
 				},
 				{
-					"name": "wool_leg2",
-					"parent": "leg2",
+					"name": "wool_leg_front_left",
+					"parent": "leg_front_left",
 					"pivot": [2.5, 4, -6],
 					"cubes": [
 						{
@@ -112,7 +112,7 @@
 					]
 				},
 				{
-					"name": "leg1",
+					"name": "leg_hind_right",
 					"parent": "bone",
 					"pivot": [2.5, 4, 6],
 					"cubes": [
@@ -131,8 +131,8 @@
 					]
 				},
 				{
-					"name": "wool_leg1",
-					"parent": "leg1",
+					"name": "wool_leg_hind_right",
+					"parent": "leg_hind_right",
 					"pivot": [2.5, 4, 6],
 					"cubes": [
 						{
@@ -150,7 +150,7 @@
 					]
 				},
 				{
-					"name": "leg0",
+					"name": "leg_hind_left",
 					"parent": "bone",
 					"pivot": [2.5, 4, 6],
 					"cubes": [
@@ -169,8 +169,8 @@
 					]
 				},
 				{
-					"name": "wool_leg0",
-					"parent": "leg0",
+					"name": "wool_leg_hind_left",
+					"parent": "leg_hind_left",
 					"pivot": [2.5, 4, 6],
 					"cubes": [
 						{

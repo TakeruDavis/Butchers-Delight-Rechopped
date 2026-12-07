@@ -19,6 +19,7 @@ public class SheepWoolItemRenderLayer extends AbstractSheepWoolRenderLayer<Carca
 
     @Override
     protected @Nullable SheepWoolContext getContext(CarcassBlockItem animatable) {
+        if (!(animatable.getBlock() instanceof SheepCarcassBlock)) return null;
         ItemStack stack = ((GeoItemRenderer<CarcassBlockItem>) getRenderer()).getCurrentItemStack();
         if (stack == null) return null;
         CompoundTag bst = stack.getTagElement("BlockStateTag");

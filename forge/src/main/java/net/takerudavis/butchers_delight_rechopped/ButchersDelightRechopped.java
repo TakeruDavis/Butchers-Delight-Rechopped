@@ -1,9 +1,7 @@
 package net.takerudavis.butchers_delight_rechopped;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -31,8 +29,6 @@ import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
-import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
-import net.takerudavis.butchers_delight_rechopped.block.carcass.RabbitCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.*;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.*;
@@ -41,13 +37,17 @@ import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.common.compat.DyeDepotCompat;
 import net.takerudavis.butchers_delight_rechopped.compat.DyenamicsCompat;
-import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @Mod(ButchersConstants.MODID)
 public class ButchersDelightRechopped {
+
+    private static final Map<ResourceLocation, Boolean> resourceCache = new HashMap<>();
 
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister
             .create(Registries.CREATIVE_MODE_TAB, ButchersConstants.MODID);
@@ -143,41 +143,7 @@ public class ButchersDelightRechopped {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
             TanningRackBlockEntityRenderer.MODEL_LOOKUP = id -> Minecraft.getInstance().getModelManager().getModel(id);
-
-            event.enqueueWork(
-                    () -> {
-                        ItemProperties.register(
-                                ModItems.RABBIT_CARCASS.get(),
-                                new ResourceLocation(ButchersConstants.MODID, "variant"),
-                                (stack, level, entity, seed) -> {
-                                    CompoundTag bst = stack.getTagElement("BlockStateTag");
-                                    if (bst != null &&  bst.getString(AbstractCarcassBlock.STAGE.getName()).equals(ProcessingStage.SKINNED.getSerializedName())) {
-                                        return 6f;
-                                    }
-                                    return switch (CarcassBlockItem.getCarcassData(stack).getString(RabbitCarcassBlock.VARIANT_KEY)) {
-                                        case "white" -> 1f;
-                                        case "black" -> 2f;
-                                        case "white_splotched" -> 3f;
-                                        case "salt" -> 5f;
-                                        case "gold" -> 4f;
-                                        default -> 0f;
-                                    };
-                                }
-                        );
-
-                        ItemProperties.register(
-                                ModItems.CHICKEN_CARCASS.get(),
-                                new ResourceLocation(ButchersConstants.MODID, "variant"),
-                                (stack, level, entity, seed) -> {
-                                    CompoundTag bst = stack.getTagElement("BlockStateTag");
-                                    if (bst != null &&  bst.getString(AbstractCarcassBlock.STAGE.getName()).equals(ProcessingStage.SHEARED.getSerializedName())) {
-                                        return 1f;
-                                    }
-                                    return 0f;
-                                }
-                        );
-                    }
-            );
+            AbstractCarcassBlock.TEXTURE_EXISTS = rl -> resourceCache.computeIfAbsent(rl, r -> Minecraft.getInstance().getResourceManager().getResource(r).isPresent());
         }
 
         @SubscribeEvent

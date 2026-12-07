@@ -35,10 +35,10 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     @Override
     public List<LimbDefinition> getLimbs() {
         return List.of(
-                new LimbDefinition("leg0", "tooltip.butchers_delight_rechopped.goat_carcass.limb.leg0"),
-                new LimbDefinition("leg1", "tooltip.butchers_delight_rechopped.goat_carcass.limb.leg1"),
-                new LimbDefinition("leg2", "tooltip.butchers_delight_rechopped.goat_carcass.limb.leg2"),
-                new LimbDefinition("leg3", "tooltip.butchers_delight_rechopped.goat_carcass.limb.leg3")
+                new LimbDefinition("leg_front_right", "tooltip.butchers_delight_rechopped.goat_carcass.limb.leg_front_right"),
+                new LimbDefinition("leg_front_left", "tooltip.butchers_delight_rechopped.goat_carcass.limb.leg_front_left"),
+                new LimbDefinition("leg_hind_right", "tooltip.butchers_delight_rechopped.goat_carcass.limb.leg_hind_right"),
+                new LimbDefinition("leg_hind_left", "tooltip.butchers_delight_rechopped.goat_carcass.limb.leg_hind_left")
         );
     }
 

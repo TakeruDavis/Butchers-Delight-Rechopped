@@ -22,7 +22,8 @@ public class SheepWoolRoasterRenderLayer extends AbstractSheepWoolRenderLayer<Ro
     protected @Nullable SheepWoolContext getContext(RoasterBlockEntity animatable) {
         if (!animatable.hasCarcass()) return null;
         ItemStack carcassStack = animatable.getCarcass();
-        if (!(carcassStack.getItem() instanceof BlockItem)) return null;
+        if (!(carcassStack.getItem() instanceof BlockItem bi)) return null;
+        if (!(bi.getBlock() instanceof SheepCarcassBlock)) return null;
         CompoundTag bst = carcassStack.getTagElement("BlockStateTag");
         if (bst == null) return null;
         if (!ProcessingStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName()))) return null;

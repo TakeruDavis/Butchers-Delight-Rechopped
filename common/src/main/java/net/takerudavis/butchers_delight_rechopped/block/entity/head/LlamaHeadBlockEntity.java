@@ -7,6 +7,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.LlamaCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import org.jetbrains.annotations.Nullable;
 
 public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
@@ -51,7 +52,15 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
     @Override
     public ResourceLocation getTexture() {
         ResourceLocation id = LlamaCarcassBlock.variantId(variant, LlamaCarcassBlock.DEFAULT_VARIANT);
-        return new ResourceLocation(id.getNamespace(), "textures/entity/llama/" + id.getPath() + ".png");
+
+        ResourceLocation path = new ResourceLocation(
+                ButchersConstants.MODID,
+                "textures/block/carcass/llama/" + id.getNamespace() + "/"  + id.getPath() + ".png"
+        );
+        if (!LlamaCarcassBlock.TEXTURE_EXISTS.test(path)) path = new ResourceLocation(ButchersConstants.MODID,
+                "textures/block/carcass/llama/" + LlamaCarcassBlock.DEFAULT_VARIANT.getNamespace() + "/" + LlamaCarcassBlock.DEFAULT_VARIANT.getPath() + ".png");
+
+        return path;
     }
 
     @Override

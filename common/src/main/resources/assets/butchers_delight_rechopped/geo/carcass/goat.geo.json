@@ -124,7 +124,7 @@
 					]
 				},
 				{
-					"name": "leg3",
+					"name": "leg_front_right",
 					"parent": "bone",
 					"pivot": [
 						-1.025,
@@ -161,7 +161,7 @@
 					]
 				},
 				{
-					"name": "leg2",
+					"name": "leg_front_left",
 					"parent": "bone",
 					"pivot": [
 						-1.025,
@@ -198,7 +198,7 @@
 					]
 				},
 				{
-					"name": "leg1",
+					"name": "leg_hind_right",
 					"parent": "bone",
 					"pivot": [
 						-1.025,
@@ -235,7 +235,7 @@
 					]
 				},
 				{
-					"name": "leg0",
+					"name": "leg_hind_left",
 					"parent": "bone",
 					"pivot": [
 						-1.025,

@@ -1,29 +1,101 @@
 {
-  "parent": "butchers_delight_rechopped:block/carcass/rabbit_brown",
-  "overrides": [
-    {
-      "predicate": { "butchers_delight_rechopped:variant": 1 },
-      "model": "butchers_delight_rechopped:block/carcass/rabbit_white"
+  "parent": "minecraft:builtin/entity",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        -141.25,
+        0,
+        -90
+      ],
+      "translation": [
+        -2.66,
+        -4.0,
+        -3.0
+      ]
     },
-    {
-      "predicate": { "butchers_delight_rechopped:variant": 2 },
-      "model": "butchers_delight_rechopped:block/carcass/rabbit_black"
+    "thirdperson_lefthand": {
+      "rotation": [
+        -135.74,
+        0.2,
+        90.14
+      ],
+      "translation": [
+        2.66,
+        -4.78,
+        -2.99
+      ]
     },
-    {
-      "predicate": { "butchers_delight_rechopped:variant": 3 },
-      "model": "butchers_delight_rechopped:block/carcass/rabbit_white_splotched"
+    "firstperson_righthand": {
+      "rotation": [
+        150,
+        0,
+        -90
+      ],
+      "translation": [
+        -2.66,
+        1.75,
+        -0.0
+      ]
     },
-    {
-      "predicate": { "butchers_delight_rechopped:variant": 4 },
-      "model": "butchers_delight_rechopped:block/carcass/rabbit_gold"
+    "firstperson_lefthand": {
+      "rotation": [
+        150,
+        0,
+        90
+      ],
+      "translation": [
+        2.41,
+        1.75,
+        -0.0
+      ]
     },
-    {
-      "predicate": { "butchers_delight_rechopped:variant": 5 },
-      "model": "butchers_delight_rechopped:block/carcass/rabbit_salt"
+    "ground": {
+      "translation": [
+        0.0,
+        -4.41,
+        0.0
+      ]
     },
-    {
-      "predicate": { "butchers_delight_rechopped:variant": 6 },
-      "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned"
+    "gui": {
+      "rotation": [
+        -149.75,
+        35.84,
+        -96.96
+      ],
+      "translation": [
+        -3.88,
+        1.57,
+        -9.19
+      ],
+      "scale": [
+        2,
+        2,
+        2
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "translation": [
+        2.66,
+        9.5,
+        0.25
+      ]
+    },
+    "fixed": {
+      "translation": [
+        0.0,
+        -3.99,
+        0.0
+      ],
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ]
     }
-  ]
+  }
 }

@@ -35,10 +35,10 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public List<LimbDefinition> getLimbs() {
         return List.of(
-                new LimbDefinition("leg0", "tooltip.butchers_delight_rechopped.llama_carcass.limb.leg0"),
-                new LimbDefinition("leg1", "tooltip.butchers_delight_rechopped.llama_carcass.limb.leg1"),
-                new LimbDefinition("leg2", "tooltip.butchers_delight_rechopped.llama_carcass.limb.leg2"),
-                new LimbDefinition("leg3", "tooltip.butchers_delight_rechopped.llama_carcass.limb.leg3")
+                new LimbDefinition("leg_front_right", "tooltip.butchers_delight_rechopped.llama_carcass.limb.leg_front_right"),
+                new LimbDefinition("leg_front_left", "tooltip.butchers_delight_rechopped.llama_carcass.limb.leg_front_left"),
+                new LimbDefinition("leg_hind_right", "tooltip.butchers_delight_rechopped.llama_carcass.limb.leg_hind_right"),
+                new LimbDefinition("leg_hind_left", "tooltip.butchers_delight_rechopped.llama_carcass.limb.leg_hind_left")
         );
     }
 
@@ -54,9 +54,16 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public @Nullable ResourceLocation getOriginalSkin(CompoundTag carcassData) {
-        String variant = carcassData.getString(VARIANT_KEY);
-        ResourceLocation id = variantId(variant, DEFAULT_VARIANT);
-        return new ResourceLocation(id.getNamespace(), "textures/entity/llama/" + id.getPath() + ".png");
+        ResourceLocation id = variantId(carcassData.getString(VARIANT_KEY), DEFAULT_VARIANT);
+
+        ResourceLocation path = new ResourceLocation(
+                ButchersConstants.MODID,
+                "textures/block/carcass/llama/" + id.getNamespace() + "/"  + id.getPath() + ".png"
+        );
+        if (!TEXTURE_EXISTS.test(path)) path = new ResourceLocation(ButchersConstants.MODID,
+                "textures/block/carcass/llama/" + DEFAULT_VARIANT.getNamespace() + "/" + DEFAULT_VARIANT.getPath() + ".png");
+
+        return path;
     }
 
     @Override
@@ -197,10 +204,14 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     public ResourceLocation getTexture(BlockState state, CompoundTag carcassData) {
         if (getTextureName(state).equals("sheared")) {
             ResourceLocation id = variantId(carcassData.getString(VARIANT_KEY), DEFAULT_VARIANT);
-            if (!id.getNamespace().equals("minecraft")) id = DEFAULT_VARIANT;
+            ResourceLocation path = new ResourceLocation(
+                    ButchersConstants.MODID,
+                    "textures/block/carcass/llama/" + id.getNamespace() + "/sheared_"  + id.getPath() + ".png"
+            );
+            if (!TEXTURE_EXISTS.test(path)) path = new ResourceLocation(ButchersConstants.MODID,
+                    "textures/block/carcass/llama/" + DEFAULT_VARIANT.getNamespace() + "/sheared_" + DEFAULT_VARIANT.getPath() + ".png");
 
-            return new ResourceLocation(ButchersConstants.MODID,
-                    "textures/block/carcass/llama/sheared_" + id.getPath() + ".png");
+            return path;
         }
         return super.getTexture(state, carcassData);
     }

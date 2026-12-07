@@ -50,6 +50,7 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.stream.IntStream;
 
 abstract public class AbstractCarcassBlock extends Block implements EntityBlock {
@@ -71,6 +72,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
     public record LimbDefinition(String boneId, String translationKey) {}
 
     private final String geoId;
+
+    public static Predicate<ResourceLocation> TEXTURE_EXISTS = rl -> true;
 
     public AbstractCarcassBlock(String geoId, Properties properties) {
         super(properties);

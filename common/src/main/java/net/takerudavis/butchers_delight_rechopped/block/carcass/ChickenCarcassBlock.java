@@ -23,10 +23,10 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
     public List<LimbDefinition> getLimbs() {
         // Currently unused since the chicken carcass doesn't have beheading or limb harvesting stages, but planned for later.
         return List.of(
-                new LimbDefinition("wing_left", "Left Wing"),
-                new LimbDefinition("wing_right", "Right Wing"),
-                new LimbDefinition("leg_left", "Left Leg"),
-                new LimbDefinition("leg_right", "Right Leg")
+                new LimbDefinition("wing_left", "tooltip.butchers_delight_rechopped.chicken_carcass.limb.wing_left"),
+                new LimbDefinition("wing_right", "tooltip.butchers_delight_rechopped.chicken_carcass.limb.wing_right"),
+                new LimbDefinition("leg_left", "tooltip.butchers_delight_rechopped.chicken_carcass.limb.leg_left"),
+                new LimbDefinition("leg_right", "tooltip.butchers_delight_rechopped.chicken_carcass.limb.leg_right")
         );
     }
 
@@ -39,6 +39,17 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
             return data;
         }
         return null;
+    }
+
+    @Override
+    public String getTextureName(BlockState state) {
+        if (state.getValue(STAGE).compareTo(ProcessingStage.SHEARED) >= 0) {
+            return switch (state.getValue(MEAT)) {
+                case COOKED -> super.getTextureName(state);
+                default -> "plucked";
+            };
+        }
+        return super.getTextureName(state);
     }
 
     @Override
@@ -71,4 +82,5 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
         evaluateLootTable(lootTable("process_basic"), level, pos, player, null, state);
         level.removeBlock(pos, false);
     }
+
 }

@@ -24,7 +24,8 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
 
     private static final ResourceLocation FUR_TEXTURE =
             new ResourceLocation("minecraft", "textures/entity/sheep/sheep_fur.png");
-    private static final List<String> PARENT_BONES = List.of("body", "leg0", "leg1", "leg2", "leg3");
+    private static final List<String> PARENT_BONES =
+            List.of("body", "leg_front_left", "leg_front_right", "leg_hind_left", "leg_hind_right");
 
     protected AbstractSheepWoolRenderLayer(GeoRenderer<T> renderer) {
         super(renderer);
