@@ -26,6 +26,7 @@ import net.takerudavis.butchers_delight_rechopped.client.carcass.LlamaFurItemRen
 import net.takerudavis.butchers_delight_rechopped.client.carcass.LlamaFurRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.LlamaFurRoasterRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 
@@ -42,6 +43,8 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", Llama.Variant.CREAMY.getSerializedName());
 
     public static final ResourceLocation DYED_LLAMA = new ResourceLocation(ButchersConstants.MODID, "dyed");
+
+    public static ResourceLocation SHEARED_OVERRIDE = null;
 
     public LlamaCarcassBlock(Properties properties) {
         super("llama", properties);
@@ -227,17 +230,21 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public ResourceLocation getTexture(BlockState state, CompoundTag carcassData) {
         if (getTextureName(state).equals("sheared")) {
-            ResourceLocation id = variantId(carcassData.getString(VARIANT_KEY), DEFAULT_VARIANT);
-            ResourceLocation path = new ResourceLocation(
-                    ButchersConstants.MODID,
-                    "textures/block/carcass/llama/" + id.getNamespace() + "/sheared_"  + id.getPath() + ".png"
-            );
-            if (!TEXTURE_EXISTS.test(path)) path = new ResourceLocation(ButchersConstants.MODID,
-                    "textures/block/carcass/llama/" + DEFAULT_VARIANT.getNamespace() + "/sheared_" + DEFAULT_VARIANT.getPath() + ".png");
-
-            return path;
+            if (SHEARED_OVERRIDE != null && TEXTURE_EXISTS.test(SHEARED_OVERRIDE))
+                return SHEARED_OVERRIDE;
+            return getOriginalSkin(carcassData);
         }
         return super.getTexture(state, carcassData);
+    }
+
+    @Override
+    public @Nullable ResourceLocation getOverlay(BlockState state, CompoundTag carcassData) {
+        if (getTextureName(state).equals("sheared")) {
+            if (SHEARED_OVERRIDE == null || !TEXTURE_EXISTS.test(SHEARED_OVERRIDE)) {
+                return new ResourceLocation(ButchersConstants.MODID, "textures/block/carcass/llama/sheared_overlay.png");
+            }
+        }
+        return super.getOverlay(state, carcassData);
     }
 
     @Override

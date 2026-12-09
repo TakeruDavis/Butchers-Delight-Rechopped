@@ -48,6 +48,8 @@ public class ColourfulLlamasCompat {
             data.putString(AbstractCarcassBlock.INITIAL_STAGE_KEY, ProcessingStage.SHEARED.name());
         }
 
+        LlamaCarcassBlock.SHEARED_OVERRIDE = new ResourceLocation("colourfulllamas", "textures/entity/sheared.png");
+
         return data;
     }
 
