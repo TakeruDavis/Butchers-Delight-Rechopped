@@ -2,8 +2,8 @@
   "credit": "Made with Blockbench",
   "render_type": "minecraft:cutout",
   "textures": {
-    "0": "butchers_delight_rechopped:block/carcass/chicken/base",
-    "particle": "butchers_delight_rechopped:block/carcass/chicken/base"
+    "0": "butchers_delight_rechopped:block/carcass/chicken/plucked",
+    "particle": "butchers_delight_rechopped:block/carcass/chicken/plucked"
   },
   "texture_size": [
     64,

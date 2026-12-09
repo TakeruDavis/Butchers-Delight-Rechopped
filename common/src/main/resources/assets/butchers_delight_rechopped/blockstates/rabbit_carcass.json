@@ -1,81 +1,8 @@
 {
   "multipart": [
     {
-      "when": {
-        "stage": "intact|sheared",
-        "facing": "north"
-      },
       "apply": {
-        "model": "butchers_delight_rechopped:block/carcass/rabbit_brown"
-      }
-    },
-    {
-      "when": {
-        "stage": "intact|sheared",
-        "facing": "east"
-      },
-      "apply": {
-        "model": "butchers_delight_rechopped:block/carcass/rabbit_brown",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "stage": "intact|sheared",
-        "facing": "south"
-      },
-      "apply": {
-        "model": "butchers_delight_rechopped:block/carcass/rabbit_brown",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "stage": "intact|sheared",
-        "facing": "west"
-      },
-      "apply": {
-        "model": "butchers_delight_rechopped:block/carcass/rabbit_brown",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "stage": "skinned|delimbed|butchered",
-        "facing": "north"
-      },
-      "apply": {
-        "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned"
-      }
-    },
-    {
-      "when": {
-        "stage": "skinned|delimbed|butchered",
-        "facing": "east"
-      },
-      "apply": {
-        "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "stage": "skinned|delimbed|butchered",
-        "facing": "south"
-      },
-      "apply": {
-        "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "stage": "skinned|delimbed|butchered",
-        "facing": "west"
-      },
-      "apply": {
-        "model": "butchers_delight_rechopped:block/carcass/rabbit_skinned",
-        "y": 270
+        "model": "butchers_delight_rechopped:block/carcass/rabbit"
       }
     }
   ]
