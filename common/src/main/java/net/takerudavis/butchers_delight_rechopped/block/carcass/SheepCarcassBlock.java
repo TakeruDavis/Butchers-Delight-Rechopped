@@ -47,7 +47,6 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     public static final List<String> HORN_BONES = List.of(Bones.horn(LEFT), Bones.horn(RIGHT));
 
-    public static final String WOOL_COLOR_KEY = "WoolColor";
     public static final String RAINBOW_MODE = "Jeb";
     public static final List<String> WOOL_BONES =
             List.of(Bones.wool(Bones.body()), Bones.wool(Bones.head()), Bones.wool(Bones.leg(FRONT_LEFT)), Bones.wool(Bones.leg(FRONT_RIGHT)), Bones.wool(Bones.leg(HIND_LEFT)), Bones.wool(Bones.leg(HIND_RIGHT)));
@@ -84,7 +83,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         if (entity instanceof Sheep sheep) {
             if (sheep.isBaby()) return null;
             CompoundTag data = new CompoundTag();
-            data.putString(WOOL_COLOR_KEY, ColorDictionary.fromSheep(sheep));
+            data.putString(WOOL_COLOR_KEY, ColorDictionary.fromEntity(sheep));
             Component customName = sheep.getCustomName();
             data.putBoolean(RAINBOW_MODE, customName != null && customName.getString().equals("jeb_"));
             ResourceLocation id = VariantDictionary.fromEntity(entity);

@@ -34,6 +34,8 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", Llama.Variant.CREAMY.getSerializedName());
 
+    public static final ResourceLocation DYED_LLAMA = new ResourceLocation(ButchersConstants.MODID, "dyed");
+
     public LlamaCarcassBlock(Properties properties) {
         super("llama", properties);
     }
@@ -55,6 +57,7 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
             ResourceLocation id = VariantDictionary.fromEntity(entity);
             if (id == null) id = new ResourceLocation("minecraft", llama.getVariant().getSerializedName());
             data.putString(VARIANT_KEY, id.toString());
+            data.putString(WOOL_COLOR_KEY, variantToColor(id.toString()));
             return data;
         }
         return null;
@@ -156,15 +159,17 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
-        return List.of(SheepCarcassBlock.woolStack(
-                variantToColor(carcassData.getString(VARIANT_KEY)),
-                1 + random.nextInt(3))
-        );
+        String color = carcassData.contains(WOOL_COLOR_KEY)
+                ? carcassData.getString(WOOL_COLOR_KEY)
+                : variantToColor(carcassData.getString(VARIANT_KEY));
+
+        return List.of(SheepCarcassBlock.woolStack(color, 1 + random.nextInt(3)));
     }
 
     @Override
     public void onSkinned(CompoundTag carcassData) {
         carcassData.remove(VARIANT_KEY);
+        carcassData.remove(WOOL_COLOR_KEY);
     }
 
     @Override

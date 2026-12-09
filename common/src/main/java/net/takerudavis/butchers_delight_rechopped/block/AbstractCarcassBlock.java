@@ -57,6 +57,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
     public static final String VARIANT_KEY = "Variant";
 
+    public static final String WOOL_COLOR_KEY = "WoolColor";
+
     public static final String HORNS_KEY = "Horns";
 
     public static final String HORN_COLOR_KEY = "HornColor";

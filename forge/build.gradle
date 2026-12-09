@@ -51,6 +51,7 @@ dependencies {
 
     // Variant mods - dev runtime only, to check how they store llama / sheep / rabbit variants
     modLocalRuntime "curse.maven:colourful-llamas-678683:4645887"
+    modLocalRuntime "curse.maven:colourful-goats-631854:4646063"
     modLocalRuntime "maven.modrinth:more-mob-variants:qtpseir7"
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }

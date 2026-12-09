@@ -19,7 +19,7 @@ public class ColorDictionary {
 
     private static final Map<String, Entry> DYE_COLORS = new HashMap<>();
 
-    private static final List<Function<LivingEntity, String>> SHEEP_EXTRACTORS = new ArrayList<>();
+    private static final List<Function<LivingEntity, String>> ENTITY_EXTRACTORS = new ArrayList<>();
 
     private static final List<Function<Item, String>> DYE_EXTRACTORS = new ArrayList<>();
 
@@ -31,7 +31,8 @@ public class ColorDictionary {
             String translationKey,
             ResourceLocation woolBlockId,
             DyeColor vanillaFallback,
-            int luminosity
+            int luminosity,
+            @Nullable DyeColor dyeColor
     ) {
         @Override
         public float[] rgb() {
@@ -51,7 +52,8 @@ public class ColorDictionary {
                                 "color.minecraft." + dyeColor.getSerializedName(),
                                 new ResourceLocation("minecraft", dyeColor.getSerializedName() + "_wool"),
                             dyeColor,
-                            0
+                            0,
+                            dyeColor
                     )
             );
         }
@@ -61,8 +63,8 @@ public class ColorDictionary {
         DYE_COLORS.put(entry.id(), entry);
     }
 
-    public static void registerSheepExtractor(Function<LivingEntity, String> extractor) {
-        SHEEP_EXTRACTORS.add(extractor);
+    public static void registerEntityExtractor(Function<LivingEntity, String> extractor) {
+        ENTITY_EXTRACTORS.add(extractor);
     }
 
     public static void registerDyeExtractor(Function<Item, String> extractor) {
@@ -93,8 +95,8 @@ public class ColorDictionary {
         };
     }
 
-    public static String fromSheep(LivingEntity entity) {
-        for (var extractor : SHEEP_EXTRACTORS) {
+    public static String fromEntity(LivingEntity entity) {
+        for (var extractor : ENTITY_EXTRACTORS) {
             String id = extractor.apply(entity);
             if (id != null) return id;
         }
@@ -111,6 +113,16 @@ public class ColorDictionary {
         }
         return item instanceof DyeItem dye && dye.getDyeColor().getId() <= 15
                 ? "minecraft:" + dye.getDyeColor().getSerializedName() : null;
+    }
+
+    public static @Nullable String fromDyeColor(DyeColor dyeColor) {
+        if  (dyeColor != null) {
+            for (Entry entry : DYE_COLORS.values()) {
+                if (entry.dyeColor() == dyeColor) return entry.id();
+            }
+        }
+
+        return null;
     }
 
 }

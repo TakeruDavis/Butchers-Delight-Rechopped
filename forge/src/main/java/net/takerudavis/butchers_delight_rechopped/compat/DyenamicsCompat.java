@@ -12,6 +12,8 @@ import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 
 public class DyenamicsCompat {
 
+    private DyenamicsCompat() {}
+
     public static void init() {
         CarcassRegistry.register(ModBlocks.SHEEP_CARCASS, EntityInit.SHEEP.get());
 
@@ -23,12 +25,13 @@ public class DyenamicsCompat {
                             "color.dyenamics." + color.getSerializedName(),
                             new ResourceLocation(Dyenamics.MOD_ID, color.getSerializedName() + "_wool"),
                             color.getAnalogue(),
-                            color.getLightValue()
+                            color.getLightValue(),
+                            null
                     )
             );
         }
 
-        ColorDictionary.registerSheepExtractor(
+        ColorDictionary.registerEntityExtractor(
                 entity -> entity instanceof DyenamicSheep ds ? "dyenamics:" + ds.getDyenamicColor().getSerializedName() : null
         );
 
