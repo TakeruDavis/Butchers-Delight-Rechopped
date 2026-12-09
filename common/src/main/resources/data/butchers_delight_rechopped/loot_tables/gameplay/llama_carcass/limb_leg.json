@@ -15,7 +15,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:mutton"
+          "name": "minecraft:mutton",
+          "functions": [
+            {
+              "function": "butchers_delight_rechopped:replace_if_present",
+              "item": "colourfulllamas:llama_steak"
+            }
+          ]
         }
       ]
     },
@@ -33,7 +39,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_mutton"
+          "name": "minecraft:cooked_mutton",
+          "functions": [
+            {
+              "function": "butchers_delight_rechopped:replace_if_present",
+              "item": "colourfulllamas:llama_steak_cooked"
+            }
+          ]
         }
       ]
     },

@@ -19,7 +19,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:mutton"
+          "name": "minecraft:mutton",
+          "functions": [
+            {
+              "function": "butchers_delight_rechopped:replace_if_present",
+              "item": "colourfulgoats:goat_steak"
+            }
+          ]
         }
       ]
     },
@@ -41,7 +47,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:cooked_mutton"
+          "name": "minecraft:cooked_mutton",
+          "functions": [
+            {
+              "function": "butchers_delight_rechopped:replace_if_present",
+              "item": "colourfulgoats:goat_steak_cooked"
+            }
+          ]
         }
       ]
     }

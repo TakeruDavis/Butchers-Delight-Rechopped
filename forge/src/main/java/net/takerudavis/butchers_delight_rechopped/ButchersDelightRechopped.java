@@ -35,6 +35,7 @@ import net.takerudavis.butchers_delight_rechopped.client.carcass.*;
 import net.takerudavis.butchers_delight_rechopped.client.head.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
+import net.takerudavis.butchers_delight_rechopped.common.ReplaceIfPresentFunction;
 import net.takerudavis.butchers_delight_rechopped.common.compat.DyeDepotCompat;
 import net.takerudavis.butchers_delight_rechopped.common.compat.MoreMobVariantsCompat;
 import net.takerudavis.butchers_delight_rechopped.compat.ColourfulLlamasCompat;
@@ -76,6 +77,9 @@ public class ButchersDelightRechopped {
         ModItems.register(modEventBus);
         // Register the Deferred Register to the mod event bus so sound events get registered
         ModSounds.register(modEventBus);
+        // Register the Deferred Register to the mod event bus so loot functions get registered
+        ModLootFunctions.register(modEventBus);
+        ReplaceIfPresentFunction.TYPE = ModLootFunctions.REPLACE_IF_PRESENT;
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
 
