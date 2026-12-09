@@ -63,6 +63,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
     public static final String HORN_COLOR_KEY = "HornColor";
 
+    public static final String INITIAL_STAGE_KEY = "InitialStage";
+
     public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.Plane.HORIZONTAL);
 
     public static final EnumProperty<ProcessingStage> STAGE = EnumProperty.create("stage", ProcessingStage.class);

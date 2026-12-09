@@ -21,6 +21,13 @@ import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.client.carcass.LlamaFurItemRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.client.carcass.LlamaFurRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.client.carcass.LlamaFurRoasterRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
+import software.bernie.geckolib.renderer.GeoBlockRenderer;
+import software.bernie.geckolib.renderer.GeoItemRenderer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,6 +77,9 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     protected ResourceLocation getVanillaSkin(ResourceLocation id) {
+        if (id.equals(DYED_LLAMA))
+            id = new ResourceLocation("minecraft", "white");
+
         return new ResourceLocation("minecraft", "textures/entity/" + getGeoId() + "/" + id.getPath() + ".png");
     }
 
@@ -83,6 +93,11 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
         if (carcassData.contains(VARIANT_KEY)) {
             stack.getOrCreateTagElement("BlockEntityTag")
                     .putString(VARIANT_KEY, carcassData.getString(VARIANT_KEY));
+        }
+
+        if (carcassData.contains(WOOL_COLOR_KEY)) {
+            stack.getOrCreateTagElement("BlockEntityTag")
+                    .putString(WOOL_COLOR_KEY, carcassData.getString(WOOL_COLOR_KEY));
         }
 
         return List.of(stack);
@@ -223,6 +238,21 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
             return path;
         }
         return super.getTexture(state, carcassData);
+    }
+
+    @Override
+    public void attachBlockRenderLayers(GeoBlockRenderer<CarcassBlockEntity> renderer) {
+        renderer.addRenderLayer(new LlamaFurRenderLayer(renderer));
+    }
+
+    @Override
+    public void attachItemRenderLayers(GeoItemRenderer<CarcassBlockItem> renderer) {
+        renderer.addRenderLayer(new LlamaFurItemRenderLayer(renderer));
+    }
+
+    @Override
+    public void attachRoasterRenderLayers(GeoBlockRenderer<RoasterBlockEntity> renderer) {
+        renderer.addRenderLayer(new LlamaFurRoasterRenderLayer(renderer));
     }
 
 }

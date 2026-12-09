@@ -1,5 +1,6 @@
 package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -18,6 +19,8 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
 
     private String variant = LlamaCarcassBlock.DEFAULT_VARIANT.toString();
 
+    private String woolColor = "minecraft:" + DyeColor.WHITE.getSerializedName();
+
     private int bobTicks;
 
     private long lastGameTime = -1;
@@ -35,6 +38,7 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
     protected void saveAdditional(CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
         compoundTag.putString(LlamaCarcassBlock.VARIANT_KEY, variant);
+        compoundTag.putString(LlamaCarcassBlock.WOOL_COLOR_KEY, woolColor);
     }
 
     @Override
@@ -44,6 +48,10 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
         variant = compoundTag.contains(LlamaCarcassBlock.VARIANT_KEY)
                 ? compoundTag.getString(LlamaCarcassBlock.VARIANT_KEY)
                 : LlamaCarcassBlock.DEFAULT_VARIANT.toString();
+
+        woolColor = compoundTag.contains(LlamaCarcassBlock.WOOL_COLOR_KEY)
+                ? compoundTag.getString(LlamaCarcassBlock.WOOL_COLOR_KEY)
+                : "minecraft:" + DyeColor.WHITE.getSerializedName();
     }
 
     @Override
@@ -68,6 +76,10 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
 
     public String getVariant() {
         return variant;
+    }
+
+    public String getWoolColor() {
+        return woolColor;
     }
 
     @Override

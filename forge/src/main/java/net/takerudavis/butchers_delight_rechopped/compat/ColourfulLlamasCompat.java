@@ -9,6 +9,7 @@ import net.minecraft.world.item.DyeColor;
 import net.takerudavis.butchers_delight_rechopped.ModBlocks;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.LlamaCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
@@ -42,6 +43,10 @@ public class ColourfulLlamasCompat {
         data.putString(AbstractCarcassBlock.VARIANT_KEY, LlamaCarcassBlock.DYED_LLAMA.toString());
         String color = ColorDictionary.fromDyeColor(DyeColor.byId(nbt.getByte("Colour")));
         if (color != null) data.putString(AbstractCarcassBlock.WOOL_COLOR_KEY, color);
+
+        if (nbt.getBoolean("Sheared")) {
+            data.putString(AbstractCarcassBlock.INITIAL_STAGE_KEY, ProcessingStage.SHEARED.name());
+        }
 
         return data;
     }
