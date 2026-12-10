@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.TanningRackBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
@@ -31,7 +30,6 @@ import net.takerudavis.butchers_delight_rechopped.common.ModTags;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
-import net.takerudavis.butchers_delight_rechopped.item.hide.SheepFur;
 import org.jetbrains.annotations.Nullable;
 
 public class TanningRackBlock extends Block implements EntityBlock {
@@ -129,10 +127,9 @@ public class TanningRackBlock extends Block implements EntityBlock {
 
             String colorId = ColorDictionary.fromDye(held.getItem());
             if (colorId != null) {
-                if (!(hide.getItem() instanceof SheepFur)) return InteractionResult.PASS;
-                if (SheepFur.woolColor(hide).equals(colorId)) return InteractionResult.PASS;
+                if (!(hide.getItem() instanceof AbstractFurItem<?> fur)) return InteractionResult.PASS;
                 ItemStack dyed = hide.copy();
-                dyed.getOrCreateTag().putString(SheepCarcassBlock.WOOL_COLOR_KEY, colorId);
+                if (!fur.applyDye(dyed, colorId)) return InteractionResult.PASS;
                 be.setHide(dyed);
                 if (!player.isCreative()) held.shrink(1);
                 level.sendBlockUpdated(pos, state, state, 3);

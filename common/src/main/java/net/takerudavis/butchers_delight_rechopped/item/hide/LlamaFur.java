@@ -3,12 +3,11 @@ package net.takerudavis.butchers_delight_rechopped.item.hide;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.LlamaCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.LlamaCarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
@@ -34,15 +33,29 @@ final public class LlamaFur extends AbstractFurItem<LlamaHide> {
     }
 
     @Override
-    public List<ItemStack> getShearDrops(ItemStack stack, RandomSource random) {
-        return List.of(SheepCarcassBlock.woolStack(
-                LlamaCarcassBlock.variantToColor(variant(stack)),
-                1 + random.nextInt(2))
-        );
+    protected String defaultWoolColor(ItemStack stack) {
+        return LlamaCarcassBlock.variantToColor(variant(stack));
+    }
+
+    @Override
+    protected int maxShearCount() {
+        return 2;
+    }
+
+    @Override
+    public boolean applyDye(ItemStack stack, String colorId) {
+        boolean applied = super.applyDye(stack, colorId);
+        if (applied) {
+            stack.getOrCreateTag().putString(AbstractCarcassBlock.VARIANT_KEY, LlamaCarcassBlock.DYED_LLAMA.toString());
+        }
+        return applied;
     }
 
     @Override
     public float[] getRackTint(ItemStack stack) {
+        if (variant(stack).equals(LlamaCarcassBlock.DYED_LLAMA.toString()))
+            return super.getRackTint(stack);
+
         return switch (variant(stack)) {
             case "minecraft:brown" -> new float[]{0.573f, 0.373f, 0.141f};
             case "minecraft:gray" -> new float[]{0.847f, 0.847f, 0.796f};

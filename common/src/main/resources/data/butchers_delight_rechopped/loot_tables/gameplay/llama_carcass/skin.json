@@ -20,6 +20,11 @@
                   "source": "CarcassData.Variant",
                   "target": "Variant",
                   "op": "replace"
+                },
+                {
+                  "source": "CarcassData.WoolColor",
+                  "target": "WoolColor",
+                  "op": "replace"
                 }
               ]
             }
