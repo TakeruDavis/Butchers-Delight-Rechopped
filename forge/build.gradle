@@ -33,6 +33,35 @@ configurations {
     }
 }
 
+// Jade's StringRenderOutputMixin needs a field name that Loom's dev jar doesn't have, and crashes the dev client.
+// This makes a copy of the normal jar without that mixin. Real installs are not affected.
+def jadeDevJar = rootProject.file("libs/jade-11.13.3-forge-devpatch.jar")
+if (!jadeDevJar.exists()) {
+    // Downloaded directly: resolving it as a dependency this early breaks Loom's own repository setup
+    def original = File.createTempFile("jade", ".jar")
+    new URL("https://api.modrinth.com/maven/maven/modrinth/jade/xJQHCmWJ/jade-xJQHCmWJ.jar").withInputStream { original.bytes = it.bytes }
+    def temp = new File(jadeDevJar.parentFile, jadeDevJar.name + ".tmp")
+    new java.util.zip.ZipFile(original).withCloseable { zip ->
+        new java.util.zip.ZipOutputStream(temp.newOutputStream()).withCloseable { out ->
+            zip.entries().each { entry ->
+                def bytes = zip.getInputStream(entry).bytes
+                if (entry.name == "jade.mixins.json") {
+                    def json = new groovy.json.JsonSlurper().parse(bytes)
+                    json.client.remove("StringRenderOutputMixin")
+                    bytes = groovy.json.JsonOutput.toJson(json).getBytes("UTF-8")
+                }
+                def copy = new java.util.zip.ZipEntry(entry.name)
+                copy.time = entry.time
+                out.putNextEntry(copy)
+                out.write(bytes)
+                out.closeEntry()
+            }
+        }
+    }
+    java.nio.file.Files.move(temp.toPath(), jadeDevJar.toPath())
+    original.delete()
+}
+
 dependencies {
     forge "net.minecraftforge:forge:$rootProject.forge_version"
     modImplementation "software.bernie.geckolib:geckolib-forge-1.20.1:$rootProject.geckolib_version"
@@ -53,6 +82,9 @@ dependencies {
     modLocalRuntime "curse.maven:colourful-llamas-678683:4645887"
     modLocalRuntime "curse.maven:colourful-goats-631854:4646063"
     modLocalRuntime "maven.modrinth:more-mob-variants:qtpseir7"
+
+    // Jade - dev runtime only, see jadeDevJar above
+    modLocalRuntime files(jadeDevJar)
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
