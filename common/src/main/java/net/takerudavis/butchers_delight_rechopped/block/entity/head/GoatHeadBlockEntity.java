@@ -1,5 +1,6 @@
 package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -23,6 +24,8 @@ public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
 
     private final CompoundTag hornData = new CompoundTag();
 
+    private String woolColor = "minecraft:" + DyeColor.WHITE.getSerializedName();
+
     public GoatHeadBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(blockPos, blockState);
         AbstractCarcassBlock.setHorns(hornData, GoatCarcassBlock.HORN_BONES);
@@ -32,6 +35,7 @@ public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
     protected void saveAdditional(CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
         compoundTag.put(AbstractCarcassBlock.HORNS_KEY, hornData.getList(AbstractCarcassBlock.HORNS_KEY, Tag.TAG_STRING).copy());
+        compoundTag.putString(AbstractCarcassBlock.WOOL_COLOR_KEY, woolColor);
     }
 
     @Override
@@ -39,6 +43,10 @@ public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
         super.load(compoundTag);
         if (compoundTag.contains(AbstractCarcassBlock.HORNS_KEY))
             hornData.put(AbstractCarcassBlock.HORNS_KEY, compoundTag.getList(AbstractCarcassBlock.HORNS_KEY, Tag.TAG_STRING).copy());
+
+        woolColor = compoundTag.contains(AbstractCarcassBlock.WOOL_COLOR_KEY)
+                ? compoundTag.getString(AbstractCarcassBlock.WOOL_COLOR_KEY)
+                : "minecraft:" + DyeColor.WHITE.getSerializedName();
     }
 
     @Override
@@ -77,6 +85,15 @@ public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
         return hornData;
     }
 
+    public String getWoolColor() {
+        return woolColor;
+    }
+
+    public void setWoolColor(String woolColor) {
+        this.woolColor = woolColor;
+        setChanged();
+    }
+
     @Override
     public float getWallTilt() {
         return 35f;
@@ -96,8 +113,9 @@ public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
         List<String> hiddenBones = super.getHiddenBones();
         for (String horn : GoatCarcassBlock.HORN_BONES)
             if (!AbstractCarcassBlock.hasHorn(hornData, horn)) hiddenBones.add(horn);
+        // the beard is only drawn by the tinted GoatFurHeadRenderLayer pass
+        hiddenBones.add(Bones.fur(GoatCarcassBlock.BEARD));
         if (isWorn()) {
-            hiddenBones.add(Bones.fur("beard"));
             hiddenBones.add("jaw");
         }
         return hiddenBones;

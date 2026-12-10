@@ -17,6 +17,7 @@ public class HeadBlockEntityRenderer extends GeoBlockRenderer<AbstractHeadBlockE
         super(new HeadGeoModel());
         addRenderLayer(new SheepWoolHeadRenderLayer(this));
         addRenderLayer(new LlamaFurHeadRenderLayer(this));
+        addRenderLayer(new GoatFurHeadRenderLayer(this));
     }
 
     @Override

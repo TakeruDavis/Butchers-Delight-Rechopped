@@ -151,7 +151,10 @@ public class ModBlocks {
     );
 
     public static final RegistryObject<GoatCarcassBlock> GOAT_CARCASS = registerCarcass(
-            BLOCKS.register(ButchersConstants.GOAT_CARCASS_ID, () -> new GoatCarcassBlock(BlockBehaviour.Properties.of().noOcclusion())), EntityType.GOAT
+            BLOCKS.register(ButchersConstants.GOAT_CARCASS_ID, () -> new GoatCarcassBlock(
+                    BlockBehaviour.Properties.of().noOcclusion()
+                            .lightLevel(state -> state.getValue(ColorDictionary.LIGHT)))
+            ), EntityType.GOAT
     );
 
     public static final HeadRegistration<GoatHeadBlockEntity> GOAT_HEAD = registerHead(
@@ -159,7 +162,8 @@ public class ModBlocks {
             ButchersConstants.GOAT_WALL_HEAD_ID,
             GoatHeadBlock::new,
             GoatWallHeadBlock::new,
-            GoatHeadBlockEntity::new
+            GoatHeadBlockEntity::new,
+            true
     );
 
     public static final RegistryObject<LlamaCarcassBlock> LLAMA_CARCASS = registerCarcass(

@@ -1,5 +1,12 @@
 package net.takerudavis.butchers_delight_rechopped.block.head;
 
+import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
+import net.minecraft.world.item.DyeColor;
+import org.jetbrains.annotations.Nullable;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -30,6 +37,18 @@ public class GoatHeadBlock extends SkullBlock implements ItemTooltipProvider {
     }
 
     @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(ColorDictionary.LIGHT);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        syncLight(level, pos, state);
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new GoatHeadBlockEntity(pos, state);
     }
@@ -41,6 +60,8 @@ public class GoatHeadBlock extends SkullBlock implements ItemTooltipProvider {
 
     @Override
     public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        InteractionResult dyeResult = applyDye(blockState, level, blockPos, player, interactionHand);
+        if (dyeResult != InteractionResult.PASS) return dyeResult;
         if (level.getBlockEntity(blockPos) instanceof GoatHeadBlockEntity be) {
             InteractionResult result = GoatCarcassBlock.tryDehorn(level, blockPos, blockState, player, interactionHand, be, be.getHornData());
             if (result != InteractionResult.PASS) return result;
@@ -56,11 +77,40 @@ public class GoatHeadBlock extends SkullBlock implements ItemTooltipProvider {
             AbstractCarcassBlock.setHorns(bet, GoatCarcassBlock.HORN_BONES);
         }
         tooltip.add(GoatCarcassBlockItem.hornTooltip(bet));
+        String colorId = bet.contains(AbstractCarcassBlock.WOOL_COLOR_KEY)
+                ? bet.getString(AbstractCarcassBlock.WOOL_COLOR_KEY)
+                : "minecraft:" + DyeColor.WHITE.getSerializedName();
+        tooltip.add(SheepCarcassBlockItem.woolLine(colorId, false));
     }
 
     @Override
     public @NotNull ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
         return AbstractHeadBlockEntity.withData(super.getCloneItemStack(level, pos, state), level, pos);
+    }
+
+    protected static void syncLight(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide()) return;
+        if (!(level.getBlockEntity(pos) instanceof GoatHeadBlockEntity be)) return;
+        int lum = GoatCarcassBlock.headLight(ColorDictionary.getColorEntry(be.getWoolColor()).luminosity());
+        if (state.getValue(ColorDictionary.LIGHT) != lum) {
+            level.setBlock(pos, state.setValue(ColorDictionary.LIGHT, lum), Block.UPDATE_ALL);
+        }
+    }
+
+    public static InteractionResult applyDye(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        String colorId = ColorDictionary.fromDye(stack.getItem());
+        if (colorId == null) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof GoatHeadBlockEntity be) || be.getWoolColor().equals(colorId)) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide()) {
+            be.setWoolColor(colorId);
+            if (!player.isCreative()) stack.shrink(1);
+            level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+            syncLight(level, pos, state);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
 }

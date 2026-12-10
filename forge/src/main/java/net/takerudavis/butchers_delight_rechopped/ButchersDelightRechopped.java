@@ -1,5 +1,6 @@
 package net.takerudavis.butchers_delight_rechopped;
 
+import net.takerudavis.butchers_delight_rechopped.compat.ColourfulGoatsCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -118,6 +119,10 @@ public class ButchersDelightRechopped {
             event.enqueueWork(ColourfulLlamasCompat::init);
         }
 
+        if (ModList.get().isLoaded("colourfulgoats")) {
+            event.enqueueWork(ColourfulGoatsCompat::init);
+        }
+
     }
 
     // Add the mod's items to the mod's main tab
@@ -203,7 +208,7 @@ public class ButchersDelightRechopped {
                         float[] rgb = fur.isRainbow(stack) ? SheepCarcassBlockItem.rainbowNow() :  fur.getRackTint(stack);
                         return Mth.color(rgb[0], rgb[1], rgb[2]);
                     },
-                    ModItems.SHEEP_FUR.get(), ModItems.LLAMA_FUR.get()
+                    ModItems.SHEEP_FUR.get(), ModItems.LLAMA_FUR.get(), ModItems.GOAT_FUR.get()
             );
         }
 

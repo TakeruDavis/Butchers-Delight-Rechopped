@@ -1,5 +1,16 @@
 package net.takerudavis.butchers_delight_rechopped.block.carcass;
 
+import net.minecraft.util.Mth;
+import software.bernie.geckolib.renderer.GeoItemRenderer;
+import software.bernie.geckolib.renderer.GeoBlockRenderer;
+import org.jetbrains.annotations.Nullable;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
+import net.takerudavis.butchers_delight_rechopped.client.carcass.GoatFurRoasterRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.client.carcass.GoatFurRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.client.carcass.GoatFurItemRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -40,8 +51,53 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
 
     public static final List<String> HORN_BONES = List.of(Bones.horn(LEFT), Bones.horn(RIGHT));
 
+    public static final String BEARD = "beard";
+
+    public static List<String> furBones(String stage, boolean beheaded) {
+        List<String> bones = new ArrayList<>();
+        boolean intact = ProcessingStage.INTACT.getSerializedName().equals(stage);
+        if (intact) bones.add(Bones.fur(Bones.body()));
+        if (!beheaded && (intact || ProcessingStage.SHEARED.getSerializedName().equals(stage))) bones.add(Bones.fur(BEARD));
+        return bones;
+    }
+
     public GoatCarcassBlock(Properties properties) {
         super("goat", properties);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(ColorDictionary.LIGHT);
+    }
+
+    protected static void syncLight(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide()) return;
+        if (!(level.getBlockEntity(pos) instanceof CarcassBlockEntity be)) return;
+        int lum = ColorDictionary.getColorEntry(be.getCarcassData().getString(WOOL_COLOR_KEY)).luminosity();
+
+        if (state.getValue(STAGE) != ProcessingStage.INTACT) {
+            lum = state.getValue(STAGE) == ProcessingStage.SHEARED ? headLight(lum) : 0;
+        }
+
+        if (state.getValue(ColorDictionary.LIGHT) != lum) {
+            level.setBlock(pos, state.setValue(ColorDictionary.LIGHT, lum), Block.UPDATE_ALL);
+        }
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos blockPos, BlockState blockState, @Nullable LivingEntity livingEntity, ItemStack itemStack) {
+        super.setPlacedBy(level, blockPos, blockState, livingEntity, itemStack);
+        syncLight(level, blockPos, blockState);
+    }
+
+    @Override
+    public boolean applyDye(String colorId, CompoundTag blockStateTag, CompoundTag carcassData) {
+        if (!ProcessingStage.INTACT.getSerializedName().equals(
+                blockStateTag.getString(AbstractCarcassBlock.STAGE.getName()))) return false;
+        if (carcassData.getString(WOOL_COLOR_KEY).equals(colorId)) return false;
+        carcassData.putString(WOOL_COLOR_KEY, colorId);
+        return true;
     }
 
     @Override
@@ -81,6 +137,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
             ResourceLocation id = VariantDictionary.fromEntity(entity);
             if (id == null) id = DEFAULT_VARIANT;
             data.putString(VARIANT_KEY, id.toString());
+            data.putString(WOOL_COLOR_KEY, "minecraft:" + DyeColor.WHITE.getSerializedName());
             return data;
         }
         return null;
@@ -104,6 +161,9 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
         ItemStack stack = new ItemStack(head);
         CompoundTag beTag = stack.getOrCreateTagElement("BlockEntityTag");
         beTag.put(HORNS_KEY, carcassData.getList(HORNS_KEY, Tag.TAG_STRING).copy());
+        if (carcassData.contains(WOOL_COLOR_KEY)) {
+            beTag.putString(WOOL_COLOR_KEY, carcassData.getString(WOOL_COLOR_KEY));
+        }
 
         return List.of(stack);
     }
@@ -160,6 +220,36 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     }
 
     @Override
+    public BlockState getShearedState(BlockState state) {
+        int light = state.getValue(ColorDictionary.LIGHT);
+        return super.getShearedState(state).setValue(ColorDictionary.LIGHT, headLight(light));
+    }
+
+    public static int headLight(int light) {
+        return Mth.floor(light / 2.0f);
+    }
+
+    @Override
+    public BlockState getSkinnedState(BlockState state) {
+        return super.getSkinnedState(state)
+                .setValue(ColorDictionary.LIGHT, 0);
+    }
+
+    @Override
+    public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
+        String color = carcassData.contains(WOOL_COLOR_KEY)
+                ? carcassData.getString(WOOL_COLOR_KEY)
+                : "minecraft:" + DyeColor.WHITE.getSerializedName();
+
+        return List.of(SheepCarcassBlock.woolStack(color, 1 + random.nextInt(3)));
+    }
+
+    @Override
+    public void onSkinned(CompoundTag carcassData) {
+        carcassData.remove(WOOL_COLOR_KEY);
+    }
+
+    @Override
     public ProcessingStage burnOuterStage() {
         return ProcessingStage.SHEARED;
     }
@@ -167,11 +257,6 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     @Override
     public ResourceLocation getBurnLootTable() {
         return lootTable("burn_outer");
-    }
-
-    @Override
-    public ResourceLocation getShearLootTable() {
-        return lootTable("shear");
     }
 
     @Override
@@ -200,14 +285,12 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
             if (i >= 0 && i < limbs.size()) hiddenBones.add(limbs.get(i).boneId());
         }
 
-        if (state.getValue(STAGE) != ProcessingStage.INTACT) {
-            hiddenBones.add(Bones.fur(Bones.body()));
-            hiddenBones.add(Bones.fur("beard"));
-        }
+        // the fur is only drawn by the tinted GoatFurRenderLayer pass
+        hiddenBones.add(Bones.fur(Bones.body()));
+        hiddenBones.add(Bones.fur(BEARD));
 
         if (state.getValue(BEHEADED)) {
             hiddenBones.add(Bones.head());
-            hiddenBones.add(Bones.fur("beard"));
         }
 
         return hiddenBones;
@@ -215,12 +298,41 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        ItemStack stack = player.getItemInHand(hand);
+
+        String colorId = ColorDictionary.fromDye(stack.getItem());
+        if (colorId != null && level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
+            CompoundTag bst = new CompoundTag();
+            bst.putString(STAGE.getName(), state.getValue(STAGE).getSerializedName());
+            if (!applyDye(colorId, bst, be.getCarcassData())) return InteractionResult.PASS;
+            be.setChanged();
+            syncLight(level, pos, state);
+            level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+            if (!player.isCreative()) stack.shrink(1);
+            return InteractionResult.SUCCESS;
+        }
+
         if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
             InteractionResult result = tryDehorn(level, pos, state, player, hand, be, be.getCarcassData());
             if (result != InteractionResult.PASS) return result;
         }
 
         return super.use(state, level, pos, player, hand, hitResult);
+    }
+
+    @Override
+    public void attachBlockRenderLayers(GeoBlockRenderer<CarcassBlockEntity> renderer) {
+        renderer.addRenderLayer(new GoatFurRenderLayer(renderer));
+    }
+
+    @Override
+    public void attachItemRenderLayers(GeoItemRenderer<CarcassBlockItem> renderer) {
+        renderer.addRenderLayer(new GoatFurItemRenderLayer(renderer));
+    }
+
+    @Override
+    public void attachRoasterRenderLayers(GeoBlockRenderer<RoasterBlockEntity> renderer) {
+        renderer.addRenderLayer(new GoatFurRoasterRenderLayer(renderer));
     }
 
     public static InteractionResult tryDehorn(Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand, BlockEntity be, CompoundTag hornData) {
