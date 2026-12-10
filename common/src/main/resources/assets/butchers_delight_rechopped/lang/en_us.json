@@ -54,6 +54,7 @@
   "tooltip.butchers_delight_rechopped.horns.right": "Horns: Right only",
   "tooltip.butchers_delight_rechopped.horns.none": "Horns: None",
   "tooltip.butchers_delight_rechopped.variant": "Variant: %s",
+  "tooltip.butchers_delight_rechopped.variant.dyed_color": "Dyed %s",
   "tooltip.butchers_delight_rechopped.variant.rabbit.minecraft.brown": "Brown",
   "tooltip.butchers_delight_rechopped.variant.rabbit.minecraft.white": "White",
   "tooltip.butchers_delight_rechopped.variant.rabbit.minecraft.black": "Black",
@@ -65,6 +66,7 @@
   "tooltip.butchers_delight_rechopped.variant.llama.minecraft.white": "White",
   "tooltip.butchers_delight_rechopped.variant.llama.minecraft.brown": "Brown",
   "tooltip.butchers_delight_rechopped.variant.llama.minecraft.gray": "Gray",
+  "tooltip.butchers_delight_rechopped.variant.llama.butchers_delight_rechopped.dyed": "Dyed",
 
   "tooltip.butchers_delight_rechopped.sheep_carcass.limb.leg_hind_right": "Right Hind Leg",
   "tooltip.butchers_delight_rechopped.sheep_carcass.limb.leg_hind_left": "Left Hind Leg",
