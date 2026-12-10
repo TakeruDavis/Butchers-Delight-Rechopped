@@ -1,5 +1,7 @@
 package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 
+import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.minecraft.world.entity.EntityType;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
@@ -17,6 +19,8 @@ public class CowHeadBlockEntity extends AbstractHeadBlockEntity {
 
     public static BlockEntityType<CowHeadBlockEntity> TYPE;
 
+    private String variant = CowCarcassBlock.DEFAULT_VARIANT.toString();
+
     private final CompoundTag hornData = new CompoundTag();
 
     public CowHeadBlockEntity(BlockPos blockPos, BlockState blockState) {
@@ -27,12 +31,17 @@ public class CowHeadBlockEntity extends AbstractHeadBlockEntity {
     @Override
     protected void saveAdditional(CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
+        compoundTag.putString(AbstractCarcassBlock.VARIANT_KEY, variant);
         compoundTag.put(AbstractCarcassBlock.HORNS_KEY, hornData.getList(AbstractCarcassBlock.HORNS_KEY, Tag.TAG_STRING).copy());
     }
 
     @Override
     public void load(CompoundTag compoundTag) {
         super.load(compoundTag);
+
+        variant = compoundTag.contains(AbstractCarcassBlock.VARIANT_KEY)
+                ? compoundTag.getString(AbstractCarcassBlock.VARIANT_KEY)
+                : CowCarcassBlock.DEFAULT_VARIANT.toString();
         if (compoundTag.contains(AbstractCarcassBlock.HORNS_KEY))
             hornData.put(AbstractCarcassBlock.HORNS_KEY, compoundTag.getList(AbstractCarcassBlock.HORNS_KEY, Tag.TAG_STRING).copy());
     }
@@ -49,7 +58,20 @@ public class CowHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public ResourceLocation getTexture() {
-        return new ResourceLocation("minecraft", "textures/entity/cow/cow.png");
+        CompoundTag data = new CompoundTag(); data.putString(AbstractCarcassBlock.VARIANT_KEY, variant);
+        AbstractCarcassBlock carcassBlock = CarcassRegistry.getForEntity(EntityType.COW);
+        if  (carcassBlock == null) return new ResourceLocation("minecraft", "textures/entity/cow/cow.png");
+
+        return carcassBlock.getOriginalSkin(data);
+    }
+
+    public String getVariant() {
+        return variant;
+    }
+
+    public void setVariant(String variant) {
+        this.variant = variant;
+        setChanged();
     }
 
     @Override

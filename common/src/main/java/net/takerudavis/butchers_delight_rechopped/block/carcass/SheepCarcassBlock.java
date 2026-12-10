@@ -141,6 +141,11 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         );
         ItemStack stack = new ItemStack(head);
 
+        if (carcassData.contains(VARIANT_KEY)) {
+            stack.getOrCreateTagElement("BlockEntityTag")
+                    .putString(VARIANT_KEY, carcassData.getString(VARIANT_KEY));
+        }
+
         if (carcassData.contains(WOOL_COLOR_KEY)) {
             stack.getOrCreateTagElement("BlockEntityTag")
                     .putString(WOOL_COLOR_KEY, carcassData.getString(WOOL_COLOR_KEY));

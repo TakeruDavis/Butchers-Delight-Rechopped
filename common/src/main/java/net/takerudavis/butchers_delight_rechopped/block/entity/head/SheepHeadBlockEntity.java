@@ -1,5 +1,8 @@
 package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 
+import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -15,6 +18,8 @@ import java.util.List;
 public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
 
     public static BlockEntityType<SheepHeadBlockEntity> TYPE;
+
+    private String variant = SheepCarcassBlock.DEFAULT_VARIANT.toString();
 
     private String woolColor = "minecraft:" + DyeColor.WHITE.getSerializedName();
 
@@ -32,6 +37,7 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
     @Override
     protected void saveAdditional(CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
+        compoundTag.putString(AbstractCarcassBlock.VARIANT_KEY, variant);
         compoundTag.putString(SheepCarcassBlock.WOOL_COLOR_KEY, woolColor);
         compoundTag.putBoolean(SheepCarcassBlock.RAINBOW_MODE,  rainbow);
     }
@@ -39,6 +45,10 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
     @Override
     public void load(CompoundTag compoundTag) {
         super.load(compoundTag);
+
+        variant = compoundTag.contains(AbstractCarcassBlock.VARIANT_KEY)
+                ? compoundTag.getString(AbstractCarcassBlock.VARIANT_KEY)
+                : SheepCarcassBlock.DEFAULT_VARIANT.toString();
 
         woolColor = compoundTag.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
                 ? compoundTag.getString(SheepCarcassBlock.WOOL_COLOR_KEY)
@@ -55,7 +65,20 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public ResourceLocation getTexture() {
-        return new ResourceLocation("minecraft", "textures/entity/sheep/sheep.png");
+        CompoundTag data = new CompoundTag(); data.putString(AbstractCarcassBlock.VARIANT_KEY, variant);
+        AbstractCarcassBlock carcassBlock = CarcassRegistry.getForEntity(EntityType.SHEEP);
+        if  (carcassBlock == null) return new ResourceLocation("minecraft", "textures/entity/sheep/sheep.png");
+
+        return carcassBlock.getOriginalSkin(data);
+    }
+
+    public String getVariant() {
+        return variant;
+    }
+
+    public void setVariant(String variant) {
+        this.variant = variant;
+        setChanged();
     }
 
     @Override

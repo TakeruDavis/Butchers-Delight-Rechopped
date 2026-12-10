@@ -95,6 +95,11 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
                 new ResourceLocation(ButchersConstants.MODID, ButchersConstants.COW_HEAD_ID)
         );
         ItemStack stack = new ItemStack(head);
+
+        if (carcassData.contains(VARIANT_KEY)) {
+            stack.getOrCreateTagElement("BlockEntityTag")
+                    .putString(VARIANT_KEY, carcassData.getString(VARIANT_KEY));
+        }
         CompoundTag beTag = stack.getOrCreateTagElement("BlockEntityTag");
         beTag.put(HORNS_KEY, carcassData.getList(HORNS_KEY, Tag.TAG_STRING).copy());
 
