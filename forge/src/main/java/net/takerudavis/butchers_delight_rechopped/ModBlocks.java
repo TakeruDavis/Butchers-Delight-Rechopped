@@ -163,7 +163,10 @@ public class ModBlocks {
     );
 
     public static final RegistryObject<LlamaCarcassBlock> LLAMA_CARCASS = registerCarcass(
-            BLOCKS.register(ButchersConstants.LLAMA_CARCASS_ID, () -> new LlamaCarcassBlock(BlockBehaviour.Properties.of().noOcclusion())), EntityType.LLAMA
+            BLOCKS.register(ButchersConstants.LLAMA_CARCASS_ID, () -> new LlamaCarcassBlock(
+                    BlockBehaviour.Properties.of().noOcclusion()
+                            .lightLevel(state -> state.getValue(ColorDictionary.LIGHT)))
+            ), EntityType.LLAMA
     );
 
     static { registerCarcass(LLAMA_CARCASS, EntityType.TRADER_LLAMA); }
@@ -173,7 +176,8 @@ public class ModBlocks {
             ButchersConstants.LLAMA_WALL_HEAD_ID,
             LlamaHeadBlock::new,
             LlamaWallHeadBlock::new,
-            LlamaHeadBlockEntity::new
+            LlamaHeadBlockEntity::new,
+            true
     );
 
     public static final RegistryObject<BlockEntityType<CarcassBlockEntity>> CARCASS_BLOCK_ENTITY = BLOCK_ENTITIES.register(

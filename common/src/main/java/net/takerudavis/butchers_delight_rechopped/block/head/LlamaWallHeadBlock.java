@@ -1,5 +1,15 @@
 package net.takerudavis.butchers_delight_rechopped.block.head;
 
+import org.jetbrains.annotations.Nullable;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -18,6 +28,18 @@ public class LlamaWallHeadBlock extends WallSkullBlock {
     }
 
     @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(ColorDictionary.LIGHT);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        LlamaHeadBlock.syncLight(level, pos, state);
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new LlamaHeadBlockEntity(pos, state);
     }
@@ -30,6 +52,18 @@ public class LlamaWallHeadBlock extends WallSkullBlock {
     @Override
     public @NotNull ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
         return AbstractHeadBlockEntity.withData(super.getCloneItemStack(level, pos, state), level, pos);
+    }
+
+    public static InteractionResult applyDye(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand) {
+        return LlamaHeadBlock.applyDye(state, level, pos, player, hand);
+    }
+
+    @Override
+    public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        InteractionResult result = applyDye(blockState, level, blockPos, player, interactionHand);
+        if (result != InteractionResult.PASS) return result;
+
+        return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 
 }

@@ -82,6 +82,16 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
         return woolColor;
     }
 
+    public void setWoolColor(String woolColor) {
+        this.woolColor = woolColor;
+        setChanged();
+    }
+
+    public void setVariant(String variant) {
+        this.variant = variant;
+        setChanged();
+    }
+
     @Override
     public float getWallTilt() {
         return 15f;

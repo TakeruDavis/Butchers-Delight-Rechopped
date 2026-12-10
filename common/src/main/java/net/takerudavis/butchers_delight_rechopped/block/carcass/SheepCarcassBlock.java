@@ -294,17 +294,15 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         ItemStack stack = player.getItemInHand(hand);
 
         String colorId = ColorDictionary.fromDye(stack.getItem());
-        if (colorId != null && state.getValue(STAGE) == ProcessingStage.INTACT) {
-            if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
-                CompoundTag data = be.getCarcassData();
-                if (data.getString(WOOL_COLOR_KEY).equals(colorId)) return InteractionResult.PASS;
-                data.putString(WOOL_COLOR_KEY, colorId);
-                be.setChanged();
-                syncLight(level, pos, state);
-                level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
-                if (!player.isCreative()) stack.shrink(1);
-                return InteractionResult.SUCCESS;
-            }
+        if (colorId != null && level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
+            CompoundTag bst = new CompoundTag();
+            bst.putString(STAGE.getName(), state.getValue(STAGE).getSerializedName());
+            if (!applyDye(colorId, bst, be.getCarcassData())) return InteractionResult.PASS;
+            be.setChanged();
+            syncLight(level, pos, state);
+            level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+            if (!player.isCreative()) stack.shrink(1);
+            return InteractionResult.SUCCESS;
         }
         return super.use(state, level, pos, player, hand, hitResult);
     }

@@ -28,6 +28,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Objects;
 
 public class SheepHeadBlock extends SkullBlock implements ItemTooltipProvider {
     public SheepHeadBlock(Properties properties) {
@@ -86,7 +87,7 @@ public class SheepHeadBlock extends SkullBlock implements ItemTooltipProvider {
         ItemStack stack = player.getItemInHand(hand);
         String colorId = ColorDictionary.fromDye(stack.getItem());
         if (colorId == null) return InteractionResult.PASS;
-        if (!(level.getBlockEntity(pos) instanceof SheepHeadBlockEntity be) || be.getWoolColor() == colorId) {
+        if (!(level.getBlockEntity(pos) instanceof SheepHeadBlockEntity be) || Objects.equals(be.getWoolColor(), colorId)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {

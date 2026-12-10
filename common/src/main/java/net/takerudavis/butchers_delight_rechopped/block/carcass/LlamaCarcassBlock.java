@@ -1,5 +1,11 @@
 package net.takerudavis.butchers_delight_rechopped.block.carcass;
 
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -48,6 +54,39 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     public LlamaCarcassBlock(Properties properties) {
         super("llama", properties);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(ColorDictionary.LIGHT);
+    }
+
+    protected static void syncLight(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide()) return;
+        if (!(level.getBlockEntity(pos) instanceof CarcassBlockEntity be)) return;
+        int lum = state.getValue(STAGE) == ProcessingStage.INTACT ?
+                ColorDictionary.getColorEntry(be.getCarcassData().getString(WOOL_COLOR_KEY)).luminosity() : 0;
+
+        if (state.getValue(ColorDictionary.LIGHT) != lum) {
+            level.setBlock(pos, state.setValue(ColorDictionary.LIGHT, lum), Block.UPDATE_ALL);
+        }
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos blockPos, BlockState blockState, @Nullable LivingEntity livingEntity, ItemStack itemStack) {
+        super.setPlacedBy(level, blockPos, blockState, livingEntity, itemStack);
+        syncLight(level, blockPos, blockState);
+    }
+
+    @Override
+    public boolean applyDye(String colorId, CompoundTag blockStateTag, CompoundTag carcassData) {
+        if (!ProcessingStage.INTACT.getSerializedName().equals(
+                blockStateTag.getString(AbstractCarcassBlock.STAGE.getName()))) return false;
+        if (carcassData.getString(WOOL_COLOR_KEY).equals(colorId)) return false;
+        carcassData.putString(WOOL_COLOR_KEY, colorId);
+        if (!carcassData.getString(VARIANT_KEY).equals(DYED_LLAMA.toString())) carcassData.putString(VARIANT_KEY, DYED_LLAMA.toString());
+        return true;
     }
 
     @Override
@@ -157,6 +196,18 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
+    public BlockState getShearedState(BlockState state) {
+        return super.getShearedState(state)
+                .setValue(ColorDictionary.LIGHT, 0);
+    }
+
+    @Override
+    public BlockState getSkinnedState(BlockState state) {
+        return super.getSkinnedState(state)
+                .setValue(ColorDictionary.LIGHT, 0);
+    }
+
+    @Override
     public ProcessingStage burnOuterStage() {
         return ProcessingStage.SHEARED;
     }
@@ -260,6 +311,24 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public void attachRoasterRenderLayers(GeoBlockRenderer<RoasterBlockEntity> renderer) {
         renderer.addRenderLayer(new LlamaFurRoasterRenderLayer(renderer));
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        ItemStack stack = player.getItemInHand(hand);
+
+        String colorId = ColorDictionary.fromDye(stack.getItem());
+        if (colorId != null && level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
+            CompoundTag bst = new CompoundTag();
+            bst.putString(STAGE.getName(), state.getValue(STAGE).getSerializedName());
+            if (!applyDye(colorId, bst, be.getCarcassData())) return InteractionResult.PASS;
+            be.setChanged();
+            syncLight(level, pos, state);
+            level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+            if (!player.isCreative()) stack.shrink(1);
+            return InteractionResult.SUCCESS;
+        }
+        return super.use(state, level, pos, player, hand, hitResult);
     }
 
 }
