@@ -1,6 +1,5 @@
 package net.takerudavis.butchers_delight_rechopped.client.head;
 
-import net.minecraft.nbt.CompoundTag;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.SheepHeadBlockEntity;
@@ -18,6 +17,6 @@ public class SheepWoolHeadRenderLayer extends AbstractSheepWoolRenderLayer<Abstr
         boolean rainbow = sheepHead.isRainbow();
         int offset = animatable.getBlockPos().hashCode();
         String colorId = sheepHead.getWoolColor();
-        return new SheepWoolContext(false, ColorDictionary.getColorEntry(colorId), SheepCarcassBlock.getWoolTexture(new CompoundTag()), rainbow, offset);
+        return new SheepWoolContext(false, ColorDictionary.getColorEntry(colorId), SheepCarcassBlock.getWoolTexture(sheepHead.getVariant()), rainbow, offset);
     }
 }

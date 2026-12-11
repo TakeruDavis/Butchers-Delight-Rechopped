@@ -15,13 +15,13 @@
               "ops": [
                 {
                   "op": "replace",
-                  "source": "LeftHorn",
-                  "target": "BlockEntityTag.LeftHorn"
+                  "source": "Horns",
+                  "target": "BlockEntityTag.Horns"
                 },
                 {
                   "op": "replace",
-                  "source": "RightHorn",
-                  "target": "BlockEntityTag.RightHorn"
+                  "source": "WoolColor",
+                  "target": "BlockEntityTag.WoolColor"
                 }
               ]
             }

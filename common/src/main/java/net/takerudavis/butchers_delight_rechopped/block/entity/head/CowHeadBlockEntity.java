@@ -44,6 +44,8 @@ public class CowHeadBlockEntity extends AbstractHeadBlockEntity {
                 : CowCarcassBlock.DEFAULT_VARIANT.toString();
         if (compoundTag.contains(AbstractCarcassBlock.HORNS_KEY))
             hornData.put(AbstractCarcassBlock.HORNS_KEY, compoundTag.getList(AbstractCarcassBlock.HORNS_KEY, Tag.TAG_STRING).copy());
+        else
+            AbstractCarcassBlock.setHorns(hornData, CowCarcassBlock.HORN_BONES);
     }
 
     @Override

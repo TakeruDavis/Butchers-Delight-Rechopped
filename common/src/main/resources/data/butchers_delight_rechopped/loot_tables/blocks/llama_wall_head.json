@@ -17,6 +17,11 @@
                   "op": "replace",
                   "source": "Variant",
                   "target": "BlockEntityTag.Variant"
+                },
+                {
+                  "op": "replace",
+                  "source": "WoolColor",
+                  "target": "BlockEntityTag.WoolColor"
                 }
               ]
             }

@@ -8,7 +8,24 @@
         {
           "type": "minecraft:item",
           "name": "butchers_delight_rechopped:cow_head",
-          "functions": []
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "op": "replace",
+                  "source": "Variant",
+                  "target": "BlockEntityTag.Variant"
+                },
+                {
+                  "op": "replace",
+                  "source": "Horns",
+                  "target": "BlockEntityTag.Horns"
+                }
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

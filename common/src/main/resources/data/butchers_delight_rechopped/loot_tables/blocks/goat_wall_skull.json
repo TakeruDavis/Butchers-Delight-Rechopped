@@ -7,7 +7,20 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "butchers_delight_rechopped:goat_skull"
+          "name": "butchers_delight_rechopped:goat_skull",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "op": "replace",
+                  "source": "Horns",
+                  "target": "BlockEntityTag.Horns"
+                }
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

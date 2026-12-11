@@ -36,6 +36,8 @@ public class GoatSkullBlockEntity extends AbstractHeadBlockEntity {
         super.load(compoundTag);
         if (compoundTag.contains(AbstractCarcassBlock.HORNS_KEY))
             hornData.put(AbstractCarcassBlock.HORNS_KEY, compoundTag.getList(AbstractCarcassBlock.HORNS_KEY, Tag.TAG_STRING).copy());
+        else
+            AbstractCarcassBlock.setHorns(hornData, GoatCarcassBlock.HORN_BONES);
     }
 
     @Override

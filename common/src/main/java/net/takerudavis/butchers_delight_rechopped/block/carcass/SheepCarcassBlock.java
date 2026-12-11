@@ -100,7 +100,11 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     public static ResourceLocation getWoolTexture(CompoundTag data) {
-        ResourceLocation wl = VariantDictionary.woolFor(variantId(data.getString(VARIANT_KEY), DEFAULT_VARIANT));
+        return getWoolTexture(data.getString(VARIANT_KEY));
+    }
+
+    public static ResourceLocation getWoolTexture(String variant) {
+        ResourceLocation wl = VariantDictionary.woolFor(variantId(variant, DEFAULT_VARIANT));
 
         return wl != null && TEXTURE_EXISTS.test(wl)
                 ? wl

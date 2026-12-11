@@ -8,7 +8,19 @@
         {
           "type": "minecraft:item",
           "name": "butchers_delight_rechopped:pig_head",
-          "functions": []
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "op": "replace",
+                  "source": "Variant",
+                  "target": "BlockEntityTag.Variant"
+                }
+              ]
+            }
+          ]
         }
       ],
       "conditions": [
