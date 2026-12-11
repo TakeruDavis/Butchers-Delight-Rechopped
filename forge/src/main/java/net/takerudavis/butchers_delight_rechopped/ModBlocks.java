@@ -43,6 +43,7 @@ public class ModBlocks {
             CowSkullBlockEntity.TYPE = COW_SKULL.blockEntity().get();
             PigHeadBlockEntity.TYPE = PIG_HEAD.blockEntity().get();
             GoatHeadBlockEntity.TYPE = GOAT_HEAD.blockEntity().get();
+            GoatSkullBlockEntity.TYPE = GOAT_SKULL.blockEntity().get();
             LlamaHeadBlockEntity.TYPE = LLAMA_HEAD.blockEntity().get();
         });
     }
@@ -164,6 +165,14 @@ public class ModBlocks {
             GoatWallHeadBlock::new,
             GoatHeadBlockEntity::new,
             true
+    );
+
+    public static final HeadRegistration<GoatSkullBlockEntity> GOAT_SKULL = registerHead(
+            ButchersConstants.GOAT_SKULL_ID,
+            ButchersConstants.GOAT_WALL_SKULL_ID,
+            GoatSkullBlock::new,
+            GoatWallSkullBlock::new,
+            GoatSkullBlockEntity::new
     );
 
     public static final RegistryObject<LlamaCarcassBlock> LLAMA_CARCASS = registerCarcass(

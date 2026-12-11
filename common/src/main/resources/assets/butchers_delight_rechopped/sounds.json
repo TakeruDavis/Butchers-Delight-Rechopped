@@ -15,6 +15,10 @@
     "subtitle": "subtitles.butchers_delight_rechopped.block.cow_skull.note",
     "sounds": [{ "name": "minecraft:entity.cow.ambient", "type": "event", "pitch": 0.55, "volume": 0.8 }]
   },
+  "block.goat_skull.note": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.goat_skull.note",
+    "sounds": [{ "name": "minecraft:entity.goat.ambient", "type": "event", "pitch": 0.55, "volume": 0.8 }]
+  },
   "block.tanning_rack.place": {
     "subtitle": "subtitles.butchers_delight_rechopped.block.tanning_rack.place",
     "sounds": [{ "name": "minecraft:item.armor.equip_leather", "type": "event" }]

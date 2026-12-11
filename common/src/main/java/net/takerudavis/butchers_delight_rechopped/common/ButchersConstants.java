@@ -33,6 +33,8 @@ public class ButchersConstants {
 
     public static final String GOAT_CARCASS_ID = "goat_carcass";
     public static final String GOAT_HEAD_ID = "goat_head";
+    public static final String GOAT_SKULL_ID = "goat_skull";
+    public static final String GOAT_WALL_SKULL_ID = "goat_wall_skull";
     public static final String GOAT_WALL_HEAD_ID = "goat_wall_head";
     public static final String GOAT_FUR_ID = "goat_fur";
     public static final String GOAT_HIDE_ID = "goat_hide";

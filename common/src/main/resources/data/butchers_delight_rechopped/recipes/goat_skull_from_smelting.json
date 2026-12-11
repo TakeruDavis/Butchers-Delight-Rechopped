@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "butchers_delight_rechopped:goat_head"
+  },
+  "result": "butchers_delight_rechopped:goat_skull",
+  "experience": 0.35,
+  "cookingtime": 200
+}

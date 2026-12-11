@@ -138,6 +138,7 @@ public class ButchersDelightRechopped {
             event.accept(ModItems.COW_SKULL);
             event.accept(ModItems.PIG_HEAD);
             event.accept(ModItems.GOAT_HEAD);
+            event.accept(ModItems.GOAT_SKULL);
             event.accept(ModItems.LLAMA_HEAD);
             event.accept(ModItems.LEATHER_SCRAP);
             event.accept(ModItems.SHEEP_FUR);

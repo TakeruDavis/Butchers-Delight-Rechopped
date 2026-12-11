@@ -123,6 +123,10 @@ public class ModItems {
             ButchersConstants.GOAT_HEAD_ID, ModBlocks.GOAT_HEAD
     );
 
+    public static final RegistryObject<StandingAndWallBlockItem> GOAT_SKULL = registerHeadItem(
+            ButchersConstants.GOAT_SKULL_ID, ModBlocks.GOAT_SKULL
+    );
+
     public static final RegistryObject<GoatHide> GOAT_HIDE = ITEMS.register(ButchersConstants.GOAT_HIDE_ID, () -> new GoatHide(new Item.Properties()));
 
     public static final RegistryObject<GoatFur> GOAT_FUR = ITEMS.register(ButchersConstants.GOAT_FUR_ID, () -> new GoatFur(new Item.Properties(), GOAT_HIDE));
