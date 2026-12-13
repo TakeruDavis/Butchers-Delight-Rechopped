@@ -12,6 +12,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -24,6 +25,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
+
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
@@ -38,6 +41,12 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
     }
 
     private static final RawAnimation ANIM_PLACED = RawAnimation.begin().thenLoop("placed");
+
+    private static final Set<String> HANDLED_TOOLTIP_KEYS = Set.of(
+            AbstractCarcassBlock.LIMBS_REMOVED_KEY,
+            AbstractCarcassBlock.ADDONS_KEY,
+            AbstractCarcassBlock.VARIANT_KEY
+    );
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
@@ -121,7 +130,29 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
         appendCarcassDataTooltip(carcassData, tooltip);
     }
 
-    protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {}
+    protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
+        if (!(getBlock() instanceof AbstractCarcassBlock acb)) return;
+        appendVariantTooltip(carcassData, tooltip);
+    }
+
+    protected void appendVariantTooltip(CompoundTag carcassData, List<Component> tooltip) {
+        if (!(getBlock() instanceof AbstractCarcassBlock acb)) return;
+        variantTooltip(acb.getGeoId(), carcassData, tooltip);
+    }
+
+    public static void variantTooltip(String animal, CompoundTag carcassData, List<Component> tooltip) {
+        if (!carcassData.contains(AbstractCarcassBlock.VARIANT_KEY) || !VariantDictionary.hasVariants(animal))
+            return;
+
+        ResourceLocation id = ResourceLocation.tryParse(carcassData.getString(AbstractCarcassBlock.VARIANT_KEY));
+        if (id == null) return;
+
+        tooltip.add(
+                Component.translatable(
+                        "tooltip.butchers_delight_rechopped.variant", variantName(animal, id)
+                ).withStyle(ChatFormatting.GRAY)
+        );
+    }
 
     protected void appendCarcassDataTooltip(CompoundTag carcassData, List<Component> tooltip) {
         if (getBlock() instanceof AbstractCarcassBlock acb) {
@@ -141,7 +172,7 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
             }
         }
         for (String key : carcassData.getAllKeys()) {
-            if (key.equals(AbstractCarcassBlock.LIMBS_REMOVED_KEY) || key.equals(AbstractCarcassBlock.ADDONS_KEY)) continue;
+            if (HANDLED_TOOLTIP_KEYS.contains(key)) continue;
             tooltip.add(Component.literal(key + ": " + carcassData.get(key)).withStyle(ChatFormatting.DARK_GRAY));
         }
     }

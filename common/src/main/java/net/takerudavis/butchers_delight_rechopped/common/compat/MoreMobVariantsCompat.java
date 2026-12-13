@@ -12,6 +12,7 @@ public class MoreMobVariantsCompat {
     private MoreMobVariantsCompat() {}
 
     public static void init() {
+        VariantDictionary.registerVariants("sheep", "cow", "pig", "chicken");
         VariantDictionary.registerExtractor(MoreMobVariantsCompat::extract);
         VariantDictionary.registerSkinResolver(
                 "moremobvariants",

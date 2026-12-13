@@ -1,14 +1,20 @@
 package net.takerudavis.butchers_delight_rechopped.block.head;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.block.carcass.CowCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.CowSkullBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.item.ItemTooltipProvider;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -16,7 +22,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class CowSkullBlock extends SkullBlock {
+import java.util.List;
+
+public class CowSkullBlock extends SkullBlock implements ItemTooltipProvider  {
 
     public CowSkullBlock(Properties properties) {
         super(SkullBlock.Types.PLAYER, properties);
@@ -30,6 +38,16 @@ public class CowSkullBlock extends SkullBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    @Override
+    public void appendItemTooltip(ItemStack stack, List<Component> tooltip) {
+        CompoundTag bet = stack.getTagElement("BlockEntityTag");
+        if (bet == null || !bet.contains(AbstractCarcassBlock.HORNS_KEY)) {
+            bet = new CompoundTag();
+            AbstractCarcassBlock.setHorns(bet, CowCarcassBlock.HORN_BONES);
+        }
+        tooltip.add(CarcassBlockItem.hornTooltip(bet));
     }
 
     @Override

@@ -164,16 +164,19 @@ public class ModItems {
                     public void appendHoverText(ItemStack stack, @Nullable Level level,
                                                 List<Component> tooltip, TooltipFlag flag) {
                         super.appendHoverText(stack, level, tooltip, flag);
-                        if (getBlock() instanceof ItemTooltipProvider itemTooltipProvider) {
-                            itemTooltipProvider.appendItemTooltip(stack, tooltip);
-                        }
 
                         if (headId == null)
                             headId = head.factory().create(BlockPos.ZERO, head.standing().get().defaultBlockState()).getHeadId();
 
                         CompoundTag bet = BlockItem.getBlockEntityData(stack);
-                        if (bet != null)
-                            AbstractCarcassBlock.appendAddonTooltips(headId, bet.getList(AbstractCarcassBlock.ADDONS_KEY, Tag.TAG_COMPOUND), tooltip);
+                        if (bet == null) bet = new CompoundTag();
+
+                        if (getBlock() instanceof ItemTooltipProvider itemTooltipProvider) {
+                            itemTooltipProvider.appendVariantTooltip(bet, tooltip);
+                            itemTooltipProvider.appendItemTooltip(stack, tooltip);
+                        }
+
+                        AbstractCarcassBlock.appendAddonTooltips(headId, bet.getList(AbstractCarcassBlock.ADDONS_KEY, Tag.TAG_COMPOUND), tooltip);
                     }
 
                     @Override

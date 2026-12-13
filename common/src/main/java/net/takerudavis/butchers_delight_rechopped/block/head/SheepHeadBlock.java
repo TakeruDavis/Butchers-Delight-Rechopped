@@ -23,6 +23,7 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHead
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.SheepHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.ItemTooltipProvider;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -67,6 +68,11 @@ public class SheepHeadBlock extends SkullBlock implements ItemTooltipProvider {
         boolean rainbow = bet != null && bet.contains(SheepCarcassBlock.RAINBOW_MODE) &&
                 bet.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
         tooltip.add(SheepCarcassBlockItem.woolLine(colorId, rainbow));
+    }
+
+    @Override
+    public void appendVariantTooltip(@NotNull CompoundTag bet, List<Component> tooltip) {
+        CarcassBlockItem.variantTooltip("sheep", bet, tooltip);
     }
 
     @Override

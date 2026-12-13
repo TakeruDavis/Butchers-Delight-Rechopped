@@ -17,7 +17,7 @@ public class RabbitCarcassBlockItem extends CarcassBlockItem {
     }
 
     @Override
-    protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
+    protected void appendVariantTooltip(CompoundTag carcassData, List<Component> tooltip) {
         if (!carcassData.contains(RabbitCarcassBlock.VARIANT_KEY)) return;
         String variant = carcassData.getString(RabbitCarcassBlock.VARIANT_KEY);
         ResourceLocation id = ResourceLocation.tryParse(variant);

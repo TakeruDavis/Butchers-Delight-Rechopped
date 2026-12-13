@@ -15,6 +15,13 @@ import java.util.function.Function;
 
 public class VariantDictionary {
 
+    private static final Set<String> VARIANT_CARCASSES = new HashSet<>();
+
+    static {
+        registerVariants("llama", "rabbit");
+//        registerVariants("pig", "cow", "chicken"); //uncomment in 1.21.5+
+    }
+
     private static final List<Function<LivingEntity, ResourceLocation>> VARIANT_EXTRACTORS = new ArrayList<>();
 
     private static final List<Function<LivingEntity, CompoundTag>> DATA_EXTRACTORS = new ArrayList<>();
@@ -24,6 +31,14 @@ public class VariantDictionary {
     private static final Map<String, Function<String, ResourceLocation>> WOOL_RESOLVERS = new HashMap<>();
 
     private static final Map<String, Map<ResourceLocation, ModelAddon<?>>> ADDONS = new HashMap<>();
+
+    public static void registerVariants(String... targets) {
+        VARIANT_CARCASSES.addAll(Arrays.asList(targets));
+    }
+
+    public static boolean hasVariants(String target) {
+        return VARIANT_CARCASSES.contains(target);
+    }
 
     public static void registerExtractor(Function<LivingEntity, @Nullable ResourceLocation> extractor) {
         VARIANT_EXTRACTORS.add(extractor);

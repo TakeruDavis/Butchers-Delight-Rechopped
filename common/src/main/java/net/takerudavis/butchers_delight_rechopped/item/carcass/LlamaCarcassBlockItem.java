@@ -39,7 +39,7 @@ public class LlamaCarcassBlockItem extends CarcassBlockItem {
     }
 
     @Override
-    protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
+    protected void appendVariantTooltip(CompoundTag carcassData, List<Component> tooltip) {
         if (!carcassData.contains(LlamaCarcassBlock.VARIANT_KEY)) return;
 
         String variant = carcassData.getString(LlamaCarcassBlock.VARIANT_KEY);

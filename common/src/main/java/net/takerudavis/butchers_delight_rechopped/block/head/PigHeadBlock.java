@@ -1,6 +1,8 @@
 package net.takerudavis.butchers_delight_rechopped.block.head;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.RenderShape;
@@ -9,6 +11,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.PigHeadBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.item.ItemTooltipProvider;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -16,7 +20,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class PigHeadBlock extends SkullBlock {
+import java.util.List;
+
+public class PigHeadBlock extends SkullBlock implements ItemTooltipProvider {
     public PigHeadBlock(Properties properties) {
         super(SkullBlock.Types.PLAYER, properties);
     }
@@ -29,6 +35,11 @@ public class PigHeadBlock extends SkullBlock {
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    @Override
+    public void appendVariantTooltip(@NotNull CompoundTag bet, List<Component> tooltip) {
+        CarcassBlockItem.variantTooltip("pig", bet, tooltip);
     }
 
     @Override

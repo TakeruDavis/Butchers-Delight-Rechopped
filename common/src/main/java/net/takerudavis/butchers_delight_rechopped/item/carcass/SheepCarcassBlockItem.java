@@ -70,6 +70,7 @@ public class SheepCarcassBlockItem extends CarcassBlockItem {
 
     @Override
     protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
+        super.appendPriorityTooltip(carcassData, tooltip);
         if (!carcassData.contains(SheepCarcassBlock.WOOL_COLOR_KEY)) return;
         tooltip.add(woolLine(
                 carcassData.getString(SheepCarcassBlock.WOOL_COLOR_KEY),

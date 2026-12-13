@@ -56,12 +56,11 @@ public class LlamaHeadBlock extends SkullBlock implements ItemTooltipProvider {
     }
 
     @Override
-    public void appendItemTooltip(ItemStack stack, List<Component> tooltip) {
-        CompoundTag bet = stack.getTagElement("BlockEntityTag");
-        String variant = bet != null && bet.contains(LlamaCarcassBlock.VARIANT_KEY)
+    public void appendVariantTooltip(@NotNull CompoundTag bet, List<Component> tooltip) {
+        String variant = bet.contains(LlamaCarcassBlock.VARIANT_KEY)
                 ? bet.getString(LlamaCarcassBlock.VARIANT_KEY)
                 : LlamaCarcassBlock.DEFAULT_VARIANT.toString();
-        String colorId = bet != null && bet.contains(LlamaCarcassBlock.WOOL_COLOR_KEY)
+        String colorId = bet.contains(LlamaCarcassBlock.WOOL_COLOR_KEY)
                 ? bet.getString(LlamaCarcassBlock.WOOL_COLOR_KEY)
                 : null;
         tooltip.add(LlamaCarcassBlockItem.variantLine(variant, colorId));
