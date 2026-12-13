@@ -1,5 +1,6 @@
 package net.takerudavis.butchers_delight_rechopped;
 
+import net.takerudavis.butchers_delight_rechopped.common.KeepDataSmeltingRecipe;
 import net.takerudavis.butchers_delight_rechopped.compat.ColourfulGoatsCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
@@ -81,6 +82,9 @@ public class ButchersDelightRechopped {
         // Register the Deferred Register to the mod event bus so loot functions get registered
         ModLootFunctions.register(modEventBus);
         ReplaceIfPresentFunction.TYPE = ModLootFunctions.REPLACE_IF_PRESENT;
+        // Register the Deferred Register to the mod event bus so recipes get registered
+        ModRecipes.register(modEventBus);
+        KeepDataSmeltingRecipe.SERIALIZER = ModRecipes.KEEP_DATA_SMELTING;
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
 

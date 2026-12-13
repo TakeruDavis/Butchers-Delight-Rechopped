@@ -5,6 +5,7 @@ plugins {
 loom {
     forge {
         mixinConfig "butchers_delight_rechopped.mixins.json"
+        mixinConfig "butchers_delight_rechopped_forge.mixins.json"
     }
 }
 

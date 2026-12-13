@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:smelting",
+  "type": "butchers_delight_rechopped:keep_data_smelting",
   "category": "misc",
   "ingredient": {
     "item": "butchers_delight_rechopped:cow_head"
