@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -206,7 +207,13 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
+        Item previous = carcass.getItem();
         carcass = tag.contains("Carcass") ? ItemStack.of(tag.getCompound("Carcass")) : ItemStack.EMPTY;
+        if (level != null && level.isClientSide && previous != carcass.getItem()) {
+            AnimatableManager<?> manager = getAnimatableInstanceCache().getManagerForId(getBlockPos().hashCode());
+            manager.clearSnapshotCache();
+            manager.getAnimationControllers().values().forEach(AnimationController::forceAnimationReset);
+        }
         cookingProgress = tag.getInt("CookingProgress");
     }
 }
