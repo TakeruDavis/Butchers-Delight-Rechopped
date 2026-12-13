@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.client.addon.AddonRenderLayer;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -16,6 +17,7 @@ public class CarcassBlockEntityRenderer extends GeoBlockRenderer<CarcassBlockEnt
         super(new PlacedCarcassGeoModel());
         addRenderLayer(new CarcassOverlayLayer<>(this));
         CarcassRegistry.getAll().forEach(block -> block.attachBlockRenderLayers(this));
+        addRenderLayer(new AddonRenderLayer(this));
     }
 
     @Override

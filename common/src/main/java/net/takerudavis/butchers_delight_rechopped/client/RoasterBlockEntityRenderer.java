@@ -14,16 +14,19 @@ import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
 import net.takerudavis.butchers_delight_rechopped.block.IRoastableCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.RoasterBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
-import software.bernie.geckolib.renderer.GeoBlockRenderer;
+import software.bernie.geckolib.renderer.GeoBlockRenderer;
+
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassOverlayLayer;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.RoasterCarcassGeoModel;
+import net.takerudavis.butchers_delight_rechopped.client.addon.RoasterAddonRenderLayer;
 
 public class RoasterBlockEntityRenderer extends GeoBlockRenderer<RoasterBlockEntity> {
 
     public RoasterBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         super(new RoasterCarcassGeoModel());
         addRenderLayer(new CarcassOverlayLayer<>(this));
+        addRenderLayer(new RoasterAddonRenderLayer(this));
         CarcassRegistry.getAll().forEach(block -> block.attachRoasterRenderLayers(this));
     }
 

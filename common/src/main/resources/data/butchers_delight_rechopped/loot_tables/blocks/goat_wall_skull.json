@@ -17,6 +17,11 @@
                   "op": "replace",
                   "source": "Horns",
                   "target": "BlockEntityTag.Horns"
+                },
+                {
+                  "op": "replace",
+                  "source": "Addons",
+                  "target": "BlockEntityTag.Addons"
                 }
               ]
             }

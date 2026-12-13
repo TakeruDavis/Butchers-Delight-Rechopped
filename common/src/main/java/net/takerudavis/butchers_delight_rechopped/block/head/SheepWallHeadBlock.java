@@ -63,6 +63,10 @@ public class SheepWallHeadBlock extends WallSkullBlock {
         InteractionResult result = applyDye(blockState, level, blockPos, player, interactionHand);
         if (result != InteractionResult.PASS) return result;
 
+        if (level.getBlockEntity(blockPos) instanceof AbstractHeadBlockEntity be) {
+            InteractionResult addonResult = be.tryAddons(player, interactionHand);
+            if (addonResult != InteractionResult.PASS) return addonResult;
+        }
         return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 }

@@ -17,8 +17,6 @@ import java.util.List;
 
 public class ChickenCarcassBlock extends AbstractCarcassBlock {
 
-    public static final String LEFT = "left";
-    public static final String RIGHT = "right";
 
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", "temperate");
 
@@ -30,10 +28,10 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
     public List<LimbDefinition> getLimbs() {
         // Currently unused since the chicken carcass doesn't have beheading or limb harvesting stages, but planned for later.
         return List.of(
-                new LimbDefinition(Bones.wing(LEFT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.wing(LEFT)),
-                new LimbDefinition(Bones.wing(RIGHT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.wing(RIGHT)),
-                new LimbDefinition(Bones.leg(LEFT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.leg(LEFT)),
-                new LimbDefinition(Bones.leg(RIGHT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.leg(RIGHT))
+                new LimbDefinition(Bones.wing(Bones.LEFT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.wing(Bones.LEFT)),
+                new LimbDefinition(Bones.wing(Bones.RIGHT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.wing(Bones.RIGHT)),
+                new LimbDefinition(Bones.leg(Bones.LEFT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.leg(Bones.LEFT)),
+                new LimbDefinition(Bones.leg(Bones.RIGHT), "tooltip.butchers_delight_rechopped.chicken_carcass.limb." + Bones.leg(Bones.RIGHT))
         );
     }
 

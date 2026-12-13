@@ -1,14 +1,15 @@
 package net.takerudavis.butchers_delight_rechopped.common;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
@@ -21,6 +22,8 @@ public class VariantDictionary {
     private static final Map<String, BiFunction<String, String, ResourceLocation>> SKIN_RESOLVERS = new HashMap<>();
 
     private static final Map<String, Function<String, ResourceLocation>> WOOL_RESOLVERS = new HashMap<>();
+
+    private static final Map<String, Map<ResourceLocation, ModelAddon<?>>> ADDONS = new HashMap<>();
 
     public static void registerExtractor(Function<LivingEntity, @Nullable ResourceLocation> extractor) {
         VARIANT_EXTRACTORS.add(extractor);
@@ -36,6 +39,10 @@ public class VariantDictionary {
 
     public static void registerWoolResolver(String namespace, Function<String, ResourceLocation> resolver) {
         WOOL_RESOLVERS.put(namespace, resolver);
+    }
+
+    public static void registerAddon(String target, ModelAddon<?> addon) {
+        ADDONS.computeIfAbsent(target, t -> new HashMap<>()).put(addon.id(), addon);
     }
 
     public static @Nullable ResourceLocation fromEntity(LivingEntity entity) {
@@ -54,6 +61,22 @@ public class VariantDictionary {
                 data.merge(extracted);
             }
         }
+
+        AbstractCarcassBlock carcassBlock = CarcassRegistry.getForEntity(entity.getType());
+        if (carcassBlock == null) return;
+
+        ListTag addonData = new ListTag();
+        for (ModelAddon<?> addon : getAddonsFor(carcassBlock.getGeoId()).values()) {
+            ModelAddon.Data entryData = addon.extract(entity);
+            if (entryData == null) continue;
+            CompoundTag tag = new CompoundTag();
+            tag.put("Id", StringTag.valueOf(addon.id().toString()));
+            tag.put("Data", entryData.write());
+            addonData.add(tag);
+        }
+        if (!addonData.isEmpty()) {
+            data.put(AbstractCarcassBlock.ADDONS_KEY, addonData);
+        }
     }
 
     public static @Nullable ResourceLocation originalSkinFor(String animal, ResourceLocation id) {
@@ -66,6 +89,10 @@ public class VariantDictionary {
         Function<String, ResourceLocation> resolver = WOOL_RESOLVERS.get(id.getNamespace());
         if (resolver == null) return null;
         return resolver.apply(id.getPath());
+    }
+
+    public static Map<ResourceLocation, ModelAddon<?>> getAddonsFor(String target) {
+        return Collections.unmodifiableMap(ADDONS.getOrDefault(target, Map.of()));
     }
 
 }

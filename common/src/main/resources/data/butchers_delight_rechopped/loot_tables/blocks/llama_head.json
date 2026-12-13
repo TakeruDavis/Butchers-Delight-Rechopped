@@ -22,6 +22,11 @@
                   "op": "replace",
                   "source": "WoolColor",
                   "target": "BlockEntityTag.WoolColor"
+                },
+                {
+                  "op": "replace",
+                  "source": "Addons",
+                  "target": "BlockEntityTag.Addons"
                 }
               ]
             }

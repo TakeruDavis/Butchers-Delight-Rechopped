@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.storage.loot.LootDataType;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
@@ -50,6 +51,7 @@ import software.bernie.geckolib.renderer.GeoItemRenderer;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Predicate;
 import java.util.stream.IntStream;
 
@@ -61,7 +63,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
 
     public static final String HORNS_KEY = "Horns";
 
-    public static final String HORN_COLOR_KEY = "HornColor";
+    public static final String ADDONS_KEY = "Addons";
 
     public static final String INITIAL_STAGE_KEY = "InitialStage";
 
@@ -260,15 +262,40 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack heldItem = player.getItemInHand(hand);
 
+        CompoundTag carcassData = level.getBlockEntity(pos) instanceof CarcassBlockEntity be
+                ? be.getCarcassData() : new CompoundTag();
+
+        if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
+            InteractionResult addonResult = tryAddons(getGeoId(), carcassData.getList(ADDONS_KEY, Tag.TAG_COMPOUND), level, pos, state, player, hand, be);
+            if (addonResult != InteractionResult.PASS) return addonResult;
+        }
+
         if (heldItem.getItem() instanceof CleaverItem) {
             if (isBeheadable() && !state.getValue(BEHEADED)) {
                 if (!level.isClientSide()) {
                     level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                     level.setBlock(pos, state.setValue(BEHEADED, true), Block.UPDATE_ALL);
 
-                    CompoundTag carcassData = level.getBlockEntity(pos) instanceof CarcassBlockEntity be
-                            ? be.getCarcassData() : new CompoundTag();
+                    ListTag toHead = new ListTag();
+                    ListTag stay = new ListTag();
+                    Map<ResourceLocation, ModelAddon<?>> addons = VariantDictionary.getAddonsFor(getGeoId());
+                    for (Tag tag : carcassData.getList(ADDONS_KEY, Tag.TAG_COMPOUND)) {
+                        if (!(tag instanceof CompoundTag entry)) continue;
+
+                        ResourceLocation id = ResourceLocation.tryParse(entry.getString("Id"));
+                        ModelAddon<?> addon = id != null ? addons.get(id) : null;
+
+                        if (addon != null && addon.attachBone().startsWith(Bones.head()))
+                            toHead.add(entry);
+                        else
+                            stay.add(entry);
+                    }
+
+                    carcassData.remove(ADDONS_KEY);
+                    if (!stay.isEmpty()) carcassData.put(ADDONS_KEY, stay);
+
                     for (ItemStack drop : getHeadDrops(carcassData)) {
+                        if (!toHead.isEmpty()) drop.getOrCreateTagElement("BlockEntityTag").put(ADDONS_KEY, toHead.copy());
                         Block.popResource(level, pos, drop);
                     }
                     onBeheaded(carcassData);
@@ -300,9 +327,6 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
                     level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                     level.setBlock(pos, getSkinnedState(state), Block.UPDATE_ALL);
 
-                    CompoundTag carcassData = level.getBlockEntity(pos) instanceof CarcassBlockEntity be
-                            ? be.getCarcassData() : new CompoundTag();
-
                     evaluateLootTable(lootTable("skin"), level, pos, player, heldItem, state);
                     onSkinned(carcassData);
                     if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) be.setChanged();
@@ -316,10 +340,9 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         ProcessingStage shearStage = getShearStage();
         if (heldItem.is(Items.SHEARS) && shearStage != null) {
             if (state.getValue(STAGE) == ProcessingStage.INTACT && !level.isClientSide()) {
-                level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.NEUTRAL, 1.0f, 1.0f);
+                level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
                 level.setBlock(pos, getShearedState(state), Block.UPDATE_ALL);
-                CompoundTag carcassData = level.getBlockEntity(pos) instanceof CarcassBlockEntity be
-                        ? be.getCarcassData() : new CompoundTag();
+
                 for (ItemStack drop : getShearDrops(carcassData, level.random)) {
                     Block.popResource(level, pos, drop);
                 }
@@ -398,6 +421,68 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
     @Override
     public VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return SMALL_SHAPE;
+    }
+
+    public static InteractionResult tryAddons(String target, ListTag addons, Level level, BlockPos pos, BlockState state,
+                                              Player player, InteractionHand hand, BlockEntity be) {
+        ItemStack heldItem = player.getItemInHand(hand);
+
+        for (Tag t : addons) {
+            if (!(t instanceof CompoundTag entry)) continue;
+
+            ResourceLocation id = ResourceLocation.tryParse(entry.getString("Id"));
+            if (id == null) continue;
+
+            ModelAddon<?> addon = VariantDictionary.getAddonsFor(target).get(id);
+            if (addon == null) continue;
+
+            ModelAddon.AddonInteractionResult result = addon.interact(entry.getCompound("Data"), heldItem);
+
+            if (result.result() != InteractionResult.PASS) {
+                if (result.result() == InteractionResult.FAIL) return InteractionResult.FAIL;
+
+                if (!level.isClientSide()) {
+                    evaluateLootTable(result.lootTable(), result.fallbackLootTable(), level, pos, player, heldItem, state);
+
+                    be.setChanged();
+
+                    if (result.sound() != null)
+                        level.playSound(null, pos, result.sound(), SoundSource.BLOCKS, 1.0f, 1.0f);
+
+                    level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+                    heldItem.hurtAndBreak(2, player, p -> p.broadcastBreakEvent(hand));
+                }
+
+                return InteractionResult.sidedSuccess(level.isClientSide());
+            }
+        }
+
+        return InteractionResult.PASS;
+    }
+
+    public static void appendAddonTooltips(String target, ListTag addons, List<Component> tooltip) {
+        for (Tag t : addons) {
+            if (!(t instanceof CompoundTag entry)) continue;
+
+            ResourceLocation id = ResourceLocation.tryParse(entry.getString("Id"));
+            if (id == null) continue;
+
+            ModelAddon<?> addon = VariantDictionary.getAddonsFor(target).get(id);
+            if (addon == null) continue;
+
+            addon.appendTooltip(entry.getCompound("Data"), tooltip);
+        }
+    }
+
+    public static void evaluateLootTable(
+            @Nullable ResourceLocation location, @Nullable ResourceLocation fallbackLocation,
+            Level level, BlockPos pos, @Nullable Player player, @Nullable ItemStack tool, @Nullable BlockState blockState) {
+        if (location == null || ((ServerLevel) level).getServer().getLootData().getElementOptional(LootDataType.TABLE, location).isEmpty()) {
+            evaluateLootTable(fallbackLocation, level, pos, player, tool, blockState);
+            return;
+        }
+
+        evaluateLootTable(location, level, pos, player, tool, blockState);
     }
 
     public static void evaluateLootTable(@Nullable ResourceLocation location, Level level, BlockPos pos,

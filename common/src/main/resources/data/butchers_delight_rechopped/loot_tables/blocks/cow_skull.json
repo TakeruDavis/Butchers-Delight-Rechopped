@@ -7,7 +7,20 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "butchers_delight_rechopped:cow_skull"
+          "name": "butchers_delight_rechopped:cow_skull",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "op": "replace",
+                  "source": "Addons",
+                  "target": "BlockEntityTag.Addons"
+                }
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

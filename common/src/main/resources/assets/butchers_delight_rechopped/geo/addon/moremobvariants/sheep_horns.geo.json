@@ -1,0 +1,39 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.sheep_horns",
+				"texture_width": 32,
+				"texture_height": 32,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2,
+				"visible_bounds_offset": [0, 0, 0]
+			},
+			"bones": [
+				{
+					"name": "head",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "horn_left",
+					"parent": "head",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-6.25, 0.33333, -6.1], "size": [4, 7, 6], "uv": [0, 0]},
+						{"origin": [-6.25, 0.33333, -9.1], "size": [4, 3, 3], "uv": [0, 13]}
+					]
+				},
+				{
+					"name": "horn_right",
+					"parent": "head",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [3.75, 0.33333, -6.1], "size": [4, 7, 6], "uv": [0, 19]},
+						{"origin": [3.75, 0.33333, -9.1], "size": [4, 3, 3], "uv": [14, 13]}
+					]
+				}
+			]
+		}
+	]
+}

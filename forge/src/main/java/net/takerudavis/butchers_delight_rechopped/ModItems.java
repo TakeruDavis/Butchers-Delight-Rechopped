@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
@@ -17,6 +18,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassItemRenderer;
@@ -156,6 +158,8 @@ public class ModItems {
                         head.standing().get(), head.wall().get(),
                         new Item.Properties(), Direction.DOWN) {
 
+                    private String headId;
+
                     @Override
                     public void appendHoverText(ItemStack stack, @Nullable Level level,
                                                 List<Component> tooltip, TooltipFlag flag) {
@@ -163,6 +167,13 @@ public class ModItems {
                         if (getBlock() instanceof ItemTooltipProvider itemTooltipProvider) {
                             itemTooltipProvider.appendItemTooltip(stack, tooltip);
                         }
+
+                        if (headId == null)
+                            headId = head.factory().create(BlockPos.ZERO, head.standing().get().defaultBlockState()).getHeadId();
+
+                        CompoundTag bet = BlockItem.getBlockEntityData(stack);
+                        if (bet != null)
+                            AbstractCarcassBlock.appendAddonTooltips(headId, bet.getList(AbstractCarcassBlock.ADDONS_KEY, Tag.TAG_COMPOUND), tooltip);
                     }
 
                     @Override

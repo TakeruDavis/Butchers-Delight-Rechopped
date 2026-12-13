@@ -3,10 +3,8 @@ package net.takerudavis.butchers_delight_rechopped.common.compat;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Sheep;
-import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.compat.MoreMobVariants.SheepHorns;
 import org.jetbrains.annotations.Nullable;
 
 public class MoreMobVariantsCompat {
@@ -15,7 +13,6 @@ public class MoreMobVariantsCompat {
 
     public static void init() {
         VariantDictionary.registerExtractor(MoreMobVariantsCompat::extract);
-        VariantDictionary.registerDataExtractor(MoreMobVariantsCompat::extractData);
         VariantDictionary.registerSkinResolver(
                 "moremobvariants",
                 (animal, path) -> new ResourceLocation("moremobvariants", "textures/entity/" + animal + "/" + path + ".png")
@@ -24,6 +21,7 @@ public class MoreMobVariantsCompat {
                 "moremobvariants",
                 (path) -> new ResourceLocation("moremobvariants", "textures/entity/sheep/wool/" + path + ".png")
         );
+        VariantDictionary.registerAddon("sheep", new SheepHorns());
     }
 
     private static CompoundTag nbt(LivingEntity entity) {
@@ -47,21 +45,6 @@ public class MoreMobVariantsCompat {
         if (id.getPath().equals("default")) return null;
 
         return ResourceLocation.tryParse(raw);
-    }
-
-    private static CompoundTag extractData(LivingEntity entity) {
-        if (!(entity instanceof Sheep)) return null;
-        CompoundTag nbt = nbt(entity);
-        if (nbt == null) return null;
-
-        String hornColor = nbt.getString("HornColour");
-        if (hornColor.isEmpty()) return null;
-
-        CompoundTag data = new CompoundTag();
-        AbstractCarcassBlock.setHorns(data, SheepCarcassBlock.HORN_BONES);
-        data.putString(AbstractCarcassBlock.HORN_COLOR_KEY, "moremobvariants:" + hornColor);
-
-        return data;
     }
 
 }

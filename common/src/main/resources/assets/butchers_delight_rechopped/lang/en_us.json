@@ -55,6 +55,8 @@
   "tooltip.butchers_delight_rechopped.horns.left": "Horns: Left only",
   "tooltip.butchers_delight_rechopped.horns.right": "Horns: Right only",
   "tooltip.butchers_delight_rechopped.horns.none": "Horns: None",
+  "tooltip.butchers_delight_rechopped.horns.color": "Horn color: %s",
+  "tooltip.butchers_delight_rechopped.horns.color.beige": "Beige",
   "tooltip.butchers_delight_rechopped.variant": "Variant: %s",
   "tooltip.butchers_delight_rechopped.variant.dyed_color": "Dyed %s",
   "tooltip.butchers_delight_rechopped.variant.rabbit.minecraft.brown": "Brown",

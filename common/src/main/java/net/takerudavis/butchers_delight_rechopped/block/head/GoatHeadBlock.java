@@ -25,11 +25,11 @@ import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.GoatHeadBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.item.carcass.GoatCarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.ItemTooltipProvider;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 
 public class GoatHeadBlock extends SkullBlock implements ItemTooltipProvider {
     public GoatHeadBlock(Properties properties) {
@@ -66,6 +66,10 @@ public class GoatHeadBlock extends SkullBlock implements ItemTooltipProvider {
             InteractionResult result = GoatCarcassBlock.tryDehorn(level, blockPos, blockState, player, interactionHand, be, be.getHornData());
             if (result != InteractionResult.PASS) return result;
         }
+        if (level.getBlockEntity(blockPos) instanceof AbstractHeadBlockEntity be) {
+            InteractionResult addonResult = be.tryAddons(player, interactionHand);
+            if (addonResult != InteractionResult.PASS) return addonResult;
+        }
         return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 
@@ -76,7 +80,7 @@ public class GoatHeadBlock extends SkullBlock implements ItemTooltipProvider {
             bet = new CompoundTag();
             AbstractCarcassBlock.setHorns(bet, GoatCarcassBlock.HORN_BONES);
         }
-        tooltip.add(GoatCarcassBlockItem.hornTooltip(bet));
+        tooltip.add(CarcassBlockItem.hornTooltip(bet));
         String colorId = bet.contains(AbstractCarcassBlock.WOOL_COLOR_KEY)
                 ? bet.getString(AbstractCarcassBlock.WOOL_COLOR_KEY)
                 : "minecraft:" + DyeColor.WHITE.getSerializedName();

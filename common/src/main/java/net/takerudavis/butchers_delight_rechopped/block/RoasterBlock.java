@@ -32,6 +32,7 @@ import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.nbt.Tag;
 
 public class RoasterBlock extends BaseEntityBlock {
 
@@ -85,6 +86,9 @@ public class RoasterBlock extends BaseEntityBlock {
                 InteractionResult result = GoatCarcassBlock.tryDehorn(level, pos, state, player, hand, be, carcassData);
                 if (result != InteractionResult.PASS) return result;
             }
+
+            InteractionResult addonResult = AbstractCarcassBlock.tryAddons(acb.getGeoId(), carcassData.getList(AbstractCarcassBlock.ADDONS_KEY, Tag.TAG_COMPOUND), level, pos, state, player, hand, be);
+            if (addonResult != InteractionResult.PASS) return addonResult;
 
             if (held.getItem() instanceof CleaverItem) {
                 boolean beheaded = "true".equals(bst.getString(AbstractCarcassBlock.BEHEADED.getName()));

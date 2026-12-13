@@ -3,6 +3,9 @@ package net.takerudavis.butchers_delight_rechopped.common;
 import org.jetbrains.annotations.Nullable;
 
 public class Bones {
+    public static final String LEFT = "left";
+    public static final String RIGHT = "right";
+
     private Bones(){}
 
     private static String part(String base, @Nullable String side) {

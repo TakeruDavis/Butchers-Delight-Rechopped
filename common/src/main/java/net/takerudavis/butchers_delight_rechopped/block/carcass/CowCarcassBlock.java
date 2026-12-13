@@ -25,8 +25,6 @@ import java.util.List;
 
 public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRoastableCarcassBlock {
 
-    public static final String LEFT = "left";
-    public static final String RIGHT = "right";
     public static final String FRONT_LEFT = "front_left";
     public static final String FRONT_RIGHT = "front_right";
     public static final String HIND_LEFT = "hind_left";
@@ -34,7 +32,7 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
 
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", "temperate");
 
-    public static final List<String> HORN_BONES = List.of(Bones.horn(LEFT), Bones.horn(RIGHT));
+    public static final List<String> HORN_BONES = List.of(Bones.horn(Bones.LEFT), Bones.horn(Bones.RIGHT));
 
     public CowCarcassBlock(Properties properties) {
         super("cow", properties);

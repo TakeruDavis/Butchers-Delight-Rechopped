@@ -10,6 +10,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.GoatSkullBlockEntity;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 
 public class GoatSkullBlock extends SkullBlock {
 
@@ -32,4 +37,12 @@ public class GoatSkullBlock extends SkullBlock {
         return AbstractHeadBlockEntity.withData(super.getCloneItemStack(level, pos, state), level, pos);
     }
 
+    @Override
+    public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        if (level.getBlockEntity(blockPos) instanceof AbstractHeadBlockEntity be) {
+            InteractionResult addonResult = be.tryAddons(player, interactionHand);
+            if (addonResult != InteractionResult.PASS) return addonResult;
+        }
+        return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
+    }
 }

@@ -40,8 +40,6 @@ import java.util.List;
 
 public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IRoastableCarcassBlock {
 
-    public static final String LEFT = "left";
-    public static final String RIGHT = "right";
     public static final String FRONT_LEFT = "front_left";
     public static final String FRONT_RIGHT = "front_right";
     public static final String HIND_LEFT = "hind_left";
@@ -49,7 +47,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
 
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", "base");
 
-    public static final List<String> HORN_BONES = List.of(Bones.horn(LEFT), Bones.horn(RIGHT));
+    public static final List<String> HORN_BONES = List.of(Bones.horn(Bones.LEFT), Bones.horn(Bones.RIGHT));
 
     public static final String BEARD = "beard";
 
@@ -131,8 +129,8 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
             if (goat.isBaby()) return null;
             CompoundTag data = new CompoundTag();
             List<String> horns = new ArrayList<>();
-            if (goat.hasLeftHorn()) horns.add(Bones.horn(LEFT));
-            if (goat.hasRightHorn()) horns.add(Bones.horn(RIGHT));
+            if (goat.hasLeftHorn()) horns.add(Bones.horn(Bones.LEFT));
+            if (goat.hasRightHorn()) horns.add(Bones.horn(Bones.RIGHT));
             setHorns(data, horns);
             ResourceLocation id = VariantDictionary.fromEntity(entity);
             if (id == null) id = DEFAULT_VARIANT;
@@ -261,7 +259,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
 
     @Override
     public List<String> getToggleableBones() {
-        List<String> bones = new ArrayList<>(List.of(Bones.spine(), Bones.head(), Bones.body(), Bones.horn(LEFT), Bones.horn(RIGHT), Bones.fur("beard"), Bones.fur(Bones.body())));
+        List<String> bones = new ArrayList<>(List.of(Bones.spine(), Bones.head(), Bones.body(), Bones.horn(Bones.LEFT), Bones.horn(Bones.RIGHT), Bones.fur("beard"), Bones.fur(Bones.body())));
         getLimbs().forEach(l -> bones.add(l.boneId()));
         return bones;
     }
@@ -354,7 +352,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
                 }
                 be.setChanged();
                 level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
-                if (!player.isCreative()) stack.hurtAndBreak(2, player, p -> p.broadcastBreakEvent(hand));
+                stack.hurtAndBreak(2, player, p -> p.broadcastBreakEvent(hand));
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
             return InteractionResult.FAIL;

@@ -27,6 +27,11 @@
                   "op": "replace",
                   "source": "Jeb",
                   "target": "BlockEntityTag.Jeb"
+                },
+                {
+                  "op": "replace",
+                  "source": "Addons",
+                  "target": "BlockEntityTag.Addons"
                 }
               ]
             }

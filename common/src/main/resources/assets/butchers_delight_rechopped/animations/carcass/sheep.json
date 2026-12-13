@@ -59,7 +59,7 @@
 				},
 				"head": {
 					"rotation": {
-						"vector": [0, -15, 0]
+						"vector": [-15, 0, 0]
 					}
 				}
 			}
@@ -69,7 +69,7 @@
 			"bones": {
 				"bone": {
 					"rotation": {
-						"vector": [0, -75, 0]
+						"vector": [-75, 0, 0]
 					},
 					"position": {
 						"vector": [0, 16, 5]
@@ -77,27 +77,27 @@
 				},
 				"leg_front_right": {
 					"rotation": {
-						"vector": [0, 35, 0]
+						"vector": [35, 0, 0]
 					}
 				},
 				"leg_front_left": {
 					"rotation": {
-						"vector": [0, 35, 0]
+						"vector": [35, 0, 0]
 					}
 				},
 				"leg_hind_right": {
 					"rotation": {
-						"vector": [0, 35, 0]
+						"vector": [35, 0, 0]
 					}
 				},
 				"leg_hind_left": {
 					"rotation": {
-						"vector": [0, 35, 0]
+						"vector": [35, 0, 0]
 					}
 				},
 				"head": {
 					"rotation": {
-						"vector": [0, 70, 0]
+						"vector": [70, 0, 0]
 					}
 				}
 			}

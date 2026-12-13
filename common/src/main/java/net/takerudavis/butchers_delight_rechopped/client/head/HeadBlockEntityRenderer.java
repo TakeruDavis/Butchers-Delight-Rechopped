@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
+import net.takerudavis.butchers_delight_rechopped.client.addon.HeadAddonRenderLayer;
 
 public class HeadBlockEntityRenderer extends GeoBlockRenderer<AbstractHeadBlockEntity> {
 
@@ -18,6 +19,7 @@ public class HeadBlockEntityRenderer extends GeoBlockRenderer<AbstractHeadBlockE
         addRenderLayer(new SheepWoolHeadRenderLayer(this));
         addRenderLayer(new LlamaFurHeadRenderLayer(this));
         addRenderLayer(new GoatFurHeadRenderLayer(this));
+        addRenderLayer(new HeadAddonRenderLayer(this));
     }
 
     @Override

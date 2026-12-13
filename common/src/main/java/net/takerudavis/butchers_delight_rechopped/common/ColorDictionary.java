@@ -72,13 +72,30 @@ public class ColorDictionary {
     }
 
     public static Entry getColorEntry(String id) {
+        if (id.startsWith("*:")) {
+            String path = id.substring(2);
+            for (Entry e : DYE_COLORS.values())
+                if (e.id().endsWith(":" + path)) return e;
+
+            for (String modId : List.of("dyenamics", "dye_depot")) {
+                DyeColor fallback = fallbackFor(modId + ":" + path, null);
+                if (fallback != null) {
+                    return DYE_COLORS.get("minecraft:" + fallback.getSerializedName());
+                }
+            }
+        }
+
         Entry entry = DYE_COLORS.get(id);
         return entry != null ? entry : DYE_COLORS.get(
                 "minecraft:" + fallbackFor(id).getSerializedName()
         );
     }
 
-    public static DyeColor fallbackFor(String id) { // modded colors when their mod gets uninstalled
+    public static DyeColor fallbackFor(String id) {
+        return fallbackFor(id, DyeColor.WHITE);
+    }
+
+    public static DyeColor fallbackFor(String id, DyeColor defaultColor) { // modded colors when their mod gets uninstalled
         return switch (id) {
             case "dyenamics:peach", "dyenamics:persimmon", "dyenamics:amber", "dye_depot:coral", "dye_depot:ginger", "dye_depot:tan" -> DyeColor.ORANGE;
             case "dyenamics:aquamarine", "dye_depot:teal" -> DyeColor.CYAN;
@@ -91,7 +108,7 @@ public class ColorDictionary {
             case "dyenamics:cherenkov", "dye_depot:aqua" -> DyeColor.LIGHT_BLUE;
             case "dyenamics:ultramarine", "dyenamics:navy", "dyenamics:icy_blue", "dye_depot:navy", "dye_depot:slate" -> DyeColor.BLUE;
             case "dyenamics:wine", "dye_depot:indigo" -> DyeColor.PURPLE;
-            default -> DyeColor.WHITE; // also dye_depot.beige
+            default -> defaultColor; // also dye_depot.beige
         };
     }
 

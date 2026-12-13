@@ -102,6 +102,10 @@ public class LlamaHeadBlock extends SkullBlock implements ItemTooltipProvider {
     public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
         InteractionResult result = applyDye(blockState, level, blockPos, player, interactionHand);
         if (result != InteractionResult.PASS) return result;
+        if (level.getBlockEntity(blockPos) instanceof AbstractHeadBlockEntity be) {
+            InteractionResult addonResult = be.tryAddons(player, interactionHand);
+            if (addonResult != InteractionResult.PASS) return addonResult;
+        }
         return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 

@@ -8,12 +8,14 @@ import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
+import net.takerudavis.butchers_delight_rechopped.client.addon.ItemAddonRenderLayer;
 
 public class CarcassItemRenderer extends GeoItemRenderer<CarcassBlockItem> {
 
     public CarcassItemRenderer() {
         super(new CarcassItemGeoModel());
         addRenderLayer(new CarcassOverlayLayer<>(this));
+        addRenderLayer(new ItemAddonRenderLayer(this));
         CarcassRegistry.getAll().forEach(block -> block.attachItemRenderLayers(this));
     }
 

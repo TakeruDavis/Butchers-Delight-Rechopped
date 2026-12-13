@@ -66,7 +66,7 @@ public class GoatSkullBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public List<String> getToggleableBones() {
-        return List.of(Bones.horn(GoatCarcassBlock.LEFT), Bones.horn(GoatCarcassBlock.RIGHT));
+        return List.of(Bones.horn(Bones.LEFT), Bones.horn(Bones.RIGHT));
     }
 
     @Override

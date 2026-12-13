@@ -24,6 +24,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.takerudavis.butchers_delight_rechopped.common.Bones;
 
 public class CarcassBlockItem extends BlockItem implements GeoItem {
 
@@ -46,6 +50,18 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
+    }
+
+    public static Component hornTooltip(CompoundTag carcassData) {
+        return hornTooltip(carcassData.getList(AbstractCarcassBlock.HORNS_KEY, Tag.TAG_STRING));
+    }
+
+    public static Component hornTooltip(ListTag horns) {
+        boolean left = horns.contains(StringTag.valueOf(Bones.horn(Bones.LEFT)));
+        boolean right = horns.contains(StringTag.valueOf(Bones.horn(Bones.RIGHT)));
+        String suffix = left && right ? "both" : left ? "left" : right ? "right" : "none";
+        return Component.translatable("tooltip.butchers_delight_rechopped.horns." + suffix)
+                .withStyle(ChatFormatting.DARK_GRAY);
     }
 
     public static CompoundTag getCarcassData(ItemStack stack) {
@@ -76,6 +92,12 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
         CompoundTag carcassData = getCarcassData(stack);
 
         appendPriorityTooltip(carcassData, tooltip);
+        if (getBlock() instanceof AbstractCarcassBlock acb) {
+            AbstractCarcassBlock.appendAddonTooltips(
+                    acb.getGeoId(),
+                    carcassData.getList(AbstractCarcassBlock.ADDONS_KEY, Tag.TAG_COMPOUND), tooltip
+            );
+        }
 
         if (bst.contains(AbstractCarcassBlock.STAGE.getName())) {
             String baseKey = "tooltip.butchers_delight_rechopped.stage."
@@ -119,7 +141,7 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
             }
         }
         for (String key : carcassData.getAllKeys()) {
-            if (key.equals(AbstractCarcassBlock.LIMBS_REMOVED_KEY)) continue;
+            if (key.equals(AbstractCarcassBlock.LIMBS_REMOVED_KEY) || key.equals(AbstractCarcassBlock.ADDONS_KEY)) continue;
             tooltip.add(Component.literal(key + ": " + carcassData.get(key)).withStyle(ChatFormatting.DARK_GRAY));
         }
     }
