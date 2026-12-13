@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.WallSkullBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.GoatSkullBlockEntity;
 import org.jetbrains.annotations.NotNull;
@@ -40,6 +41,11 @@ public class GoatWallSkullBlock extends WallSkullBlock {
 
     @Override
     public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        if (level.getBlockEntity(blockPos) instanceof GoatSkullBlockEntity be) {
+            InteractionResult result = AbstractCarcassBlock.tryDehorn("goat", level, blockPos, blockState,
+                    player, interactionHand, be, be.getHornData());
+            if (result != InteractionResult.PASS) return result;
+        }
         if (level.getBlockEntity(blockPos) instanceof AbstractHeadBlockEntity be) {
             InteractionResult addonResult = be.tryAddons(player, interactionHand);
             if (addonResult != InteractionResult.PASS) return addonResult;

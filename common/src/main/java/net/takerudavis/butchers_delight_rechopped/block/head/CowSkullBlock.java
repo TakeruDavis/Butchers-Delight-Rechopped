@@ -57,6 +57,12 @@ public class CowSkullBlock extends SkullBlock implements ItemTooltipProvider  {
 
     @Override
     public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        if (level.getBlockEntity(blockPos) instanceof CowSkullBlockEntity be) {
+            InteractionResult result = AbstractCarcassBlock.tryDehorn("cow", level, blockPos, blockState,
+                    player, interactionHand, be, be.getHornData());
+            if (result != InteractionResult.PASS) return result;
+        }
+
         if (level.getBlockEntity(blockPos) instanceof AbstractHeadBlockEntity be) {
             InteractionResult addonResult = be.tryAddons(player, interactionHand);
             if (addonResult != InteractionResult.PASS) return addonResult;

@@ -149,7 +149,7 @@
 					]
 				},
 				{
-					"name": "horns",
+					"name": "horn_left",
 					"parent": "head",
 					"pivot": [0, 0, 0],
 					"cubes": [
@@ -180,7 +180,14 @@
 								"up": {"uv": [25, 3], "uv_size": [-2, -1]},
 								"down": {"uv": [25, 1], "uv_size": [-2, 1]}
 							}
-						},
+						}
+					]
+				},
+				{
+					"name": "horn_right",
+					"parent": "head",
+					"pivot": [0, 0, 0],
+					"cubes": [
 						{
 							"origin": [-4, 3.10603, -0.73881],
 							"size": [2, 1.0, 1.0],

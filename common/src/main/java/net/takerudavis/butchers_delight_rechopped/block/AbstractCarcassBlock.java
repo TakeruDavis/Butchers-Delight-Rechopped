@@ -15,6 +15,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -526,6 +527,35 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         boolean removed = horns.remove(StringTag.valueOf(horn));
         carcassData.put(HORNS_KEY, horns);
         return removed;
+    }
+
+    public static InteractionResult tryDehorn(String animal, Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand, BlockEntity be, CompoundTag hornData) {
+        ItemStack stack = player.getItemInHand(hand);
+
+        if (stack.getItem() instanceof AxeItem axeItem && !(axeItem instanceof CleaverItem)) {
+            ListTag horns = hornData.getList(HORNS_KEY, Tag.TAG_STRING);
+            boolean gotHorn = !horns.isEmpty();
+
+            if (gotHorn) {
+                horns.remove(0);
+                hornData.put(HORNS_KEY, horns);
+
+                if (!level.isClientSide) {
+                    evaluateLootTable(
+                            new ResourceLocation(ButchersConstants.MODID, "gameplay/" + animal + "_carcass/horn"),
+                            level, pos, player, stack, state
+                    );
+                }
+                level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS, 1.0f, 1.0f);
+                be.setChanged();
+                level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+                stack.hurtAndBreak(2, player, p -> p.broadcastBreakEvent(hand));
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
+            return InteractionResult.FAIL;
+        }
+
+        return InteractionResult.PASS;
     }
 
     public static void setHorns(CompoundTag carcassData, List<String> horns) {

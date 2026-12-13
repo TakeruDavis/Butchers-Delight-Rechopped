@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.WallSkullBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.GoatHeadBlockEntity;
 import org.jetbrains.annotations.NotNull;
@@ -55,7 +55,7 @@ public class GoatWallHeadBlock extends WallSkullBlock {
         InteractionResult dyeResult = GoatHeadBlock.applyDye(blockState, level, blockPos, player, interactionHand);
         if (dyeResult != InteractionResult.PASS) return dyeResult;
         if (level.getBlockEntity(blockPos) instanceof GoatHeadBlockEntity be) {
-            InteractionResult result = GoatCarcassBlock.tryDehorn(level, blockPos, blockState, player, interactionHand, be, be.getHornData());
+            InteractionResult result = AbstractCarcassBlock.tryDehorn("goat", level, blockPos, blockState, player, interactionHand, be, be.getHornData());
             if (result != InteractionResult.PASS) return result;
         }
         if (level.getBlockEntity(blockPos) instanceof AbstractHeadBlockEntity be) {

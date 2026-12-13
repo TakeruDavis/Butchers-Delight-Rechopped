@@ -63,7 +63,7 @@ public class GoatHeadBlock extends SkullBlock implements ItemTooltipProvider {
         InteractionResult dyeResult = applyDye(blockState, level, blockPos, player, interactionHand);
         if (dyeResult != InteractionResult.PASS) return dyeResult;
         if (level.getBlockEntity(blockPos) instanceof GoatHeadBlockEntity be) {
-            InteractionResult result = GoatCarcassBlock.tryDehorn(level, blockPos, blockState, player, interactionHand, be, be.getHornData());
+            InteractionResult result = AbstractCarcassBlock.tryDehorn("goat", level, blockPos, blockState, player, interactionHand, be, be.getHornData());
             if (result != InteractionResult.PASS) return result;
         }
         if (level.getBlockEntity(blockPos) instanceof AbstractHeadBlockEntity be) {

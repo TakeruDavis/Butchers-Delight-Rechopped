@@ -44,6 +44,7 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
 
     private static final Set<String> HANDLED_TOOLTIP_KEYS = Set.of(
             AbstractCarcassBlock.LIMBS_REMOVED_KEY,
+            AbstractCarcassBlock.HORNS_KEY,
             AbstractCarcassBlock.ADDONS_KEY,
             AbstractCarcassBlock.VARIANT_KEY
     );
@@ -133,6 +134,7 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
     protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
         if (!(getBlock() instanceof AbstractCarcassBlock acb)) return;
         appendVariantTooltip(carcassData, tooltip);
+        if (carcassData.contains(AbstractCarcassBlock.HORNS_KEY)) tooltip.add(hornTooltip(carcassData));
     }
 
     protected void appendVariantTooltip(CompoundTag carcassData, List<Component> tooltip) {

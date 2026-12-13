@@ -25,7 +25,6 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
@@ -82,8 +81,8 @@ public class RoasterBlock extends BaseEntityBlock {
             CompoundTag bst = carcass.getOrCreateTagElement("BlockStateTag");
             CompoundTag carcassData = CarcassBlockItem.getCarcassData(carcass);
 
-            if (acb instanceof GoatCarcassBlock) {
-                InteractionResult result = GoatCarcassBlock.tryDehorn(level, pos, state, player, hand, be, carcassData);
+            if (!acb.getHornBones().isEmpty()) {
+                InteractionResult result = AbstractCarcassBlock.tryDehorn(acb.getGeoId(), level, pos, state, player, hand, be, carcassData);
                 if (result != InteractionResult.PASS) return result;
             }
 

@@ -81,6 +81,10 @@ public class CowHeadBlockEntity extends AbstractHeadBlockEntity {
         return new ResourceLocation("minecraft", "entity.cow.ambient");
     }
 
+    public CompoundTag getHornData() {
+        return hornData;
+    }
+
     @Override
     public List<String> getToggleableBones() {
         return List.of(Bones.horn(Bones.LEFT), Bones.horn(Bones.RIGHT));

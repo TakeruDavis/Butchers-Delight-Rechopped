@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
@@ -25,7 +24,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
@@ -33,7 +31,6 @@ import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
-import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -311,7 +308,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
         }
 
         if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
-            InteractionResult result = tryDehorn(level, pos, state, player, hand, be, be.getCarcassData());
+            InteractionResult result = tryDehorn("goat", level, pos, state, player, hand, be, be.getCarcassData());
             if (result != InteractionResult.PASS) return result;
         }
 
@@ -331,34 +328,6 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     @Override
     public void attachRoasterRenderLayers(GeoBlockRenderer<RoasterBlockEntity> renderer) {
         renderer.addRenderLayer(new GoatFurRoasterRenderLayer(renderer));
-    }
-
-    public static InteractionResult tryDehorn(Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand, BlockEntity be, CompoundTag hornData) {
-        ItemStack stack = player.getItemInHand(hand);
-
-        if (stack.getItem() instanceof AxeItem axeItem && !(axeItem instanceof CleaverItem)) {
-            ListTag horns = hornData.getList(HORNS_KEY, Tag.TAG_STRING);
-            boolean gotHorn = !horns.isEmpty();
-
-            if (gotHorn) {
-                horns.remove(0);
-                hornData.put(HORNS_KEY, horns);
-
-                if (!level.isClientSide) {
-                    evaluateLootTable(
-                            new ResourceLocation(ButchersConstants.MODID, "gameplay/goat_carcass/horn"),
-                            level, pos, player, stack, state
-                    );
-                }
-                be.setChanged();
-                level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
-                stack.hurtAndBreak(2, player, p -> p.broadcastBreakEvent(hand));
-                return InteractionResult.sidedSuccess(level.isClientSide);
-            }
-            return InteractionResult.FAIL;
-        }
-
-        return InteractionResult.PASS;
     }
 
 }
