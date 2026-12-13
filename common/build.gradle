@@ -9,4 +9,6 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
     modCompileOnly "software.bernie.geckolib:geckolib-forge-1.20.1:$rootProject.geckolib_version"
     compileOnly "com.eliotlash.mclib:mclib:20"
+    // Jade 11.13.3 API, optional: the plugin is only loaded when Jade is installed.
+    modCompileOnly "maven.modrinth:jade:xJQHCmWJ"
 }
