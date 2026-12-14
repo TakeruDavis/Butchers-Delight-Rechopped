@@ -87,6 +87,13 @@ dependencies {
     // Jade - dev runtime only, see jadeDevJar above
     modLocalRuntime files(jadeDevJar)
 
+    // Create 6.0.8 - optional, hooks on contraptions; the slim jar doesn't bundle its libraries
+    modCompileOnly("com.simibubi.create:create-1.20.1:6.0.8-291:slim") { transitive = false }
+    modLocalRuntime("com.simibubi.create:create-1.20.1:6.0.8-291:slim") { transitive = false }
+    modLocalRuntime "dev.engine-room.flywheel:flywheel-forge-1.20.1:1.0.6"
+    modLocalRuntime "net.createmod.ponder:Ponder-Forge-1.20.1:1.0.92"
+    modLocalRuntime "com.tterrag.registrate:Registrate:MC1.20-1.3.11"
+
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
 }

@@ -3,6 +3,8 @@ package net.takerudavis.butchers_delight_rechopped.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -11,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -68,6 +71,40 @@ public class HookBlock extends Block {
             case WEST -> SHAPE_WEST;
             default -> SHAPE_NORTH;
         };
+    }
+
+    @Override
+    public void neighborChanged(BlockState blockState, Level level, BlockPos blockPos, Block block, BlockPos blockPos2, boolean bl) {
+        super.neighborChanged(blockState, level, blockPos, block, blockPos2, bl);
+
+        if (level.isClientSide()) return;
+        level.scheduleTick(blockPos, this, 1);
+    }
+
+    @Override
+    public void onPlace(BlockState blockState, Level level, BlockPos blockPos, BlockState blockState2, boolean bl) {
+        super.onPlace(blockState, level, blockPos, blockState2, bl);
+        level.scheduleTick(blockPos, this, 1);
+    }
+
+    @Override
+    public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
+        super.tick(blockState, serverLevel, blockPos, randomSource);
+        if (!canSurvive(blockState, serverLevel, blockPos))
+            serverLevel.destroyBlock(blockPos, true);
+    }
+
+    public static boolean isSupportedFrom(BlockState state, LevelReader level, BlockPos pos, Direction direction) {
+        Direction wall = state.getValue(FACING).getOpposite();
+        if (direction != Direction.UP && direction != wall) return false;
+        BlockPos supportPos = pos.relative(direction);
+        return level.getBlockState(supportPos).isFaceSturdy(level, supportPos, direction.getOpposite());
+    }
+
+    @Override
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        return isSupportedFrom(state, level, pos, Direction.UP)
+                || isSupportedFrom(state, level, pos, state.getValue(FACING).getOpposite());
     }
 
     @Override
