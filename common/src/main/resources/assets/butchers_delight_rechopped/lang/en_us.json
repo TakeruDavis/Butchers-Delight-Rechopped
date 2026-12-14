@@ -37,6 +37,8 @@
   "subtitles.butchers_delight_rechopped.block.goat_skull.note": "Goat skull bleats",
   "subtitles.butchers_delight_rechopped.block.tanning_rack.place": "Hide stretched",
   "subtitles.butchers_delight_rechopped.block.tanning_rack.cut": "Hide scraped",
+  "subtitles.butchers_delight_rechopped.block.carcass.fall.thud": "Carcass thuds",
+  "subtitles.butchers_delight_rechopped.block.carcass.fall.squelch": "Carcass squelches",
 
   "tooltip.butchers_delight_rechopped.stage.intact": "Intact",
   "tooltip.butchers_delight_rechopped.stage.sheared": "Sheared",

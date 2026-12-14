@@ -1,13 +1,16 @@
 package net.takerudavis.butchers_delight_rechopped.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
@@ -58,16 +61,32 @@ abstract public class AbstractHookableCarcassBlock extends AbstractCarcassBlock 
     }
 
     @Override
-    protected boolean requiresGroundSupport(BlockState state) {
-        return !state.getValue(HOOKED);
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        return (state.getValue(HOOKED) && hasHookAbove(state, level, pos))
+                || super.canSurvive(state, level, pos);
+    }
+
+    public static boolean hasHookAbove(BlockState state, LevelReader level, BlockPos pos) {
+        BlockState above = level.getBlockState(pos.above());
+        return above.getBlock() instanceof HookBlock
+                && above.getValue(HookBlock.FACING) == state.getValue(FACING);
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
-        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
-        if (level.isClientSide() || !state.getValue(HOOKED) || !fromPos.equals(pos.above())) return;
-        if (level.getBlockState(pos.above()).getBlock() instanceof HookBlock) return;
-        dropAsItem(level, pos, state);
+    public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
+        if (blockState.getValue(HOOKED) && !hasHookAbove(blockState, serverLevel, blockPos)) {
+            BlockState unhooked = blockState.setValue(HOOKED, false);
+            if (unhooked.canSurvive(serverLevel, blockPos)) {
+                serverLevel.setBlockAndUpdate(blockPos, unhooked);
+                return;
+            }
+        }
+
+        super.tick(blockState, serverLevel, blockPos, randomSource);
+    }
+
+    protected float getLandingVolume() {
+        return 1.0f;
     }
 
     @Override

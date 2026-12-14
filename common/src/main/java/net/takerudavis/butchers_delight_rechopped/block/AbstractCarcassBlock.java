@@ -11,9 +11,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
@@ -43,6 +45,7 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntit
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
 import net.takerudavis.butchers_delight_rechopped.common.*;
+import net.takerudavis.butchers_delight_rechopped.entity.FallingCarcassEntity;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
 import org.jetbrains.annotations.NotNull;
@@ -56,7 +59,7 @@ import java.util.Map;
 import java.util.function.Predicate;
 import java.util.stream.IntStream;
 
-abstract public class AbstractCarcassBlock extends Block implements EntityBlock {
+abstract public class AbstractCarcassBlock extends Block implements EntityBlock, Fallable {
 
     public static final String VARIANT_KEY = "Variant";
 
@@ -160,14 +163,25 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
     }
 
     @Override
-    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        if (!requiresGroundSupport(state)) return true;
-        return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
+    public void onPlace(BlockState blockState, Level level, BlockPos blockPos, BlockState blockState2, boolean bl) {
+        super.onPlace(blockState, level, blockPos, blockState2, bl);
+        level.scheduleTick(blockPos, this, 1);
     }
 
-    // Hooked carcasses override this to return false — they're supported by the hook above.
-    protected boolean requiresGroundSupport(BlockState state) {
-        return true;
+    @Override
+    public void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
+        super.tick(blockState, serverLevel, blockPos, randomSource);
+        if (!canSurvive(blockState, serverLevel, blockPos)) {
+            if (FallingBlock.isFree(serverLevel.getBlockState(blockPos.below())))
+                startFalling(serverLevel, blockPos, blockState);
+            else
+                dropAsItem(serverLevel, blockPos, blockState);
+        }
+    }
+
+    @Override
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
     }
 
     public static void hint(Player player, String key) {
@@ -186,10 +200,9 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);
-        if (level.isClientSide() || !requiresGroundSupport(state)) return;
-        if (fromPos.equals(pos.below()) && !canSurvive(state, level, pos)) {
-            dropAsItem(level, pos, state);
-        }
+
+        if (!level.isClientSide())
+            level.scheduleTick(pos, this, 1);
     }
 
     protected void dropAsItem(Level level, BlockPos pos, BlockState state) {
@@ -200,6 +213,33 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock 
         }
         level.removeBlock(pos, false);
         Block.popResource(level, pos, drop);
+    }
+
+    protected void startFalling(ServerLevel level, BlockPos pos, BlockState state) {
+        if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be)
+            FallingCarcassEntity.drop(level, pos, state, be.saveWithoutMetadata());
+    }
+
+    protected void playLandingSound(Level level, BlockPos pos, BlockState state) {
+        boolean wet = state.getValue(MEAT) != MeatState.COOKED
+                && state.getValue(STAGE).compareTo(ProcessingStage.SKINNED) >= 0;
+
+        level.playSound(null, pos, wet ? CommonSounds.FALL_SQUELCH : CommonSounds.FALL_THUD,
+                SoundSource.BLOCKS, getLandingVolume(), 1.0f);
+    }
+
+    protected float getLandingVolume() {
+        return 0.5f;
+    }
+
+    @Override
+    public void onLand(Level level, BlockPos pos, BlockState state, BlockState replaced, FallingBlockEntity entity) {
+        playLandingSound(level, pos, state);
+    }
+
+    @Override
+    public void onBrokenAfterFall(Level level, BlockPos pos, FallingBlockEntity entity) {
+        playLandingSound(level, pos, entity.getBlockState());
     }
 
     protected @NotNull BlockState makeDefaultProperties() {

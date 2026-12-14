@@ -18,6 +18,8 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> ROASTER_SIZZLE = register("block.roaster.sizzle");
     public static final RegistryObject<SoundEvent> TANNING_PLACE = register("block.tanning_rack.place");
     public static final RegistryObject<SoundEvent> TANNING_CUT = register("block.tanning_rack.cut");
+    public static final RegistryObject<SoundEvent> FALL_THUD = register("block.carcass.fall.thud");
+    public static final RegistryObject<SoundEvent> FALL_SQUELCH = register("block.carcass.fall.squelch");
 
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(

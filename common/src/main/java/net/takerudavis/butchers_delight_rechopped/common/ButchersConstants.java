@@ -3,6 +3,8 @@ package net.takerudavis.butchers_delight_rechopped.common;
 public class ButchersConstants {
     public static final String MODID = "butchers_delight_rechopped";
 
+    public static final String FALLING_CARCASS = "falling_carcass";
+
     public static final String CLEAVER_ID = "cleaver";
     public static final String HOOK_ID = "hook";
     public static final String ROASTER_ID = "roaster";

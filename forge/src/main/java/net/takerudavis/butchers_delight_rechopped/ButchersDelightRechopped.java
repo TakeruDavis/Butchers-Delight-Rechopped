@@ -76,6 +76,7 @@ public class ButchersDelightRechopped {
         // Register the Deferred Register to the mod event bus so blocks get registered
         ModBlocks.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
+        ModEntities.register(modEventBus);
         ModItems.register(modEventBus);
         // Register the Deferred Register to the mod event bus so sound events get registered
         ModSounds.register(modEventBus);
@@ -106,6 +107,8 @@ public class ButchersDelightRechopped {
         CommonSounds.ROASTER_SIZZLE = ModSounds.ROASTER_SIZZLE.get();
         CommonSounds.TANNING_PLACE   = ModSounds.TANNING_PLACE.get();
         CommonSounds.TANNING_CUT   = ModSounds.TANNING_CUT.get();
+        CommonSounds.FALL_THUD   = ModSounds.FALL_THUD.get();
+        CommonSounds.FALL_SQUELCH   = ModSounds.FALL_SQUELCH.get();
 
         if (ModList.get().isLoaded("dyenamics")) {
             event.enqueueWork(DyenamicsCompat::init);
@@ -180,6 +183,10 @@ public class ButchersDelightRechopped {
             event.registerBlockEntityRenderer(
                     ModBlocks.ROASTER_BLOCK_ENTITY.get(),
                     RoasterBlockEntityRenderer::new
+            );
+            event.registerEntityRenderer(
+                    ModEntities.FALLING_CARCASS.get(),
+                    FallingCarcassRenderer::new
             );
 
             event.registerBlockEntityRenderer(

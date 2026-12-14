@@ -26,5 +26,13 @@
   "block.tanning_rack.cut": {
     "subtitle": "subtitles.butchers_delight_rechopped.block.tanning_rack.cut",
     "sounds": [{ "name": "minecraft:entity.sheep.shear", "type": "event", "pitch": 0.8 }]
+  },
+  "block.carcass.fall.thud": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.carcass.fall.thud",
+    "sounds": [{ "name": "minecraft:entity.generic.big_fall", "type": "event" }]
+  },
+  "block.carcass.fall.squelch": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.carcass.fall.squelch",
+    "sounds": [{ "name": "minecraft:block.mud.place", "type": "event" }]
   }
 }
