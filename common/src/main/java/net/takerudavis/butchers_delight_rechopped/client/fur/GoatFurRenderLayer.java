@@ -1,4 +1,4 @@
-package net.takerudavis.butchers_delight_rechopped.client.carcass;
+package net.takerudavis.butchers_delight_rechopped.client.fur;
 
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.nbt.CompoundTag;

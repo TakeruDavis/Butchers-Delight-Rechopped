@@ -1,9 +1,8 @@
-package net.takerudavis.butchers_delight_rechopped.client.head;
+package net.takerudavis.butchers_delight_rechopped.client.fur;
 
 import net.takerudavis.butchers_delight_rechopped.block.carcass.LlamaCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.LlamaHeadBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.client.carcass.AbstractLlamaFurRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoRenderer;

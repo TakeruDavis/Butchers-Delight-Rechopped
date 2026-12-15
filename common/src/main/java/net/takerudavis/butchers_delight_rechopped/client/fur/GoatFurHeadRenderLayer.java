@@ -1,9 +1,8 @@
-package net.takerudavis.butchers_delight_rechopped.client.head;
+package net.takerudavis.butchers_delight_rechopped.client.fur;
 
 import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.GoatHeadBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.client.carcass.AbstractGoatFurRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
 import org.jetbrains.annotations.Nullable;

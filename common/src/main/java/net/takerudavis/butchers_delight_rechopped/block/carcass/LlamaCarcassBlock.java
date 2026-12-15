@@ -28,9 +28,9 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntit
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.client.carcass.LlamaFurItemRenderLayer;
-import net.takerudavis.butchers_delight_rechopped.client.carcass.LlamaFurRenderLayer;
-import net.takerudavis.butchers_delight_rechopped.client.carcass.LlamaFurRoasterRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.client.fur.LlamaFurItemRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.client.fur.LlamaFurRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.client.fur.LlamaFurRoasterRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;

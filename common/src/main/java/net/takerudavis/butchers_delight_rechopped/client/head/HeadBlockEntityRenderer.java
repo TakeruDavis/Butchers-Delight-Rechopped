@@ -9,6 +9,9 @@ import net.minecraft.world.level.block.WallSkullBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.client.fur.GoatFurHeadRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.client.fur.LlamaFurHeadRenderLayer;
+import net.takerudavis.butchers_delight_rechopped.client.fur.SheepWoolHeadRenderLayer;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 import net.takerudavis.butchers_delight_rechopped.client.addon.HeadAddonRenderLayer;
 
