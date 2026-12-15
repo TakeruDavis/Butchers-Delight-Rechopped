@@ -39,6 +39,7 @@ public class ModBlocks {
             RoasterBlockEntity.TYPE = ROASTER_BLOCK_ENTITY.get();
             TanningRackBlockEntity.TYPE = TANNING_RACK_BLOCK_ENTITY.get();
             SheepHeadBlockEntity.TYPE = SHEEP_HEAD.blockEntity().get();
+            SheepSkullBlockEntity.TYPE = SHEEP_SKULL.blockEntity().get();
             CowHeadBlockEntity.TYPE = COW_HEAD.blockEntity().get();
             CowSkullBlockEntity.TYPE = COW_SKULL.blockEntity().get();
             PigHeadBlockEntity.TYPE = PIG_HEAD.blockEntity().get();
@@ -117,6 +118,14 @@ public class ModBlocks {
             SheepWallHeadBlock::new,
             SheepHeadBlockEntity::new,
             true
+    );
+
+    public static final HeadRegistration<SheepSkullBlockEntity> SHEEP_SKULL = registerHead(
+            ButchersConstants.SHEEP_SKULL_ID,
+            ButchersConstants.SHEEP_WALL_SKULL_ID,
+            SheepSkullBlock::new,
+            SheepWallSkullBlock::new,
+            SheepSkullBlockEntity::new
     );
 
     public static final RegistryObject<CowCarcassBlock> COW_CARCASS = registerCarcass(

@@ -74,6 +74,10 @@ public class ModItems {
             ButchersConstants.SHEEP_HEAD_ID, ModBlocks.SHEEP_HEAD
     );
 
+    public static final RegistryObject<StandingAndWallBlockItem> SHEEP_SKULL = registerHeadItem(
+            ButchersConstants.SHEEP_SKULL_ID, ModBlocks.SHEEP_SKULL
+    );
+
     public static final RegistryObject<SheepHide> SHEEP_HIDE = ITEMS.register(ButchersConstants.SHEEP_HIDE_ID, () -> new SheepHide(new Item.Properties()));
 
     public static final RegistryObject<SheepFur> SHEEP_FUR = ITEMS.register(ButchersConstants.SHEEP_FUR_ID, () -> new SheepFur(new Item.Properties(), SHEEP_HIDE));

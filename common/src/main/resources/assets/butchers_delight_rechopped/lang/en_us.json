@@ -28,6 +28,7 @@
   "block.butchers_delight_rechopped.llama_head": "Llama Head",
   "block.butchers_delight_rechopped.cow_skull": "Cow Skull",
   "block.butchers_delight_rechopped.goat_skull": "Goat Skull",
+  "block.butchers_delight_rechopped.sheep_skull": "Sheep Skull",
 
 
   "subtitles.butchers_delight_rechopped.item.cleaver.chop": "Cleaver chops",
@@ -35,6 +36,7 @@
   "subtitles.butchers_delight_rechopped.block.roaster.sizzle": "Roaster sizzles",
   "subtitles.butchers_delight_rechopped.block.cow_skull.note": "Cow skull moans",
   "subtitles.butchers_delight_rechopped.block.goat_skull.note": "Goat skull bleats",
+  "subtitles.butchers_delight_rechopped.block.sheep_skull.note": "Sheep skull bleats",
   "subtitles.butchers_delight_rechopped.block.tanning_rack.place": "Hide stretched",
   "subtitles.butchers_delight_rechopped.block.tanning_rack.cut": "Hide scraped",
   "subtitles.butchers_delight_rechopped.block.carcass.fall.thud": "Carcass thuds",

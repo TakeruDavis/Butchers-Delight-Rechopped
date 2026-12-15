@@ -1,0 +1,64 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.sheep_skull",
+				"texture_width": 64,
+				"texture_height": 32,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 1, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [-1.75, -8.3333, 3]
+				},
+				{
+					"name": "head",
+					"parent": "root",
+					"pivot": [-0.75, -0.3333, 3]
+				},
+				{
+					"name": "back",
+					"parent": "head",
+					"pivot": [-0.75, -0.3333, 3],
+					"cubes": [
+						{
+							"origin": [-3, 0, 0],
+							"size": [6, 6, 4],
+							"uv": {
+								"north": {"uv": [14, 8], "uv_size": [-6, 6]},
+								"east": {"uv": [22, 8], "uv_size": [-4, 6]},
+								"south": {"uv": [28, 8], "uv_size": [-6, 6]},
+								"west": {"uv": [4, 8], "uv_size": [-4, 6]},
+								"up": {"uv": [14, 0], "uv_size": [-6, 4]},
+								"down": {"uv": [20, 4], "uv_size": [-6, -4]}
+							}
+						}
+					]
+				},
+				{
+					"name": "front_top",
+					"parent": "head",
+					"pivot": [-0.75, -0.3333, 3],
+					"cubes": [
+						{
+							"origin": [-3, 2, -4],
+							"size": [6, 4, 4],
+							"uv": {
+								"north": {"uv": [14, 8], "uv_size": [-6, 4]},
+								"east": {"uv": [18, 8], "uv_size": [-4, 4]},
+								"south": {"uv": [28, 8], "uv_size": [-6, 4]},
+								"west": {"uv": [8, 8], "uv_size": [-4, 4]},
+								"up": {"uv": [14, 4], "uv_size": [-6, 4]},
+								"down": {"uv": [20, 8], "uv_size": [-6, -4]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

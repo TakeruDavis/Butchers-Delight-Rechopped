@@ -23,6 +23,7 @@ public class MoreMobVariantsCompat {
                 (path) -> new ResourceLocation("moremobvariants", "textures/entity/sheep/wool/" + path + ".png")
         );
         VariantDictionary.registerAddon("sheep", new SheepHorns());
+        VariantDictionary.registerAddon("sheep_skull", new SheepHorns());
     }
 
     private static CompoundTag nbt(LivingEntity entity) {

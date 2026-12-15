@@ -146,6 +146,7 @@ public class ButchersDelightRechopped {
             event.accept(ModBlocks.TANNING_RACK);
             CarcassRegistry.getAll().forEach(b-> event.accept(b.getCreativeStack()));
             event.accept(ModItems.SHEEP_HEAD);
+            event.accept(ModItems.SHEEP_SKULL);
             event.accept(ModItems.COW_HEAD);
             event.accept(ModItems.COW_SKULL);
             event.accept(ModItems.PIG_HEAD);
