@@ -122,7 +122,7 @@ public class ModBlocks {
             ButchersConstants.SHEEP_HEAD_ID,
             ButchersConstants.SHEEP_WALL_HEAD_ID,
             SheepHeadBlock::new,
-            SheepWallHeadBlock::new,
+            SheepHeadBlock.Wall::new,
             SheepHeadBlockEntity::new,
             true
     );
@@ -131,7 +131,7 @@ public class ModBlocks {
             ButchersConstants.SHEEP_SKULL_ID,
             ButchersConstants.SHEEP_WALL_SKULL_ID,
             SheepSkullBlock::new,
-            SheepWallSkullBlock::new,
+            SheepSkullBlock.Wall::new,
             SheepSkullBlockEntity::new
     );
 
@@ -147,7 +147,7 @@ public class ModBlocks {
             ButchersConstants.COW_HEAD_ID,
             ButchersConstants.COW_WALL_HEAD_ID,
             CowHeadBlock::new,
-            CowWallHeadBlock::new,
+            CowHeadBlock.Wall::new,
             CowHeadBlockEntity::new
     );
 
@@ -155,7 +155,7 @@ public class ModBlocks {
             ButchersConstants.COW_SKULL_ID,
             ButchersConstants.COW_WALL_SKULL_ID,
             CowSkullBlock::new,
-            CowWallSkullBlock::new,
+            CowSkullBlock.Wall::new,
             CowSkullBlockEntity::new
     );
 
@@ -171,7 +171,7 @@ public class ModBlocks {
             ButchersConstants.PIG_HEAD_ID,
             ButchersConstants.PIG_WALL_HEAD_ID,
             PigHeadBlock::new,
-            PigWallHeadBlock::new,
+            PigHeadBlock.Wall::new,
             PigHeadBlockEntity::new
     );
 
@@ -187,7 +187,7 @@ public class ModBlocks {
             ButchersConstants.GOAT_HEAD_ID,
             ButchersConstants.GOAT_WALL_HEAD_ID,
             GoatHeadBlock::new,
-            GoatWallHeadBlock::new,
+            GoatHeadBlock.Wall::new,
             GoatHeadBlockEntity::new,
             true
     );
@@ -196,7 +196,7 @@ public class ModBlocks {
             ButchersConstants.GOAT_SKULL_ID,
             ButchersConstants.GOAT_WALL_SKULL_ID,
             GoatSkullBlock::new,
-            GoatWallSkullBlock::new,
+            GoatSkullBlock.Wall::new,
             GoatSkullBlockEntity::new
     );
 
@@ -214,7 +214,7 @@ public class ModBlocks {
             ButchersConstants.LLAMA_HEAD_ID,
             ButchersConstants.LLAMA_WALL_HEAD_ID,
             LlamaHeadBlock::new,
-            LlamaWallHeadBlock::new,
+            LlamaHeadBlock.Wall::new,
             LlamaHeadBlockEntity::new,
             true
     );

@@ -2,7 +2,6 @@ package net.takerudavis.butchers_delight_rechopped.block.head;
 
 import org.jetbrains.annotations.Nullable;
 import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
@@ -14,23 +13,18 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.LlamaCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.LlamaHeadBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.item.ItemTooltipProvider;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.LlamaCarcassBlockItem;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public class LlamaHeadBlock extends SkullBlock implements ItemTooltipProvider {
+public class LlamaHeadBlock extends AbstractHeadBlock {
     public LlamaHeadBlock(Properties properties) {
-        super(SkullBlock.Types.PLAYER, properties);
+        super(properties);
     }
 
     @Override
@@ -51,11 +45,6 @@ public class LlamaHeadBlock extends SkullBlock implements ItemTooltipProvider {
     }
 
     @Override
-    public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
-    }
-
-    @Override
     public void appendVariantTooltip(@NotNull CompoundTag bet, List<Component> tooltip) {
         String variant = bet.contains(LlamaCarcassBlock.VARIANT_KEY)
                 ? bet.getString(LlamaCarcassBlock.VARIANT_KEY)
@@ -64,11 +53,6 @@ public class LlamaHeadBlock extends SkullBlock implements ItemTooltipProvider {
                 ? bet.getString(LlamaCarcassBlock.WOOL_COLOR_KEY)
                 : null;
         tooltip.add(LlamaCarcassBlockItem.variantLine(variant, colorId));
-    }
-
-    @Override
-    public @NotNull ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
-        return AbstractHeadBlockEntity.withData(super.getCloneItemStack(level, pos, state), level, pos);
     }
 
     protected static void syncLight(Level level, BlockPos pos, BlockState state) {
@@ -98,14 +82,36 @@ public class LlamaHeadBlock extends SkullBlock implements ItemTooltipProvider {
     }
 
     @Override
-    public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
-        InteractionResult result = applyDye(blockState, level, blockPos, player, interactionHand);
-        if (result != InteractionResult.PASS) return result;
-        if (level.getBlockEntity(blockPos) instanceof AbstractHeadBlockEntity be) {
-            InteractionResult addonResult = be.tryAddons(player, interactionHand);
-            if (addonResult != InteractionResult.PASS) return addonResult;
+    protected InteractionResult interact(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand) {
+        return applyDye(blockState, level, blockPos, player, interactionHand);
+    }
+
+    public static class Wall extends AbstractHeadBlock.Wall {
+        public Wall(Properties properties) {
+            super(properties);
         }
-        return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(ColorDictionary.LIGHT);
+        }
+
+        @Override
+        public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+            super.setPlacedBy(level, pos, state, placer, stack);
+            syncLight(level, pos, state);
+        }
+
+        @Override
+        public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+            return new LlamaHeadBlockEntity(pos, state);
+        }
+
+        @Override
+        protected InteractionResult interact(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand) {
+            return applyDye(blockState, level, blockPos, player, interactionHand);
+        }
     }
 
 }

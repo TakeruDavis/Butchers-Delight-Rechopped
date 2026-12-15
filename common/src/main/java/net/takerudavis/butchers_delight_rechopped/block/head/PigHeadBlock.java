@@ -3,28 +3,17 @@ package net.takerudavis.butchers_delight_rechopped.block.head;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.PigHeadBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.item.ItemTooltipProvider;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.NotNull;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.List;
 
-public class PigHeadBlock extends SkullBlock implements ItemTooltipProvider {
+public class PigHeadBlock extends AbstractHeadBlock {
     public PigHeadBlock(Properties properties) {
-        super(SkullBlock.Types.PLAYER, properties);
+        super(properties);
     }
 
     @Override
@@ -33,26 +22,19 @@ public class PigHeadBlock extends SkullBlock implements ItemTooltipProvider {
     }
 
     @Override
-    public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
-    }
-
-    @Override
     public void appendVariantTooltip(@NotNull CompoundTag bet, List<Component> tooltip) {
         CarcassBlockItem.variantTooltip("pig", bet, tooltip);
     }
 
-    @Override
-    public @NotNull ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
-        return AbstractHeadBlockEntity.withData(super.getCloneItemStack(level, pos, state), level, pos);
+    public static class Wall extends AbstractHeadBlock.Wall {
+        public Wall(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+            return new PigHeadBlockEntity(pos, state);
+        }
     }
 
-    @Override
-    public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
-        if (level.getBlockEntity(blockPos) instanceof AbstractHeadBlockEntity be) {
-            InteractionResult addonResult = be.tryAddons(player, interactionHand);
-            if (addonResult != InteractionResult.PASS) return addonResult;
-        }
-        return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
-    }
 }
