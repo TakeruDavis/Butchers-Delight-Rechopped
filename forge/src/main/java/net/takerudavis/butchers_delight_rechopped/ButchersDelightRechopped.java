@@ -89,12 +89,28 @@ public class ButchersDelightRechopped {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         CommonSounds.CLEAVER_CHOP   = ModSounds.CLEAVER_CHOP.get();
+        CommonSounds.CARCASS_PLACE = ModSounds.CARCASS_PLACE.get();
+        CommonSounds.CARCASS_BREAK = ModSounds.CARCASS_BREAK.get();
+        CommonSounds.CARCASS_TAKE = ModSounds.CARCASS_TAKE.get();
+        CommonSounds.CARCASS_SHEAR = ModSounds.CARCASS_SHEAR.get();
+        CommonSounds.CARCASS_THUD = ModSounds.CARCASS_THUD.get();
+        CommonSounds.CARCASS_SQUELCH = ModSounds.CARCASS_SQUELCH.get();
+        CommonSounds.HOOK_PLACE   = ModSounds.HOOK_PLACE.get();
+        CommonSounds.HOOK_BREAK   = ModSounds.HOOK_BREAK.get();
+        CommonSounds.HOOK_PUT   = ModSounds.HOOK_PUT.get();
+        CommonSounds.HOOK_TAKE   = ModSounds.HOOK_TAKE.get();
+        CommonSounds.ROASTER_PLACE  = ModSounds.ROASTER_PLACE.get();
+        CommonSounds.ROASTER_BREAK  = ModSounds.ROASTER_BREAK.get();
         CommonSounds.ROASTER_SINGE  = ModSounds.ROASTER_SINGE.get();
         CommonSounds.ROASTER_SIZZLE = ModSounds.ROASTER_SIZZLE.get();
-        CommonSounds.TANNING_PLACE   = ModSounds.TANNING_PLACE.get();
-        CommonSounds.TANNING_CUT   = ModSounds.TANNING_CUT.get();
-        CommonSounds.FALL_THUD   = ModSounds.FALL_THUD.get();
-        CommonSounds.FALL_SQUELCH   = ModSounds.FALL_SQUELCH.get();
+        CommonSounds.ROASTER_PUT = ModSounds.ROASTER_PUT.get();
+        CommonSounds.ROASTER_TAKE = ModSounds.ROASTER_TAKE.get();
+        CommonSounds.TANNING_PLACE = ModSounds.TANNING_PLACE.get();
+        CommonSounds.TANNING_BREAK = ModSounds.TANNING_BREAK.get();
+        CommonSounds.TANNING_SHEAR = ModSounds.TANNING_SHEAR.get();
+        CommonSounds.TANNING_PUT = ModSounds.TANNING_PUT.get();
+        CommonSounds.TANNING_CUT = ModSounds.TANNING_CUT.get();
+        CommonSounds.TANNING_TAKE   = ModSounds.TANNING_TAKE.get();
 
         if (ModList.get().isLoaded("dyenamics")) {
             event.enqueueWork(DyenamicsCompat::init);

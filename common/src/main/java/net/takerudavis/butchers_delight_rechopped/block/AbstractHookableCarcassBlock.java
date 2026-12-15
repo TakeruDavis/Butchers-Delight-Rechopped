@@ -2,6 +2,7 @@ package net.takerudavis.butchers_delight_rechopped.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -87,6 +88,11 @@ abstract public class AbstractHookableCarcassBlock extends AbstractCarcassBlock 
 
     protected float getLandingVolume() {
         return 1.0f;
+    }
+
+    @Override
+    protected SoundEvent getTakeSound(BlockState state) {
+        return state.getValue(HOOKED) ? CommonSounds.HOOK_TAKE : super.getTakeSound(state);
     }
 
     @Override

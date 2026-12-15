@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -120,7 +119,7 @@ public class TanningRackBlock extends Block implements EntityBlock {
                 AbstractCarcassBlock.evaluateLootTable(lootTable(hide, "shear"), level, pos, player, held, state);
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 be.setHide(new ItemStack(fur.getHide()));
-                level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
+                level.playSound(null, pos, CommonSounds.TANNING_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
                 level.sendBlockUpdated(pos, state, state, 3);
                 return InteractionResult.SUCCESS;
             }
@@ -138,14 +137,14 @@ public class TanningRackBlock extends Block implements EntityBlock {
 
             if (held.isEmpty() && hand == InteractionHand.MAIN_HAND) {
                 player.getInventory().add(be.removeHide());
-                level.playSound(null, pos, CommonSounds.TANNING_PLACE, SoundSource.BLOCKS, 1.0f, 0.9f);
+                level.playSound(null, pos, CommonSounds.TANNING_TAKE, SoundSource.BLOCKS, 1.0f, 0.9f);
                 level.sendBlockUpdated(pos, state, state, 3);
                 return InteractionResult.SUCCESS;
             }
         } else if (held.getItem() instanceof AbstractHideItem item) {
             be.setHide(held);
             if (!player.isCreative()) held.shrink(1);
-            level.playSound(null, pos, CommonSounds.TANNING_PLACE, SoundSource.BLOCKS, 1.0f, 0.9f);
+            level.playSound(null, pos, CommonSounds.TANNING_PUT, SoundSource.BLOCKS, 1.0f, 0.9f);
             level.sendBlockUpdated(pos, state, state, 3);
             return InteractionResult.SUCCESS;
         }

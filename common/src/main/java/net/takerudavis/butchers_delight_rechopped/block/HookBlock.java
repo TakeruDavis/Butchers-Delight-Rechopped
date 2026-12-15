@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -25,6 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -138,6 +140,9 @@ public class HookBlock extends Block {
                         .setValue(AbstractHookableCarcassBlock.FACING, state.getValue(HookBlock.FACING));
 
                 level.setBlockAndUpdate(belowPos, carcassState);
+
+                if (!level.isClientSide())
+                    level.playSound(null, belowPos, CommonSounds.HOOK_PUT, SoundSource.BLOCKS);
 
                 CompoundTag blockEntityTag = stack.getTagElement("BlockEntityTag");
                 if (level.getBlockEntity(belowPos) instanceof CarcassBlockEntity carcassBlockEntity && blockEntityTag != null) {

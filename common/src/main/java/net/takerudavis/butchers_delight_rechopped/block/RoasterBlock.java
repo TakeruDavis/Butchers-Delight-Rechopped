@@ -2,7 +2,6 @@ package net.takerudavis.butchers_delight_rechopped.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -128,7 +127,7 @@ public class RoasterBlock extends BaseEntityBlock {
                 AbstractCarcassBlock.evaluateLootTable(acb.getShearLootTable(), level, pos, player, null, null);
                 bst.putString(AbstractCarcassBlock.STAGE.getName(), acb.getShearStage().getSerializedName());
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-                level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
+                level.playSound(null, pos, CommonSounds.CARCASS_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
                 be.setChanged();
                 level.sendBlockUpdated(pos, state, state, 3);
                 return InteractionResult.SUCCESS;
@@ -147,7 +146,7 @@ public class RoasterBlock extends BaseEntityBlock {
             if (held.isEmpty() && hand == InteractionHand.MAIN_HAND) {
                 level.setBlockAndUpdate(pos, state.setValue(HAS_CARCASS, false));
                 player.getInventory().add(be.removeCarcass());
-                // TODO: play retrieval sound
+                level.playSound(null, pos, CommonSounds.ROASTER_TAKE, SoundSource.BLOCKS);
                 return InteractionResult.SUCCESS;
             }
         } else if (held.getItem() instanceof BlockItem bi && bi.getBlock() instanceof IRoastableCarcassBlock roastable) {
@@ -159,7 +158,7 @@ public class RoasterBlock extends BaseEntityBlock {
             level.setBlockAndUpdate(pos, state.setValue(HAS_CARCASS, true));
             be.setCarcass(held);
             if (!player.isCreative()) held.shrink(1);
-            // TODO: play placement sound
+            level.playSound(null, pos, CommonSounds.ROASTER_PUT, SoundSource.BLOCKS);
             return InteractionResult.SUCCESS;
         }
 

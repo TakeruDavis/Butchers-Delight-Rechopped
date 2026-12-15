@@ -3,7 +3,6 @@ package net.takerudavis.butchers_delight_rechopped;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -54,14 +53,16 @@ public class ModBlocks {
     public static final RegistryObject<HookBlock> HOOK = BLOCKS.register(
             ButchersConstants.HOOK_ID,
             () -> new HookBlock(
-                    BlockBehaviour.Properties.of().noOcclusion().sound(SoundType.CHAIN)
+                    BlockBehaviour.Properties.of().noOcclusion()
+                            .sound(ModSounds.hookSounds())
             )
     );
 
     public static final RegistryObject<RoasterBlock> ROASTER = BLOCKS.register(
             ButchersConstants.ROASTER_ID,
             () -> new RoasterBlock(
-                    BlockBehaviour.Properties.of().noOcclusion().sound(SoundType.WOOD)
+                    BlockBehaviour.Properties.of().noOcclusion()
+                            .sound(ModSounds.woodSounds(ModSounds.ROASTER_BREAK, ModSounds.ROASTER_PLACE))
                             .lightLevel(state -> state.getValue(ColorDictionary.LIGHT))
             )
     );
@@ -74,7 +75,8 @@ public class ModBlocks {
     public static final RegistryObject<TanningRackBlock> TANNING_RACK = BLOCKS.register(
             ButchersConstants.TANNING_RACK_ID,
             () -> new TanningRackBlock(
-                    BlockBehaviour.Properties.of().noOcclusion().sound(SoundType.WOOD)
+                    BlockBehaviour.Properties.of().noOcclusion()
+                            .sound(ModSounds.woodSounds(ModSounds.TANNING_BREAK, ModSounds.TANNING_PLACE))
                             .lightLevel(state -> state.getValue(ColorDictionary.LIGHT))
             )
     );
@@ -94,19 +96,24 @@ public class ModBlocks {
 
     public static final RegistryObject<ChickenCarcassBlock> CHICKEN_CARCASS = registerCarcass(
             BLOCKS.register(ButchersConstants.CHICKEN_CARCASS_ID, () -> new ChickenCarcassBlock(
-                    BlockBehaviour.Properties.of().noOcclusion())),
+                    BlockBehaviour.Properties.of().noOcclusion()
+                            .sound(ModSounds.carcassSounds())
+            )),
             EntityType.CHICKEN
     );
 
     public static final RegistryObject<RabbitCarcassBlock> RABBIT_CARCASS = registerCarcass(
             BLOCKS.register(ButchersConstants.RABBIT_CARCASS_ID, () -> new RabbitCarcassBlock(
-                    BlockBehaviour.Properties.of().noOcclusion())),
+                    BlockBehaviour.Properties.of().noOcclusion()
+                            .sound(ModSounds.carcassSounds())
+            )),
             EntityType.RABBIT
     );
 
     public static final RegistryObject<SheepCarcassBlock> SHEEP_CARCASS = registerCarcass(
         BLOCKS.register(ButchersConstants.SHEEP_CARCASS_ID, () -> new SheepCarcassBlock(
                 BlockBehaviour.Properties.of().noOcclusion()
+                        .sound(ModSounds.carcassSounds())
                         .lightLevel(state -> state.getValue(ColorDictionary.LIGHT)))
         ), EntityType.SHEEP
     );
@@ -129,7 +136,11 @@ public class ModBlocks {
     );
 
     public static final RegistryObject<CowCarcassBlock> COW_CARCASS = registerCarcass(
-            BLOCKS.register(ButchersConstants.COW_CARCASS_ID, () -> new CowCarcassBlock(BlockBehaviour.Properties.of().noOcclusion())), EntityType.COW
+            BLOCKS.register(ButchersConstants.COW_CARCASS_ID, () -> new CowCarcassBlock(
+                    BlockBehaviour.Properties.of().noOcclusion()
+                            .sound(ModSounds.carcassSounds())
+            )),
+            EntityType.COW
     );
 
     public static final HeadRegistration<CowHeadBlockEntity> COW_HEAD = registerHead(
@@ -149,7 +160,11 @@ public class ModBlocks {
     );
 
     public static final RegistryObject<PigCarcassBlock> PIG_CARCASS = registerCarcass(
-            BLOCKS.register(ButchersConstants.PIG_CARCASS_ID, () -> new PigCarcassBlock(BlockBehaviour.Properties.of().noOcclusion())), EntityType.PIG
+            BLOCKS.register(ButchersConstants.PIG_CARCASS_ID, () -> new PigCarcassBlock(
+                    BlockBehaviour.Properties.of().noOcclusion()
+                            .sound(ModSounds.carcassSounds())
+            )),
+            EntityType.PIG
     );
 
     public static final HeadRegistration<PigHeadBlockEntity> PIG_HEAD = registerHead(
@@ -163,6 +178,7 @@ public class ModBlocks {
     public static final RegistryObject<GoatCarcassBlock> GOAT_CARCASS = registerCarcass(
             BLOCKS.register(ButchersConstants.GOAT_CARCASS_ID, () -> new GoatCarcassBlock(
                     BlockBehaviour.Properties.of().noOcclusion()
+                            .sound(ModSounds.carcassSounds())
                             .lightLevel(state -> state.getValue(ColorDictionary.LIGHT)))
             ), EntityType.GOAT
     );
@@ -187,6 +203,7 @@ public class ModBlocks {
     public static final RegistryObject<LlamaCarcassBlock> LLAMA_CARCASS = registerCarcass(
             BLOCKS.register(ButchersConstants.LLAMA_CARCASS_ID, () -> new LlamaCarcassBlock(
                     BlockBehaviour.Properties.of().noOcclusion()
+                            .sound(ModSounds.carcassSounds())
                             .lightLevel(state -> state.getValue(ColorDictionary.LIGHT)))
             ), EntityType.LLAMA
     );

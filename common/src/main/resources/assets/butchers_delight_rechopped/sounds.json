@@ -3,6 +3,30 @@
     "subtitle": "subtitles.butchers_delight_rechopped.item.cleaver.chop",
     "sounds": [{ "name": "minecraft:item.axe.strip", "type": "event", "pitch": 0.5 }]
   },
+  "block.hook.place": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.hook.place",
+    "sounds": [{ "name": "minecraft:block.chain.place", "type": "event" }]
+  },
+  "block.hook.break": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.hook.break",
+    "sounds": [{ "name": "minecraft:block.chain.break", "type": "event" }]
+  },
+  "block.hook.put": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.hook.put",
+    "sounds": [{ "name": "minecraft:item.armor.equip_chain", "type": "event" }]
+  },
+  "block.hook.take": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.hook.take",
+    "sounds": [{ "name": "minecraft:item.armor.equip_chain", "type": "event", "pitch": 1.2 }]
+  },
+  "block.roaster.place": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.roaster.place",
+    "sounds": [{ "name": "minecraft:block.wood.place", "type": "event" }]
+  },
+  "block.roaster.break": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.roaster.break",
+    "sounds": [{ "name": "minecraft:block.wood.break", "type": "event" }]
+  },
   "block.roaster.singe": {
     "subtitle": "subtitles.butchers_delight_rechopped.block.roaster.singe",
     "sounds": [{ "name": "minecraft:entity.blaze.shoot", "type": "event" }]
@@ -10,6 +34,14 @@
   "block.roaster.sizzle": {
     "subtitle": "subtitles.butchers_delight_rechopped.block.roaster.sizzle",
     "sounds": [{ "name": "minecraft:block.fire.extinguish", "type": "event" }]
+  },
+  "block.roaster.put": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.roaster.put",
+    "sounds": [{ "name": "minecraft:entity.item_frame.add_item", "type": "event", "pitch": 0.7 }]
+  },
+  "block.roaster.take": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.roaster.take",
+    "sounds": [{ "name": "minecraft:entity.item_frame.remove_item", "type": "event", "pitch": 0.7 }]
   },
   "block.cow_skull.note": {
     "subtitle": "subtitles.butchers_delight_rechopped.block.cow_skull.note",
@@ -25,11 +57,43 @@
   },
   "block.tanning_rack.place": {
     "subtitle": "subtitles.butchers_delight_rechopped.block.tanning_rack.place",
+    "sounds": [{ "name": "minecraft:block.wood.place", "type": "event" }]
+  },
+  "block.tanning_rack.break": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.tanning_rack.break",
+    "sounds": [{ "name": "minecraft:block.wood.break", "type": "event" }]
+  },
+  "block.tanning_rack.put": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.tanning_rack.put",
     "sounds": [{ "name": "minecraft:item.armor.equip_leather", "type": "event" }]
+  },
+  "block.tanning_rack.take": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.tanning_rack.take",
+    "sounds": [{ "name": "minecraft:item.armor.equip_leather", "type": "event", "pitch": 1.2 }]
+  },
+  "block.tanning_rack.shear": {
+    "subtitle": "subtitles.item.shears.shear",
+    "sounds": [{ "name": "minecraft:entity.sheep.shear", "type": "event" }]
   },
   "block.tanning_rack.cut": {
     "subtitle": "subtitles.butchers_delight_rechopped.block.tanning_rack.cut",
-    "sounds": [{ "name": "minecraft:entity.sheep.shear", "type": "event", "pitch": 0.8 }]
+    "sounds": [{ "name": "minecraft:block.beehive.shear", "type": "event", "pitch": 0.5 }]
+  },
+  "block.carcass.place": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.carcass.place",
+    "sounds": [{ "name": "minecraft:entity.generic.small_fall", "type": "event" }]
+  },
+  "block.carcass.break": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.carcass.break",
+    "sounds": [{ "name": "minecraft:block.mud.break", "type": "event" }]
+  },
+  "block.carcass.take": {
+    "subtitle": "subtitles.butchers_delight_rechopped.block.carcass.take",
+    "sounds": [{ "name": "minecraft:item.armor.equip_leather", "type": "event", "pitch": 0.8 }]
+  },
+  "block.carcass.shear": {
+    "subtitle": "subtitles.item.shears.shear",
+    "sounds": [{ "name": "minecraft:entity.sheep.shear", "type": "event" }]
   },
   "block.carcass.fall.thud": {
     "subtitle": "subtitles.butchers_delight_rechopped.block.carcass.fall.thud",

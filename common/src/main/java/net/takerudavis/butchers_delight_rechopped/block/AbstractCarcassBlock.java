@@ -9,7 +9,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -224,7 +224,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
         boolean wet = state.getValue(MEAT) != MeatState.COOKED
                 && state.getValue(STAGE).compareTo(ProcessingStage.SKINNED) >= 0;
 
-        level.playSound(null, pos, wet ? CommonSounds.FALL_SQUELCH : CommonSounds.FALL_THUD,
+        level.playSound(null, pos, wet ? CommonSounds.CARCASS_SQUELCH : CommonSounds.CARCASS_THUD,
                 SoundSource.BLOCKS, getLandingVolume(), 1.0f);
     }
 
@@ -240,6 +240,10 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
     @Override
     public void onBrokenAfterFall(Level level, BlockPos pos, FallingBlockEntity entity) {
         playLandingSound(level, pos, entity.getBlockState());
+    }
+
+    protected SoundEvent getTakeSound(BlockState state) {
+        return CommonSounds.CARCASS_TAKE;
     }
 
     protected @NotNull BlockState makeDefaultProperties() {
@@ -381,7 +385,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
         ProcessingStage shearStage = getShearStage();
         if (heldItem.is(Items.SHEARS) && shearStage != null) {
             if (state.getValue(STAGE) == ProcessingStage.INTACT && !level.isClientSide()) {
-                level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
+                level.playSound(null, pos, CommonSounds.CARCASS_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
                 level.setBlock(pos, getShearedState(state), Block.UPDATE_ALL);
 
                 for (ItemStack drop : getShearDrops(carcassData, level.random)) {
@@ -397,6 +401,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
             if (!level.isClientSide()) {
                 ItemStack drop = getCloneItemStack(level, pos, state);
                 level.removeBlock(pos, false);
+                level.playSound(null, pos, getTakeSound(state), SoundSource.BLOCKS);
                 player.getInventory().add(drop);
             }
             return InteractionResult.sidedSuccess(level.isClientSide());
