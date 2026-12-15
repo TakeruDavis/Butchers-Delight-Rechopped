@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "PSP",
+    "SSS"
+  ],
+  "key": {
+    "P": {"tag": "minecraft:planks"},
+    "S": {"item": "minecraft:stick"}
+  },
+  "result": {"item": "butchers_delight_rechopped:tanning_rack", "count": 2}
+}

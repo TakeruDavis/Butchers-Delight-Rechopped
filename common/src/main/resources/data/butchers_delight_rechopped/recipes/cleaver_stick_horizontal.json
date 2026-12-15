@@ -1,12 +1,12 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "II",
-    "II",
-    "S "
+    "SII",
+    " NN"
   ],
   "key": {
     "I": {"item": "minecraft:iron_ingot"},
+    "N": {"item": "minecraft:iron_nugget"},
     "S": {"item": "minecraft:stick"}
   },
   "result": {"item": "butchers_delight_rechopped:cleaver"}

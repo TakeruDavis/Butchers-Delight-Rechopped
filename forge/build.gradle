@@ -87,6 +87,10 @@ dependencies {
     // Jade - dev runtime only, see jadeDevJar above
     modLocalRuntime files(jadeDevJar)
 
+    // JEI - dev runtime only, for testing
+    modLocalRuntime("mezz.jei:jei-1.20.1-forge:15.75.0.244") { transitive = false }
+    modLocalRuntime("net.mezzdev.config:mezz_config-1.20.1-forge:0.7.1") { transitive = false }
+
     // Create 6.0.8 - optional, hooks on contraptions; the slim jar doesn't bundle its libraries
     modCompileOnly("com.simibubi.create:create-1.20.1:6.0.8-291:slim") { transitive = false }
     modLocalRuntime("com.simibubi.create:create-1.20.1:6.0.8-291:slim") { transitive = false }
