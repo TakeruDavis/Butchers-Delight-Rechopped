@@ -58,7 +58,6 @@ public class ButchersDelightRechopped {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister
             .create(Registries.CREATIVE_MODE_TAB, ButchersConstants.MODID);
 
-    // Creates a creative tab with the id "butchers_delight_rechopped:main_tab" for mod's items, that is placed after the combat tab
     public static final RegistryObject<CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS
             .register("main_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.butchers_delight_rechopped"))
@@ -66,39 +65,25 @@ public class ButchersDelightRechopped {
             .icon(() -> ModItems.CLEAVER.get().getDefaultInstance())
             .build());
 
-    // The constructor for the mod class is the first code that is run when your mod is loaded.
-    // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public ButchersDelightRechopped() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
-        // Register the Deferred Register to the mod event bus so blocks get registered
         ModBlocks.register(modEventBus);
-        // Register the Deferred Register to the mod event bus so items get registered
         ModEntities.register(modEventBus);
         ModItems.register(modEventBus);
-        // Register the Deferred Register to the mod event bus so sound events get registered
         ModSounds.register(modEventBus);
-        // Register the Deferred Register to the mod event bus so loot functions get registered
         ModLootFunctions.register(modEventBus);
         ReplaceIfPresentFunction.TYPE = ModLootFunctions.REPLACE_IF_PRESENT;
-        // Register the Deferred Register to the mod event bus so recipes get registered
         ModRecipes.register(modEventBus);
         KeepDataSmeltingRecipe.SERIALIZER = ModRecipes.KEEP_DATA_SMELTING;
-        // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
 
-        // Register ourselves for server and other game events we are interested in.
-        // Note that this is necessary if and only if we want *this* class (ButchersDelightRechopped) to respond directly to events.
-        // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         MinecraftForge.EVENT_BUS.register(this);
 
-        // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
@@ -137,7 +122,6 @@ public class ButchersDelightRechopped {
 
     }
 
-    // Add the mod's items to the mod's main tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == MAIN_TAB.getKey()) {
             event.accept(ModItems.CLEAVER);
@@ -165,13 +149,11 @@ public class ButchersDelightRechopped {
         }
     }
 
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
     }
 
-    // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
     @Mod.EventBusSubscriber(modid = ButchersConstants.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents {
         @SubscribeEvent
