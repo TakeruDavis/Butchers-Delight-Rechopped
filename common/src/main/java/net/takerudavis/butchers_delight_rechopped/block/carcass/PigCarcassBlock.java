@@ -145,4 +145,9 @@ public class PigCarcassBlock extends AbstractHookableCarcassBlock implements IRo
         return hiddenBones;
     }
 
+    @Override
+    public float getHeight(BlockState state) {
+        return state.getValue(HOOKED) ? 37f : 10f;
+    }
+
 }

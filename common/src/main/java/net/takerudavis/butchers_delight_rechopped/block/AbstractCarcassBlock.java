@@ -88,8 +88,6 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
 
     public static final EnumProperty<MeatState> MEAT = EnumProperty.create("meat", MeatState.class);
 
-    private static final VoxelShape SMALL_SHAPE = Block.box(4, 0, 4, 12, 8, 12);
-
     public static final String LIMBS_REMOVED_KEY = "limbs_removed";
 
     public record LimbDefinition(String boneId, String translationKey) {}
@@ -498,9 +496,11 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
             .optional(LootContextParams.BLOCK_ENTITY)
             .build();
 
+    public float getHeight(BlockState state) { return 6f; }
+
     @Override
     public VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return SMALL_SHAPE;
+        return Block.box(4, 0, 4, 12, getHeight(blockState), 12);
     }
 
     public static InteractionResult tryAddons(String target, ListTag addons, Level level, BlockPos pos, BlockState state,

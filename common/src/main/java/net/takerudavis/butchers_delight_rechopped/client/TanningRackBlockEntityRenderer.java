@@ -50,13 +50,13 @@ public class TanningRackBlockEntityRenderer implements BlockEntityRenderer<Tanni
                 ? LightTexture.pack(Math.max(LightTexture.block(packedLight), fur.getRackLuminosity(stack)), LightTexture.sky(packedLight))
                 : packedLight;
 
-        NameEffectRenderer effect = NameEffectRenderer.get(hide.getNameEffect(stack));
-
         new BlockDraw(modelRenderer, model, blockEntity.getBlockState(), poseStack, multiBufferSource, partialTick, packedOverlay)
                 .setTint(rgb)
                 .setLight(rackLight)
                 .setPhase(blockEntity.getBlockPos().hashCode())
-                .render(effect);
+                .setAxis(Axis.XP)
+                .setPivot(0.5f, 0.39f, 0.354f)
+                .render(NameEffectRenderer.get(hide.getNameEffect(stack)));
 
         poseStack.popPose();
     }

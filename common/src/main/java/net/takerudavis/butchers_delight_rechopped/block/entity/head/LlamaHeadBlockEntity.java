@@ -101,6 +101,11 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
     public float getWallOffset() { return 1.5f; }
 
     @Override
+    public float getHeight() {
+        return 18f;
+    }
+
+    @Override
     public float getNodAngle(float partialTick) {
         float t = getBobTime(partialTick);
         return (float) (1 - Math.cos(t * Math.PI / 40)) / 2 * 12f;

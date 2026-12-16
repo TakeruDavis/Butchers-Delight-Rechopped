@@ -100,4 +100,9 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
         return getToggleableBones();
     }
 
+    @Override
+    public float getHeight() {
+        return 6f;
+    }
+
 }

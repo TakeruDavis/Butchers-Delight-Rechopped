@@ -109,4 +109,9 @@ public class RabbitCarcassBlock extends AbstractCarcassBlock {
         };
     }
 
+    @Override
+    public float getHeight(BlockState state) {
+        return 5f;
+    }
+
 }

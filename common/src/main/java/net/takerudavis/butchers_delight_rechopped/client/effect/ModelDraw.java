@@ -1,10 +1,13 @@
 package net.takerudavis.butchers_delight_rechopped.client.effect;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 abstract public class ModelDraw {
 
@@ -15,6 +18,8 @@ abstract public class ModelDraw {
 
     private ResourceLocation texture;
     private float[] rgb = {1f, 1f, 1f};
+    private Axis axis = Axis.ZP;
+    private Vector3f pivot = new Vector3f(0.5f, 0.5f, 0.5f);
     private int light;
     private int phase;
 
@@ -59,6 +64,16 @@ abstract public class ModelDraw {
         return rgb;
     }
 
+    public ModelDraw setPivot(float x, float y, float z) {
+        this.pivot = new Vector3f(x, y, z);
+        return this;
+    }
+
+    public ModelDraw setAxis(Axis axis) {
+        this.axis = axis;
+        return this;
+    }
+
     public ModelDraw setLight(int light) {
         this.light = light;
         return this;
@@ -80,6 +95,18 @@ abstract public class ModelDraw {
     public int getTicks() {
         Level level = Minecraft.getInstance().level;
         return level != null ? (int) level.getGameTime() : 0;
+    }
+
+    public void rotate(Quaternionf rotation) {
+        poseStack.rotateAround(rotation, pivot.x, pivot.y, pivot.z);
+    }
+
+    public void rotate(float degrees) {
+        rotate(axis.rotationDegrees(degrees));
+    }
+
+    public void flip() {
+        rotate(180);
     }
 
     protected abstract void draw();

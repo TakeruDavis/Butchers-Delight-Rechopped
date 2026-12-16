@@ -35,4 +35,9 @@ public class SheepSkullBlockEntity extends AbstractHeadBlockEntity {
         return new ResourceLocation(ButchersConstants.MODID, "block.sheep_skull.note");
     }
 
+    @Override
+    public float getHeight() {
+        return 6f;
+    }
+
 }

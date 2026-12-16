@@ -87,4 +87,9 @@ public class CowSkullBlockEntity extends AbstractHeadBlockEntity {
         return 27.5f;
     }
 
+    @Override
+    public float getHeight() {
+        return 6f;
+    }
+
 }

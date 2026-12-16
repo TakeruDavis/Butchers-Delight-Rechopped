@@ -297,4 +297,9 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         return super.use(state, level, pos, player, hand, hitResult);
     }
 
+    @Override
+    public float getHeight(BlockState state) {
+        return state.getValue(HOOKED) ? 32f : 7f;
+    }
+
 }

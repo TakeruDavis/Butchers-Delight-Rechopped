@@ -30,17 +30,21 @@ abstract public class AbstractHookableCarcassBlock extends AbstractCarcassBlock 
     public static final BooleanProperty HOOKED = BooleanProperty.create("hooked");
 
     private static final VoxelShape HOOKED_SHAPE = Shapes.block();
-    private static final VoxelShape PLACED_SHAPE = Block.box(0, 0, 0, 16, 12, 16);
 
     public AbstractHookableCarcassBlock(String geoId, Properties properties) {
         super(geoId, properties);
     }
 
     @Override
+    public float getHeight(BlockState state) {
+        return state.getValue(HOOKED) ? 32f : 12f;
+    }
+
+    @Override
     public VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return blockState.getValue(HOOKED)
                 ? HOOKED_SHAPE
-                : PLACED_SHAPE;
+                : Block.box(0, 0, 0, 16, getHeight(blockState), 16);
     }
 
     @Override

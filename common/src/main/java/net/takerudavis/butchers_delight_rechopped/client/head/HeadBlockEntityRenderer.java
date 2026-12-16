@@ -9,6 +9,8 @@ import net.minecraft.world.level.block.WallSkullBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
+import net.takerudavis.butchers_delight_rechopped.client.effect.BodyDraw;
+import net.takerudavis.butchers_delight_rechopped.client.effect.NameEffectRenderer;
 import net.takerudavis.butchers_delight_rechopped.client.fur.GoatFurHeadRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.client.fur.LlamaFurHeadRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.client.fur.SheepWoolHeadRenderLayer;
@@ -41,6 +43,11 @@ public class HeadBlockEntityRenderer extends GeoBlockRenderer<AbstractHeadBlockE
             rot = (RotationSegment.convertToSegment(dir) + 8) % 16;
         }
         poseStack.mulPose(Axis.YP.rotationDegrees(-RotationSegment.convertToDegrees(rot)));
+
+        BodyDraw draw = new BodyDraw(poseStack);
+        float height = state.hasProperty(WallSkullBlock.FACING) ? 8f : animatable.getHeight();
+        draw.setPivot(0f, height / 32f, 0f)
+                .render(NameEffectRenderer.get(animatable.getNameEffect()));
     }
 
 }

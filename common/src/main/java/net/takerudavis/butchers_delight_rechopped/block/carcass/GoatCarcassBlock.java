@@ -330,4 +330,9 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
         renderer.addRenderLayer(new GoatFurRoasterRenderLayer(renderer));
     }
 
+    @Override
+    public float getHeight(BlockState state) {
+        return state.getValue(HOOKED) ? 34f : 9f;
+    }
+
 }

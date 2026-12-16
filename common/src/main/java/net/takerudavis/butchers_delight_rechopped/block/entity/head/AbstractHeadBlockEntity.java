@@ -69,6 +69,8 @@ public abstract class AbstractHeadBlockEntity extends SkullBlockEntity implement
 
     public float getWallOffset() { return 0f; }
 
+    public float getHeight() { return 8f; }
+
     public List<String> getToggleableBones() { return List.of(); }
 
     public List<String> getHiddenBones() { return new ArrayList<>(); }
