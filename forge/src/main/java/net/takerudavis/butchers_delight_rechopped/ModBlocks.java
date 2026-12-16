@@ -17,7 +17,8 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.*;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.*;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -90,7 +91,7 @@ public class ModBlocks {
             RegistryObject<T> carcassBlock,
             EntityType<? extends LivingEntity> entityType
     ) {
-        CarcassRegistry.register(carcassBlock, entityType);
+        CarcassDictionary.register(carcassBlock, entityType);
         return carcassBlock;
     }
 
@@ -223,7 +224,7 @@ public class ModBlocks {
             ButchersConstants.CARCASS_BLOCK_ENTITY_ID,
             () -> BlockEntityType.Builder.of(
                     CarcassBlockEntity::new,
-                    CarcassRegistry.getAll().stream().toArray(AbstractCarcassBlock[]::new)
+                    CarcassDictionary.getAll().stream().toArray(AbstractCarcassBlock[]::new)
             ).build(null)
     );
 

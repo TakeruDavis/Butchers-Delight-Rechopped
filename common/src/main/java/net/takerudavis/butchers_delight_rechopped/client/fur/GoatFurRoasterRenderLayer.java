@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoRenderer;

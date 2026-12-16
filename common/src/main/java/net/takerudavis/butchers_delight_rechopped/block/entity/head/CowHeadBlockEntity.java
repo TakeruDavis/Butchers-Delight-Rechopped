@@ -1,6 +1,6 @@
 package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
 import net.minecraft.world.entity.EntityType;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.minecraft.nbt.Tag;
@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.CowCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -55,13 +56,13 @@ public class CowHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public String getHeadId() {
-        return "cow";
+        return ButchersConstants.COW_GEO_ID;
     }
 
     @Override
     public ResourceLocation getTexture() {
         CompoundTag data = new CompoundTag(); data.putString(AbstractCarcassBlock.VARIANT_KEY, variant);
-        AbstractCarcassBlock carcassBlock = CarcassRegistry.getForEntity(EntityType.COW);
+        AbstractCarcassBlock carcassBlock = CarcassDictionary.getForEntity(EntityType.COW);
         if  (carcassBlock == null) return new ResourceLocation("minecraft", "textures/entity/cow/cow.png");
 
         return carcassBlock.getOriginalSkin(data);

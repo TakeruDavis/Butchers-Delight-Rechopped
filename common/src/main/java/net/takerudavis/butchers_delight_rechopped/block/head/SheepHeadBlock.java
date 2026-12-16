@@ -16,7 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.SheepHeadBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.ItemTooltipProvider;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
@@ -49,20 +50,17 @@ public class SheepHeadBlock extends AbstractHeadBlock implements ItemTooltipProv
     }
 
     @Override
-    public void appendItemTooltip(ItemStack stack, List<Component> tooltip) {
-        CompoundTag bet = stack.getTagElement("BlockEntityTag");
-        String colorId = bet != null && bet.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
+    public void appendWoolTooltip(@NotNull CompoundTag bet, List<Component> tooltip) {
+        String colorId = bet.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
                 ? bet.getString(SheepCarcassBlock.WOOL_COLOR_KEY)
                 : "minecraft:" + DyeColor.WHITE.getSerializedName();
 
-        boolean rainbow = bet != null && bet.contains(SheepCarcassBlock.RAINBOW_MODE) &&
-                bet.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
-        tooltip.add(SheepCarcassBlockItem.woolLine(colorId, rainbow));
+        tooltip.add(SheepCarcassBlockItem.woolLine(colorId));
     }
 
     @Override
     public void appendVariantTooltip(@NotNull CompoundTag bet, List<Component> tooltip) {
-        CarcassBlockItem.variantTooltip("sheep", bet, tooltip);
+        CarcassBlockItem.variantTooltip(ButchersConstants.SHEEP_GEO_ID, bet, tooltip);
     }
 
     protected static void syncLight(Level level, BlockPos pos, BlockState state) {

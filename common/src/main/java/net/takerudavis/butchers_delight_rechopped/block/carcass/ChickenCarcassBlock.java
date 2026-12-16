@@ -11,7 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
-import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", "temperate");
 
     public ChickenCarcassBlock(Properties properties) {
-        super("chicken", properties);
+        super(ButchersConstants.CHICKEN_GEO_ID, properties);
     }
 
     @Override

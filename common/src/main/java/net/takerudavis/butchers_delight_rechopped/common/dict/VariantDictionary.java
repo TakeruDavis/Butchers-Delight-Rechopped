@@ -1,4 +1,4 @@
-package net.takerudavis.butchers_delight_rechopped.common;
+package net.takerudavis.butchers_delight_rechopped.common.dict;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -6,7 +6,7 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -18,8 +18,8 @@ public class VariantDictionary {
     private static final Set<String> VARIANT_CARCASSES = new HashSet<>();
 
     static {
-        registerVariants("llama", "rabbit");
-//        registerVariants("pig", "cow", "chicken"); //uncomment in 1.21.5+
+        registerVariants(ButchersConstants.LLAMA_GEO_ID, ButchersConstants.RABBIT_GEO_ID);
+//        registerVariants(ButchersConstants.PIG_GEO_ID, ButchersConstants.COW_GEO_ID, ButchersConstants.CHICKEN_GEO_ID); //uncomment in 1.21.5+
     }
 
     private static final List<Function<LivingEntity, ResourceLocation>> VARIANT_EXTRACTORS = new ArrayList<>();
@@ -77,7 +77,7 @@ public class VariantDictionary {
             }
         }
 
-        AbstractCarcassBlock carcassBlock = CarcassRegistry.getForEntity(entity.getType());
+        AbstractCarcassBlock carcassBlock = CarcassDictionary.getForEntity(entity.getType());
         if (carcassBlock == null) return;
 
         ListTag addonData = new ListTag();

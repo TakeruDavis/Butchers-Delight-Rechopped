@@ -15,6 +15,8 @@ import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.*;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ModelAddon;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
 import org.jetbrains.annotations.Nullable;
 

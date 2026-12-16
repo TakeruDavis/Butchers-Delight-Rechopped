@@ -1,7 +1,7 @@
 package net.takerudavis.butchers_delight_rechopped.block.carcass;
 
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.InteractionResult;
@@ -26,7 +26,7 @@ import net.takerudavis.butchers_delight_rechopped.block.MeatState;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
-import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.fur.LlamaFurItemRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.client.fur.LlamaFurRenderLayer;
@@ -53,7 +53,7 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     public static ResourceLocation SHEARED_OVERRIDE = null;
 
     public LlamaCarcassBlock(Properties properties) {
-        super("llama", properties);
+        super(ButchersConstants.LLAMA_GEO_ID, properties);
     }
 
     @Override

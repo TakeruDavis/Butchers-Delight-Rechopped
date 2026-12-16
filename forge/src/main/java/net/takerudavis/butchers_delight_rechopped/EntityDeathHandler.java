@@ -9,7 +9,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 
@@ -20,9 +20,9 @@ public class EntityDeathHandler {
     public static void onLivingDrops(LivingDropsEvent event) {
         LivingEntity entity = event.getEntity();
 
-        if (!CarcassRegistry.becomesCarcass(entity, event.getSource())) return;
+        if (!CarcassDictionary.becomesCarcass(entity, event.getSource())) return;
 
-        AbstractCarcassBlock abstractCarcassBlock = CarcassRegistry.getForEntity(entity.getType());
+        AbstractCarcassBlock abstractCarcassBlock = CarcassDictionary.getForEntity(entity.getType());
 
         if (abstractCarcassBlock == null) return;
 

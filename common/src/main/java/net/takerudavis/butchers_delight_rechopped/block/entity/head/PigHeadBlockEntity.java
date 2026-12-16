@@ -1,8 +1,9 @@
 package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 
 import net.takerudavis.butchers_delight_rechopped.block.carcass.PigCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
@@ -43,13 +44,13 @@ public class PigHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public String getHeadId() {
-        return "pig";
+        return ButchersConstants.PIG_GEO_ID;
     }
 
     @Override
     public ResourceLocation getTexture() {
         CompoundTag data = new CompoundTag(); data.putString(AbstractCarcassBlock.VARIANT_KEY, variant);
-        AbstractCarcassBlock carcassBlock = CarcassRegistry.getForEntity(EntityType.PIG);
+        AbstractCarcassBlock carcassBlock = CarcassDictionary.getForEntity(EntityType.PIG);
         if  (carcassBlock == null) return new ResourceLocation("minecraft", "textures/entity/pig/pig.png");
 
         return carcassBlock.getOriginalSkin(data);

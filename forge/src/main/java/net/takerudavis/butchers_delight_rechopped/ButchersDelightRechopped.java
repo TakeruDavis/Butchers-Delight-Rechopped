@@ -1,6 +1,10 @@
 package net.takerudavis.butchers_delight_rechopped;
 
+import net.takerudavis.butchers_delight_rechopped.client.effect.DinnerboneEffectRenderer;
+import net.takerudavis.butchers_delight_rechopped.client.effect.JebEffectRenderer;
+import net.takerudavis.butchers_delight_rechopped.client.effect.NameEffectRenderer;
 import net.takerudavis.butchers_delight_rechopped.common.KeepDataSmeltingRecipe;
+import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
 import net.takerudavis.butchers_delight_rechopped.compat.ColourfulGoatsCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
@@ -30,7 +34,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.*;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.*;
@@ -43,7 +47,6 @@ import net.takerudavis.butchers_delight_rechopped.common.compat.MoreMobVariantsC
 import net.takerudavis.butchers_delight_rechopped.compat.ColourfulLlamasCompat;
 import net.takerudavis.butchers_delight_rechopped.compat.CreateCompat;
 import net.takerudavis.butchers_delight_rechopped.compat.DyenamicsCompat;
-import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
 
@@ -144,7 +147,7 @@ public class ButchersDelightRechopped {
             event.accept(ModBlocks.HOOK);
             event.accept(ModBlocks.ROASTER);
             event.accept(ModBlocks.TANNING_RACK);
-            CarcassRegistry.getAll().forEach(b-> event.accept(b.getCreativeStack()));
+            CarcassDictionary.getAll().forEach(b-> event.accept(b.getCreativeStack()));
             event.accept(ModItems.SHEEP_HEAD);
             event.accept(ModItems.SHEEP_SKULL);
             event.accept(ModItems.COW_HEAD);
@@ -176,6 +179,10 @@ public class ButchersDelightRechopped {
         public static void onClientSetup(FMLClientSetupEvent event) {
             TanningRackBlockEntityRenderer.MODEL_LOOKUP = id -> Minecraft.getInstance().getModelManager().getModel(id);
             AbstractCarcassBlock.TEXTURE_EXISTS = rl -> resourceCache.computeIfAbsent(rl, r -> Minecraft.getInstance().getResourceManager().getResource(r).isPresent());
+            event.enqueueWork(() -> {
+                NameEffectRenderer.register(NameEffectDictionary.JEB, new JebEffectRenderer());
+                NameEffectRenderer.register(NameEffectDictionary.DINNERBONE, new DinnerboneEffectRenderer());
+            });
         }
 
         @SubscribeEvent
@@ -221,7 +228,7 @@ public class ButchersDelightRechopped {
                     (stack, tintIndex) -> {
                         if (tintIndex != 0 || !(stack.getItem() instanceof AbstractFurItem<?> fur)) return -1;
 
-                        float[] rgb = fur.isRainbow(stack) ? SheepCarcassBlockItem.rainbowNow() :  fur.getRackTint(stack);
+                        float[] rgb = NameEffectRenderer.get(fur.getNameEffect(stack)).tintIcon(fur.getRackTint(stack));
                         return Mth.color(rgb[0], rgb[1], rgb[2]);
                     },
                     ModItems.SHEEP_FUR.get(), ModItems.LLAMA_FUR.get(), ModItems.GOAT_FUR.get()

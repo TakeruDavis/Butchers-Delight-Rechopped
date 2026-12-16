@@ -1,6 +1,6 @@
 package net.takerudavis.butchers_delight_rechopped.block.entity.head;
 
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.core.BlockPos;
@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -22,8 +23,6 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
     private String variant = SheepCarcassBlock.DEFAULT_VARIANT.toString();
 
     private String woolColor = "minecraft:" + DyeColor.WHITE.getSerializedName();
-
-    private boolean rainbow = false;
 
     public SheepHeadBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(blockPos, blockState);
@@ -39,7 +38,6 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
         super.saveAdditional(compoundTag);
         compoundTag.putString(AbstractCarcassBlock.VARIANT_KEY, variant);
         compoundTag.putString(SheepCarcassBlock.WOOL_COLOR_KEY, woolColor);
-        compoundTag.putBoolean(SheepCarcassBlock.RAINBOW_MODE,  rainbow);
     }
 
     @Override
@@ -53,20 +51,17 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
         woolColor = compoundTag.contains(SheepCarcassBlock.WOOL_COLOR_KEY)
                 ? compoundTag.getString(SheepCarcassBlock.WOOL_COLOR_KEY)
                 : "minecraft:" + DyeColor.WHITE.getSerializedName();
-
-        rainbow = compoundTag.contains(SheepCarcassBlock.RAINBOW_MODE)
-                && compoundTag.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
     }
 
     @Override
     public String getHeadId() {
-        return "sheep";
+        return ButchersConstants.SHEEP_GEO_ID;
     }
 
     @Override
     public ResourceLocation getTexture() {
         CompoundTag data = new CompoundTag(); data.putString(AbstractCarcassBlock.VARIANT_KEY, variant);
-        AbstractCarcassBlock carcassBlock = CarcassRegistry.getForEntity(EntityType.SHEEP);
+        AbstractCarcassBlock carcassBlock = CarcassDictionary.getForEntity(EntityType.SHEEP);
         if  (carcassBlock == null) return new ResourceLocation("minecraft", "textures/entity/sheep/sheep.png");
 
         return carcassBlock.getOriginalSkin(data);
@@ -95,10 +90,6 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
         return woolColor;
     }
 
-    public boolean isRainbow() {
-        return rainbow;
-    }
-
     @Override
     public List<String> getToggleableBones() {
         return List.of(Bones.wool(Bones.head()));
@@ -108,4 +99,5 @@ public class SheepHeadBlockEntity extends AbstractHeadBlockEntity {
     public List<String> getHiddenBones() {
         return getToggleableBones();
     }
+
 }

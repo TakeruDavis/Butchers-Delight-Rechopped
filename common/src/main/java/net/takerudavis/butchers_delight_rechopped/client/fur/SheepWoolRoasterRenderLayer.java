@@ -7,7 +7,8 @@ import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.client.effect.NameEffectRenderer;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoRenderer;
@@ -30,8 +31,8 @@ public class SheepWoolRoasterRenderLayer extends AbstractSheepWoolRenderLayer<Ro
         boolean beheaded = "true".equals(bst.getString(AbstractCarcassBlock.BEHEADED.getName()));
         CompoundTag carcassData = CarcassBlockItem.getCarcassData(carcassStack);
         String colorId = carcassData.getString(SheepCarcassBlock.WOOL_COLOR_KEY);
-        boolean rainbow = carcassData.getBoolean(SheepCarcassBlock.RAINBOW_MODE);
+        NameEffectRenderer effect = NameEffectRenderer.get(carcassData.getString(AbstractCarcassBlock.NAME_EFFECT_KEY));
         int offset = animatable.getBlockPos().hashCode();
-        return new SheepWoolContext(beheaded, ColorDictionary.getColorEntry(colorId), SheepCarcassBlock.getWoolTexture(carcassData), rainbow, offset);
+        return new SheepWoolContext(beheaded, ColorDictionary.getColorEntry(colorId), SheepCarcassBlock.getWoolTexture(carcassData), effect, offset);
     }
 }

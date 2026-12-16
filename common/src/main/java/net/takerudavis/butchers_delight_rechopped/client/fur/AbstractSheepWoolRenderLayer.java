@@ -2,15 +2,14 @@ package net.takerudavis.butchers_delight_rechopped.client.fur;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.Level;
+import net.takerudavis.butchers_delight_rechopped.client.effect.LayerDraw;
+import net.takerudavis.butchers_delight_rechopped.client.effect.NameEffectRenderer;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
-import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
@@ -30,7 +29,13 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
         super(renderer);
     }
 
-    public record SheepWoolContext(boolean beheaded, ColorDictionary.Entry colorEntry, ResourceLocation woolTexture, boolean rainbow, int offset) {}
+    public record SheepWoolContext(
+            boolean beheaded,
+            ColorDictionary.Entry colorEntry,
+            ResourceLocation woolTexture,
+            NameEffectRenderer effect,
+            int offset
+    ) {}
 
     @Nullable
     protected abstract SheepWoolContext getContext(T animatable);
@@ -55,20 +60,17 @@ public abstract class AbstractSheepWoolRenderLayer<T extends GeoAnimatable> exte
             model.getBone(name).ifPresent(bone -> bone.setHidden(hide));
         }
 
-        float[] rgb = ctx.colorEntry().rgb();
-        if (ctx.rainbow()) {
-            Level level = Minecraft.getInstance().level;
-            long time = level != null ? level.getGameTime() : 0;
-            rgb = SheepCarcassBlockItem.rainbowTick((int) time, partialTick, ctx.offset());
-        }
-        RenderType furRenderType = RenderType.entityCutoutNoCull(ctx.woolTexture());
         int woolLight = LightTexture.pack(
                 Math.max(LightTexture.block(packedLight), ctx.colorEntry().luminosity()),
-                LightTexture.sky(packedLight)
-        );
-        getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, furRenderType,
-                bufferSource.getBuffer(furRenderType), partialTick, woolLight, packedOverlay,
-                rgb[0], rgb[1], rgb[2], 1.0f);
+                LightTexture.sky(packedLight));
+
+        LayerDraw<T> draw = new LayerDraw<>(getRenderer(), bakedModel, animatable, poseStack, bufferSource, partialTick, packedOverlay);
+
+        draw.setTexture(ctx.woolTexture())
+                .setTint(ctx.colorEntry.rgb())
+                .setLight(woolLight)
+                .setPhase(ctx.offset)
+                .render(ctx.effect());
 
         for (String name : PARENT_BONES) {
             model.getBone(name).ifPresent(bone -> bone.setHidden(false));

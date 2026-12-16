@@ -29,8 +29,9 @@ import net.takerudavis.butchers_delight_rechopped.block.MeatState;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
+import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
@@ -159,6 +160,7 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
                                     .create(AbstractCarcassBlock.CARCASS_PROCESSING);
                             table.getRandomItems(params).forEach(drop -> Block.popResource(level, pos, drop));
                         }
+                        NameEffectDictionary.applyTransition(CarcassBlockItem.getCarcassData(be.carcass), NameEffectDictionary.Transition.CARCASS_SHEAR);
 
                         be.setChanged();
                         level.sendBlockUpdated(pos, state, state, 3);
@@ -177,6 +179,7 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
         if (be.cookingProgress >= effectiveCookTime) {
             be.cookingProgress = 0;
             blockStateTag.putString(AbstractCarcassBlock.MEAT.getName(), MeatState.COOKED.getSerializedName());
+            NameEffectDictionary.applyTransition(CarcassBlockItem.getCarcassData(be.carcass), NameEffectDictionary.Transition.CARCASS_COOKED);
             level.playSound(null, pos, CommonSounds.ROASTER_SIZZLE, SoundSource.BLOCKS, 1.0f, 1.5f);
             be.setChanged();
             level.sendBlockUpdated(pos, state, state, 3);

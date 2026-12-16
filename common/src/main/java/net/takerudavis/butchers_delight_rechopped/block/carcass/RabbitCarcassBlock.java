@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
-import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -27,7 +27,7 @@ public class RabbitCarcassBlock extends AbstractCarcassBlock {
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", Rabbit.Variant.BROWN.getSerializedName());
 
     public RabbitCarcassBlock(Properties properties) {
-        super("rabbit", properties);
+        super(ButchersConstants.RABBIT_GEO_ID, properties);
     }
 
     @Override

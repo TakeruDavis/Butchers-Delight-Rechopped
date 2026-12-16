@@ -22,7 +22,7 @@ public class SheepSkullBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public String getHeadId() {
-        return "sheep_skull";
+        return ButchersConstants.SHEEP_SKULL_ID;
     }
 
     @Override

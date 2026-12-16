@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -58,7 +59,7 @@ public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public String getHeadId() {
-        return "goat";
+        return ButchersConstants.GOAT_GEO_ID;
     }
 
     @Override

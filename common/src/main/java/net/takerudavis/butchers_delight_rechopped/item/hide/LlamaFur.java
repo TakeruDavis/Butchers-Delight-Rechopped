@@ -66,14 +66,13 @@ final public class LlamaFur extends AbstractFurItem<LlamaHide> {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, level, tooltip, flag);
-
         String colorId = null;
         CompoundTag tag = stack.getTag();
         if (tag != null && tag.contains(LlamaCarcassBlock.WOOL_COLOR_KEY))
             colorId = tag.getString(LlamaCarcassBlock.WOOL_COLOR_KEY);
 
         tooltip.add(LlamaCarcassBlockItem.variantLine(variant(stack), colorId));
+        super.appendHoverText(stack, level, tooltip, flag);
     }
 
 }

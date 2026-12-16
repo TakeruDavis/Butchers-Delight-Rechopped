@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.level.block.Block;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.RabbitCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class RabbitCarcassBlockItem extends CarcassBlockItem {
         ResourceLocation id = ResourceLocation.tryParse(variant);
         if (id == null) id = new ResourceLocation("minecraft", Rabbit.Variant.BROWN.getSerializedName());
         tooltip.add(Component.translatable("tooltip.butchers_delight_rechopped.variant",
-                variantName("rabbit", id)
+                variantName(ButchersConstants.RABBIT_GEO_ID, id)
                         .withStyle(style -> style.withColor(TextColor.fromRgb(
                                 RabbitCarcassBlock.variantToColor(variant).getTextColor()))
                         )

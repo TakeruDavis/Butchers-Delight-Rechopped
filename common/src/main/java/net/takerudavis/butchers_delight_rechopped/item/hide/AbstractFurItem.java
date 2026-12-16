@@ -1,6 +1,6 @@
 package net.takerudavis.butchers_delight_rechopped.item.hide;
 
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.minecraft.world.item.DyeColor;
@@ -54,10 +54,6 @@ abstract public class AbstractFurItem<T extends AbstractHideItem> extends Abstra
 
     public int getRackLuminosity(ItemStack stack) {
         return ColorDictionary.getColorEntry(woolColor(stack)).luminosity();
-    }
-
-    public boolean isRainbow(ItemStack stack) {
-        return false;
     }
 
 }

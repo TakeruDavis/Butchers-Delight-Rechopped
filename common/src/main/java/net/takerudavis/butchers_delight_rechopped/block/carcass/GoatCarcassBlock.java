@@ -9,7 +9,7 @@ import net.takerudavis.butchers_delight_rechopped.client.fur.GoatFurRoasterRende
 import net.takerudavis.butchers_delight_rechopped.client.fur.GoatFurRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.client.fur.GoatFurItemRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -30,7 +30,7 @@ import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
-import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,7 +57,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     }
 
     public GoatCarcassBlock(Properties properties) {
-        super("goat", properties);
+        super(ButchersConstants.GOAT_GEO_ID, properties);
     }
 
     @Override
@@ -308,7 +308,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
         }
 
         if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
-            InteractionResult result = tryDehorn("goat", level, pos, state, player, hand, be, be.getCarcassData());
+            InteractionResult result = tryDehorn(getGeoId(), level, pos, state, player, hand, be, be.getCarcassData());
             if (result != InteractionResult.PASS) return result;
         }
 

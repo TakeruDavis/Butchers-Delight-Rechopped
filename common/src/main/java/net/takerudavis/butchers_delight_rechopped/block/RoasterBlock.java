@@ -25,8 +25,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
+import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
 import org.jetbrains.annotations.Nullable;
@@ -93,10 +94,8 @@ public class RoasterBlock extends BaseEntityBlock {
                 if (acb.isBeheadable() && !beheaded) {
                     level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                     bst.putString(AbstractCarcassBlock.BEHEADED.getName(), "true");
-                    for (ItemStack drop : acb.getHeadDrops(carcassData)) {
+                    for (ItemStack drop : acb.takeHead(carcassData))
                         Block.popResource(level, pos, drop);
-                    }
-                    acb.onBeheaded(carcassData);
                     held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                     be.setChanged();
                     level.sendBlockUpdated(pos, state, state, 3);
@@ -125,6 +124,7 @@ public class RoasterBlock extends BaseEntityBlock {
                     Block.popResource(level, pos, drop);
                 }
                 AbstractCarcassBlock.evaluateLootTable(acb.getShearLootTable(), level, pos, player, null, null);
+                NameEffectDictionary.applyTransition(carcassData, NameEffectDictionary.Transition.CARCASS_SHEAR);
                 bst.putString(AbstractCarcassBlock.STAGE.getName(), acb.getShearStage().getSerializedName());
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 level.playSound(null, pos, CommonSounds.CARCASS_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);

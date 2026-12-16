@@ -15,10 +15,9 @@ public class GoatCarcassBlockItem extends CarcassBlockItem {
 
     @Override
     protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
+        if (carcassData.contains(AbstractCarcassBlock.WOOL_COLOR_KEY))
+            tooltip.add(SheepCarcassBlockItem.woolLine(carcassData.getString(AbstractCarcassBlock.WOOL_COLOR_KEY)));
         super.appendPriorityTooltip(carcassData, tooltip);
-        if (carcassData.contains(AbstractCarcassBlock.WOOL_COLOR_KEY)) {
-            tooltip.add(SheepCarcassBlockItem.woolLine(carcassData.getString(AbstractCarcassBlock.WOOL_COLOR_KEY), false));
-        }
     }
 
     @Override

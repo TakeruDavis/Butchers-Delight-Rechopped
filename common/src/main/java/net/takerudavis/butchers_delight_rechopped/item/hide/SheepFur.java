@@ -1,12 +1,10 @@
 package net.takerudavis.butchers_delight_rechopped.item.hide;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.SheepCarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
@@ -26,15 +24,9 @@ final public class SheepFur extends AbstractFurItem<SheepHide> {
     }
 
     @Override
-    public boolean isRainbow(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        return (tag != null && tag.getBoolean(SheepCarcassBlock.RAINBOW_MODE));
-    }
-
-    @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(SheepCarcassBlockItem.woolLine(woolColor(stack)));
         super.appendHoverText(stack, level, tooltip, flag);
-        tooltip.add(SheepCarcassBlockItem.woolLine(woolColor(stack), isRainbow(stack)));
     }
 
 }

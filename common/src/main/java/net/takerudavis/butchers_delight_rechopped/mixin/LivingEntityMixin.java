@@ -2,7 +2,7 @@ package net.takerudavis.butchers_delight_rechopped.mixin;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,7 +17,7 @@ public abstract class LivingEntityMixin {
     @Redirect(method = "dropAllDeathLoot", at = @At(value = "INVOKE", target =
             "Lnet/minecraft/world/entity/LivingEntity;dropFromLootTable(Lnet/minecraft/world/damagesource/DamageSource;Z)V"))
     private void butchers$skipLootForCarcass(LivingEntity self, DamageSource damageSource, boolean bl) {
-        if (CarcassRegistry.becomesCarcass(self, damageSource)) return;
+        if (CarcassDictionary.becomesCarcass(self, damageSource)) return;
         this.dropFromLootTable(damageSource, bl);
     }
 }

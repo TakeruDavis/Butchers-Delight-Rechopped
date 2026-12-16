@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 import net.takerudavis.butchers_delight_rechopped.client.addon.ItemAddonRenderLayer;
@@ -16,7 +16,7 @@ public class CarcassItemRenderer extends GeoItemRenderer<CarcassBlockItem> {
         super(new CarcassItemGeoModel());
         addRenderLayer(new CarcassOverlayLayer<>(this));
         addRenderLayer(new ItemAddonRenderLayer(this));
-        CarcassRegistry.getAll().forEach(block -> block.attachItemRenderLayers(this));
+        CarcassDictionary.getAll().forEach(block -> block.attachItemRenderLayers(this));
     }
 
     @Override

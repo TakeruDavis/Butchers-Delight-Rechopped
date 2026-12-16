@@ -47,7 +47,7 @@ public class CowSkullBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public String getHeadId() {
-        return "cow_skull";
+        return ButchersConstants.COW_SKULL_ID;
     }
 
     @Override

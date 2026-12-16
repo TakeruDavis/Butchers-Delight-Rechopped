@@ -1,4 +1,4 @@
-package net.takerudavis.butchers_delight_rechopped.common;
+package net.takerudavis.butchers_delight_rechopped.common.dict;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;

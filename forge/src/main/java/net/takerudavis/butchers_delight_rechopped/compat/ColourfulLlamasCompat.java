@@ -8,11 +8,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 import net.takerudavis.butchers_delight_rechopped.ModBlocks;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
 import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.LlamaCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
-import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 import org.jetbrains.annotations.Nullable;
 
 public class ColourfulLlamasCompat {
@@ -28,7 +28,7 @@ public class ColourfulLlamasCompat {
 
         TYPE = (EntityType<? extends LivingEntity>) BuiltInRegistries.ENTITY_TYPE.get(id);
 
-        CarcassRegistry.register(ModBlocks.LLAMA_CARCASS, TYPE);
+        CarcassDictionary.register(ModBlocks.LLAMA_CARCASS, TYPE);
 
         VariantDictionary.registerDataExtractor(ColourfulLlamasCompat::extractData);
     }

@@ -90,6 +90,10 @@
   "tooltip.butchers_delight_rechopped.variant.llama.minecraft.gray": "Gray",
   "tooltip.butchers_delight_rechopped.variant.llama.butchers_delight_rechopped.dyed": "Dyed",
 
+  "tooltip.butchers_delight_rechopped.name_effect": "Name effect: %s",
+  "tooltip.butchers_delight_rechopped.name_effect.minecraft.jeb": "Rainbow",
+  "tooltip.butchers_delight_rechopped.name_effect.minecraft.dinnerbone": "uʍoᗡ ǝpᴉsd∩",
+
   "tooltip.butchers_delight_rechopped.sheep_carcass.limb.leg_hind_right": "Right Hind Leg",
   "tooltip.butchers_delight_rechopped.sheep_carcass.limb.leg_hind_left": "Left Hind Leg",
   "tooltip.butchers_delight_rechopped.sheep_carcass.limb.leg_front_right": "Right Front Leg",

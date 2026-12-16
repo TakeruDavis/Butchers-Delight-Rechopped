@@ -13,6 +13,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -60,6 +61,11 @@ public class KeepDataSmeltingRecipe extends SmeltingRecipe {
                 result.getOrCreateTagElement("BlockEntityTag").put(key, input.get(key).copy());
             }
         }
+
+        if (input.contains(AbstractCarcassBlock.NAME_EFFECT_KEY)
+                && NameEffectDictionary.survives(input, NameEffectDictionary.Transition.SKULL))
+            result.getOrCreateTagElement("BlockEntityTag")
+                    .putString(AbstractCarcassBlock.NAME_EFFECT_KEY, input.getString(AbstractCarcassBlock.NAME_EFFECT_KEY));
 
         return result;
     }

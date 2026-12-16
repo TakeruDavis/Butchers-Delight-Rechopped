@@ -23,9 +23,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.takerudavis.butchers_delight_rechopped.block.entity.TanningRackBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.common.ModTags;
+import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
 import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
@@ -118,7 +119,9 @@ public class TanningRackBlock extends Block implements EntityBlock {
                 }
                 AbstractCarcassBlock.evaluateLootTable(lootTable(hide, "shear"), level, pos, player, held, state);
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-                be.setHide(new ItemStack(fur.getHide()));
+                ItemStack bare = new ItemStack(fur.getHide());
+                NameEffectDictionary.transfer(hide.getTag(), bare, NameEffectDictionary.Transition.HIDE);
+                be.setHide(bare);
                 level.playSound(null, pos, CommonSounds.TANNING_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
                 level.sendBlockUpdated(pos, state, state, 3);
                 return InteractionResult.SUCCESS;

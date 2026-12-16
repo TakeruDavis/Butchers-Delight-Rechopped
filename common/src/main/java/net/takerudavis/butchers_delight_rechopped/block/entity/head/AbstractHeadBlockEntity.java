@@ -27,6 +27,8 @@ public abstract class AbstractHeadBlockEntity extends SkullBlockEntity implement
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
+    private String nameEffect = "";
+
     protected ListTag addons = new ListTag();
 
     protected AbstractHeadBlockEntity(BlockPos pos, BlockState state) {
@@ -41,12 +43,16 @@ public abstract class AbstractHeadBlockEntity extends SkullBlockEntity implement
     protected void saveAdditional(CompoundTag compoundTag) {
         super.saveAdditional(compoundTag);
         if (!addons.isEmpty()) compoundTag.put(AbstractCarcassBlock.ADDONS_KEY, addons);
+        if (!nameEffect.isEmpty()) compoundTag.putString(AbstractCarcassBlock.NAME_EFFECT_KEY, nameEffect);
     }
 
     @Override
     public void load(CompoundTag compoundTag) {
         super.load(compoundTag);
         addons = compoundTag.getList(AbstractCarcassBlock.ADDONS_KEY, Tag.TAG_COMPOUND).copy();
+        nameEffect = compoundTag.contains(AbstractCarcassBlock.NAME_EFFECT_KEY)
+                ? compoundTag.getString(AbstractCarcassBlock.NAME_EFFECT_KEY)
+                : "";
     }
 
     @Override
@@ -85,6 +91,10 @@ public abstract class AbstractHeadBlockEntity extends SkullBlockEntity implement
 
     public ListTag getAddons() {
         return addons;
+    }
+
+    public String getNameEffect() {
+        return nameEffect;
     }
 
     public InteractionResult tryAddons(Player player, InteractionHand hand) {

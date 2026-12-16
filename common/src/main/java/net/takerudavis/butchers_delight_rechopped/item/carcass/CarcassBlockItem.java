@@ -12,7 +12,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -45,8 +46,9 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
     private static final Set<String> HANDLED_TOOLTIP_KEYS = Set.of(
             AbstractCarcassBlock.LIMBS_REMOVED_KEY,
             AbstractCarcassBlock.HORNS_KEY,
+            AbstractCarcassBlock.VARIANT_KEY,
             AbstractCarcassBlock.ADDONS_KEY,
-            AbstractCarcassBlock.VARIANT_KEY
+            AbstractCarcassBlock.NAME_EFFECT_KEY
     );
 
     @Override
@@ -108,6 +110,7 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
                     carcassData.getList(AbstractCarcassBlock.ADDONS_KEY, Tag.TAG_COMPOUND), tooltip
             );
         }
+        nameEffectTooltip(carcassData, tooltip);
 
         if (bst.contains(AbstractCarcassBlock.STAGE.getName())) {
             String baseKey = "tooltip.butchers_delight_rechopped.stage."
@@ -132,7 +135,7 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
     }
 
     protected void appendPriorityTooltip(CompoundTag carcassData, List<Component> tooltip) {
-        if (!(getBlock() instanceof AbstractCarcassBlock acb)) return;
+        if (!(getBlock() instanceof AbstractCarcassBlock)) return;
         appendVariantTooltip(carcassData, tooltip);
         if (carcassData.contains(AbstractCarcassBlock.HORNS_KEY)) tooltip.add(hornTooltip(carcassData));
     }
@@ -154,6 +157,11 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
                         "tooltip.butchers_delight_rechopped.variant", variantName(animal, id)
                 ).withStyle(ChatFormatting.GRAY)
         );
+    }
+
+    public static void nameEffectTooltip(CompoundTag data, List<Component> tooltip) {
+        NameEffectDictionary.NameEffect effect = NameEffectDictionary.fromData(data);
+        if (effect != null) effect.tooltip().accept(tooltip);
     }
 
     protected void appendCarcassDataTooltip(CompoundTag carcassData, List<Component> tooltip) {

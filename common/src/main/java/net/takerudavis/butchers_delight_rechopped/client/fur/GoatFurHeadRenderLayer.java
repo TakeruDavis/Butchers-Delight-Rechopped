@@ -4,7 +4,7 @@ import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.GoatHeadBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoRenderer;
 

@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,8 +26,8 @@ import net.takerudavis.butchers_delight_rechopped.client.fur.SheepWoolRenderLaye
 import net.takerudavis.butchers_delight_rechopped.client.fur.SheepWoolRoasterRenderLayer;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
-import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
@@ -43,12 +42,11 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", "base");
 
-    public static final String RAINBOW_MODE = "Jeb";
     public static final List<String> WOOL_BONES =
             List.of(Bones.wool(Bones.body()), Bones.wool(Bones.head()), Bones.wool(Bones.leg(FRONT_LEFT)), Bones.wool(Bones.leg(FRONT_RIGHT)), Bones.wool(Bones.leg(HIND_LEFT)), Bones.wool(Bones.leg(HIND_RIGHT)));
 
     public SheepCarcassBlock(Properties properties) {
-        super("sheep", properties);
+        super(ButchersConstants.SHEEP_GEO_ID, properties);
     }
 
     @Override
@@ -80,8 +78,6 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
             if (sheep.isBaby()) return null;
             CompoundTag data = new CompoundTag();
             data.putString(WOOL_COLOR_KEY, ColorDictionary.fromEntity(sheep));
-            Component customName = sheep.getCustomName();
-            data.putBoolean(RAINBOW_MODE, customName != null && customName.getString().equals("jeb_"));
             ResourceLocation id = VariantDictionary.fromEntity(entity);
             if (id == null) id = DEFAULT_VARIANT;
             data.putString(VARIANT_KEY, id.toString());
@@ -144,11 +140,6 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         if (carcassData.contains(WOOL_COLOR_KEY)) {
             stack.getOrCreateTagElement("BlockEntityTag")
                     .putString(WOOL_COLOR_KEY, carcassData.getString(WOOL_COLOR_KEY));
-        }
-
-        if (carcassData.contains(RAINBOW_MODE)) {
-            stack.getOrCreateTagElement("BlockEntityTag")
-                    .putBoolean(RAINBOW_MODE, carcassData.getBoolean(RAINBOW_MODE));
         }
 
         return List.of(stack);
@@ -253,7 +244,6 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public void onSkinned(CompoundTag carcassData) {
         carcassData.remove(WOOL_COLOR_KEY);
-        carcassData.remove(RAINBOW_MODE);
     }
 
     @Override

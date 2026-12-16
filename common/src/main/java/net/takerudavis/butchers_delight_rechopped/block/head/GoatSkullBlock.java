@@ -3,13 +3,14 @@ package net.takerudavis.butchers_delight_rechopped.block.head;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
+import org.jetbrains.annotations.NotNull;
+import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.carcass.GoatCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.head.GoatSkullBlockEntity;
-import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -29,9 +30,8 @@ public class GoatSkullBlock extends AbstractHeadBlock {
     }
 
     @Override
-    public void appendItemTooltip(ItemStack stack, List<Component> tooltip) {
-        CompoundTag bet = stack.getTagElement("BlockEntityTag");
-        if (bet == null || !bet.contains(AbstractCarcassBlock.HORNS_KEY)) {
+    public void appendHornTooltip(@NotNull CompoundTag bet, List<Component> tooltip) {
+        if (!bet.contains(AbstractCarcassBlock.HORNS_KEY)) {
             bet = new CompoundTag();
             AbstractCarcassBlock.setHorns(bet, GoatCarcassBlock.HORN_BONES);
         }
@@ -40,7 +40,7 @@ public class GoatSkullBlock extends AbstractHeadBlock {
 
     protected static InteractionResult dehorn(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand) {
         if (!(level.getBlockEntity(blockPos) instanceof GoatSkullBlockEntity be)) return InteractionResult.PASS;
-        return AbstractCarcassBlock.tryDehorn("goat", level, blockPos, blockState,
+        return AbstractCarcassBlock.tryDehorn(ButchersConstants.GOAT_GEO_ID, level, blockPos, blockState,
                 player, interactionHand, be, be.getHornData());
     }
 

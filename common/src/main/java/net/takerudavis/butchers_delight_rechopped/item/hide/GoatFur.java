@@ -25,8 +25,8 @@ final public class GoatFur extends AbstractFurItem<GoatHide> {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(SheepCarcassBlockItem.woolLine(woolColor(stack)));
         super.appendHoverText(stack, level, tooltip, flag);
-        tooltip.add(SheepCarcassBlockItem.woolLine(woolColor(stack), false));
     }
 
 }

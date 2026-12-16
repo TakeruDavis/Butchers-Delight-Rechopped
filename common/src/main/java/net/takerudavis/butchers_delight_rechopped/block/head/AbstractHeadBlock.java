@@ -16,6 +16,7 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHead
 import net.takerudavis.butchers_delight_rechopped.item.ItemTooltipProvider;
 import org.jetbrains.annotations.NotNull;
 
+
 abstract public class AbstractHeadBlock extends SkullBlock implements ItemTooltipProvider {
 
     protected AbstractHeadBlock(Properties properties) {

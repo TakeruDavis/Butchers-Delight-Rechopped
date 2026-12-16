@@ -20,6 +20,11 @@
                 },
                 {
                   "op": "replace",
+                  "source": "NameEffect",
+                  "target": "BlockEntityTag.NameEffect"
+                },
+                {
+                  "op": "replace",
                   "source": "Addons",
                   "target": "BlockEntityTag.Addons"
                 }

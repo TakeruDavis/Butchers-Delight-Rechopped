@@ -25,8 +25,8 @@
                 },
                 {
                   "op": "replace",
-                  "source": "Jeb",
-                  "target": "BlockEntityTag.Jeb"
+                  "source": "NameEffect",
+                  "target": "BlockEntityTag.NameEffect"
                 },
                 {
                   "op": "replace",

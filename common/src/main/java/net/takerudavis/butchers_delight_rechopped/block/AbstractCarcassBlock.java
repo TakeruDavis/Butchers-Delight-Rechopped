@@ -45,14 +45,21 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntit
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
 import net.takerudavis.butchers_delight_rechopped.common.*;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ModelAddon;
+import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 import net.takerudavis.butchers_delight_rechopped.entity.FallingCarcassEntity;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
+import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractFurItem;
+import net.takerudavis.butchers_delight_rechopped.item.hide.AbstractHideItem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -68,6 +75,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
     public static final String HORNS_KEY = "Horns";
 
     public static final String ADDONS_KEY = "Addons";
+
+    public static final String NAME_EFFECT_KEY = "NameEffect";
 
     public static final String INITIAL_STAGE_KEY = "InitialStage";
 
@@ -300,6 +309,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
         CompoundTag data = extractAnimalData(entity);
         if (data == null) return null;
         VariantDictionary.applyData(entity, data);
+        NameEffectDictionary.applyData(entity, data);
+        //TODO: model addon data come here
         return data;
     }
 
@@ -321,29 +332,9 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
                     level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                     level.setBlock(pos, state.setValue(BEHEADED, true), Block.UPDATE_ALL);
 
-                    ListTag toHead = new ListTag();
-                    ListTag stay = new ListTag();
-                    Map<ResourceLocation, ModelAddon<?>> addons = VariantDictionary.getAddonsFor(getGeoId());
-                    for (Tag tag : carcassData.getList(ADDONS_KEY, Tag.TAG_COMPOUND)) {
-                        if (!(tag instanceof CompoundTag entry)) continue;
-
-                        ResourceLocation id = ResourceLocation.tryParse(entry.getString("Id"));
-                        ModelAddon<?> addon = id != null ? addons.get(id) : null;
-
-                        if (addon != null && addon.attachBone().startsWith(Bones.head()))
-                            toHead.add(entry);
-                        else
-                            stay.add(entry);
-                    }
-
-                    carcassData.remove(ADDONS_KEY);
-                    if (!stay.isEmpty()) carcassData.put(ADDONS_KEY, stay);
-
-                    for (ItemStack drop : getHeadDrops(carcassData)) {
-                        if (!toHead.isEmpty()) drop.getOrCreateTagElement("BlockEntityTag").put(ADDONS_KEY, toHead.copy());
+                    for (ItemStack drop : takeHead(carcassData))
                         Block.popResource(level, pos, drop);
-                    }
-                    onBeheaded(carcassData);
+
                     if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) be.setChanged();
                     heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 }
@@ -372,8 +363,16 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
                     level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                     level.setBlock(pos, getSkinnedState(state), Block.UPDATE_ALL);
 
-                    evaluateLootTable(lootTable("skin"), level, pos, player, heldItem, state);
+                    for (ItemStack drop : rollLootTable(lootTable("skin"), level, pos, player, heldItem, state)) {
+                        if (drop.getItem() instanceof AbstractHideItem)
+                            NameEffectDictionary.transfer(carcassData, drop, drop.getItem() instanceof AbstractFurItem<?>
+                                    ? NameEffectDictionary.Transition.FUR
+                                    : NameEffectDictionary.Transition.HIDE);
+                        Block.popResource(level, pos, drop);
+                    }
+
                     onSkinned(carcassData);
+                    NameEffectDictionary.applyTransition(carcassData, NameEffectDictionary.Transition.CARCASS_SKIN);
                     if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) be.setChanged();
                     heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 }
@@ -392,6 +391,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
                     Block.popResource(level, pos, drop);
                 }
                 evaluateLootTable(getShearLootTable(), level, pos, player, heldItem, state);
+                NameEffectDictionary.applyTransition(carcassData, NameEffectDictionary.Transition.CARCASS_SHEAR);
+                if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) be.setChanged();
                 heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
             }
             return InteractionResult.sidedSuccess(level.isClientSide());
@@ -433,6 +434,39 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
     }
 
     public void onBeheaded(CompoundTag carcassData) { }
+
+    public List<ItemStack> takeHead(CompoundTag carcassData) {
+        List<ItemStack> drops = new ArrayList<>();
+        ListTag toHead = new ListTag();
+        ListTag stay = new ListTag();
+        Map<ResourceLocation, ModelAddon<?>> addons = VariantDictionary.getAddonsFor(getGeoId());
+        for (Tag tag : carcassData.getList(ADDONS_KEY, Tag.TAG_COMPOUND)) {
+            if (!(tag instanceof CompoundTag entry)) continue;
+
+            ResourceLocation id = ResourceLocation.tryParse(entry.getString("Id"));
+            ModelAddon<?> addon = id != null ? addons.get(id) : null;
+
+            if (addon != null && addon.attachBone().startsWith(Bones.head()))
+                toHead.add(entry);
+            else
+                stay.add(entry);
+        }
+
+        carcassData.remove(ADDONS_KEY);
+        if (!stay.isEmpty()) carcassData.put(ADDONS_KEY, stay);
+
+        for (ItemStack drop : getHeadDrops(carcassData)) {
+            if (!toHead.isEmpty()) drop.getOrCreateTagElement("BlockEntityTag").put(ADDONS_KEY, toHead.copy());
+            if (carcassData.contains(NAME_EFFECT_KEY) && NameEffectDictionary.survives(carcassData, NameEffectDictionary.Transition.HEAD))
+                drop.getOrCreateTagElement("BlockEntityTag").putString(NAME_EFFECT_KEY, carcassData.getString(NAME_EFFECT_KEY));
+
+            drops.add(drop);
+        }
+        NameEffectDictionary.applyTransition(carcassData, NameEffectDictionary.Transition.CARCASS_BEHEAD);
+        onBeheaded(carcassData);
+
+        return drops;
+    }
 
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
         return List.of();
@@ -531,9 +565,9 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
         evaluateLootTable(location, level, pos, player, tool, blockState);
     }
 
-    public static void evaluateLootTable(@Nullable ResourceLocation location, Level level, BlockPos pos,
+    public static List<ItemStack> rollLootTable(@Nullable ResourceLocation location, Level level, BlockPos pos,
                                          @Nullable Player player, @Nullable ItemStack tool, @Nullable BlockState blockState) {
-        if (location == null) return;
+        if (location == null) return List.of();
         LootTable table = ((ServerLevel) level).getServer().getLootData().getLootTable(location);
         LootParams params = new LootParams.Builder((ServerLevel) level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
@@ -542,7 +576,13 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
                 .withOptionalParameter(LootContextParams.BLOCK_STATE, blockState)
                 .withOptionalParameter(LootContextParams.BLOCK_ENTITY, level.getBlockEntity(pos))
                 .create(CARCASS_PROCESSING);
-        table.getRandomItems(params).forEach(drop -> Block.popResource(level, pos, drop));
+        return table.getRandomItems(params);
+    }
+
+    public static void evaluateLootTable(@Nullable ResourceLocation location, Level level, BlockPos pos,
+                                         @Nullable Player player, @Nullable ItemStack tool, @Nullable BlockState blockState) {
+        rollLootTable(location, level, pos, player, tool, blockState)
+                .forEach(drop -> Block.popResource(level, pos, drop));
     }
 
     abstract public List<LimbDefinition> getLimbs();

@@ -3,7 +3,8 @@ package net.takerudavis.butchers_delight_rechopped.common.compat;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.compat.MoreMobVariants.SheepHorns;
 import org.jetbrains.annotations.Nullable;
 
@@ -12,7 +13,7 @@ public class MoreMobVariantsCompat {
     private MoreMobVariantsCompat() {}
 
     public static void init() {
-        VariantDictionary.registerVariants("sheep", "cow", "pig", "chicken");
+        VariantDictionary.registerVariants(ButchersConstants.SHEEP_GEO_ID, ButchersConstants.COW_GEO_ID, ButchersConstants.PIG_GEO_ID, ButchersConstants.CHICKEN_GEO_ID);
         VariantDictionary.registerExtractor(MoreMobVariantsCompat::extract);
         VariantDictionary.registerSkinResolver(
                 "moremobvariants",
@@ -22,8 +23,8 @@ public class MoreMobVariantsCompat {
                 "moremobvariants",
                 (path) -> new ResourceLocation("moremobvariants", "textures/entity/sheep/wool/" + path + ".png")
         );
-        VariantDictionary.registerAddon("sheep", new SheepHorns());
-        VariantDictionary.registerAddon("sheep_skull", new SheepHorns());
+        VariantDictionary.registerAddon(ButchersConstants.SHEEP_GEO_ID, new SheepHorns());
+        VariantDictionary.registerAddon(ButchersConstants.SHEEP_SKULL_ID, new SheepHorns());
     }
 
     private static CompoundTag nbt(LivingEntity entity) {

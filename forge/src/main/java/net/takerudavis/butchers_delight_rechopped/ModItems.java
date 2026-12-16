@@ -176,8 +176,10 @@ public class ModItems {
                         if (bet == null) bet = new CompoundTag();
 
                         if (getBlock() instanceof ItemTooltipProvider itemTooltipProvider) {
+                            itemTooltipProvider.appendWoolTooltip(bet, tooltip);
                             itemTooltipProvider.appendVariantTooltip(bet, tooltip);
-                            itemTooltipProvider.appendItemTooltip(stack, tooltip);
+                            itemTooltipProvider.appendHornTooltip(bet, tooltip);
+                            CarcassBlockItem.nameEffectTooltip(bet, tooltip);
                         }
 
                         AbstractCarcassBlock.appendAddonTooltips(headId, bet.getList(AbstractCarcassBlock.ADDONS_KEY, Tag.TAG_COMPOUND), tooltip);

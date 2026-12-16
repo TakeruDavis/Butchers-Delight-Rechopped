@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
 import net.takerudavis.butchers_delight_rechopped.block.IRoastableCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.RoasterBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
@@ -27,7 +27,7 @@ public class RoasterBlockEntityRenderer extends GeoBlockRenderer<RoasterBlockEnt
         super(new RoasterCarcassGeoModel());
         addRenderLayer(new CarcassOverlayLayer<>(this));
         addRenderLayer(new RoasterAddonRenderLayer(this));
-        CarcassRegistry.getAll().forEach(block -> block.attachRoasterRenderLayers(this));
+        CarcassDictionary.getAll().forEach(block -> block.attachRoasterRenderLayers(this));
     }
 
     @Override

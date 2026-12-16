@@ -1,10 +1,11 @@
-package net.takerudavis.butchers_delight_rechopped.block;
+package net.takerudavis.butchers_delight_rechopped.common.dict;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
 import org.jetbrains.annotations.Nullable;
 
@@ -14,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-public class CarcassRegistry {
+public class CarcassDictionary {
 
     private static final List<Supplier<? extends AbstractCarcassBlock>> blocks = new ArrayList<>();
     private static final Map<EntityType<? extends LivingEntity>, Supplier<? extends AbstractCarcassBlock>> byEntity = new HashMap<>();

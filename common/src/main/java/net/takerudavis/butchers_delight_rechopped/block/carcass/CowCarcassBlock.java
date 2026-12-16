@@ -21,7 +21,7 @@ import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
-import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +38,7 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
     public static final List<String> HORN_BONES = List.of(Bones.horn(Bones.LEFT), Bones.horn(Bones.RIGHT));
 
     public CowCarcassBlock(Properties properties) {
-        super("cow", properties);
+        super(ButchersConstants.COW_GEO_ID, properties);
     }
 
     @Override
@@ -191,7 +191,7 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) {
-            InteractionResult result = tryDehorn("cow", level, pos, state, player, hand, be, be.getCarcassData());
+            InteractionResult result = tryDehorn(getGeoId(), level, pos, state, player, hand, be, be.getCarcassData());
             if (result != InteractionResult.PASS) return result;
         }
 

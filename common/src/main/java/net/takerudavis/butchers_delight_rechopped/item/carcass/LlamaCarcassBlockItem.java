@@ -8,7 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.LlamaCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class LlamaCarcassBlockItem extends CarcassBlockItem {
         float[] rgb = ColorDictionary.getColorEntry(LlamaCarcassBlock.variantToColor(variant)).rgb();
         ResourceLocation id = ResourceLocation.tryParse(variant);
         if (id == null) id = LlamaCarcassBlock.DEFAULT_VARIANT;
-        MutableComponent variantTranslatable = variantName("llama", id);
+        MutableComponent variantTranslatable = variantName(ButchersConstants.LLAMA_GEO_ID, id);
         if (id.equals(LlamaCarcassBlock.DYED_LLAMA) && colorId != null) {
             ColorDictionary.Entry colorEntry = ColorDictionary.getColorEntry(colorId);
             rgb = colorEntry.rgb();

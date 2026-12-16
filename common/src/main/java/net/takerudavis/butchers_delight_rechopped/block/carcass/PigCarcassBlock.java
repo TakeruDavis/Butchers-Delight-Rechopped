@@ -16,7 +16,7 @@ import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
-import net.takerudavis.butchers_delight_rechopped.common.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +31,7 @@ public class PigCarcassBlock extends AbstractHookableCarcassBlock implements IRo
     public static final ResourceLocation DEFAULT_VARIANT = new ResourceLocation("minecraft", "temperate");
 
     public PigCarcassBlock(Properties properties) {
-        super("pig", properties);
+        super(ButchersConstants.PIG_GEO_ID, properties);
     }
 
     @Override

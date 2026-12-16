@@ -7,15 +7,15 @@ import cy.jdkdigital.dyenamics.core.init.EntityInit;
 import cy.jdkdigital.dyenamics.core.util.DyenamicDyeColor;
 import net.minecraft.resources.ResourceLocation;
 import net.takerudavis.butchers_delight_rechopped.ModBlocks;
-import net.takerudavis.butchers_delight_rechopped.block.CarcassRegistry;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 
 public class DyenamicsCompat {
 
     private DyenamicsCompat() {}
 
     public static void init() {
-        CarcassRegistry.register(ModBlocks.SHEEP_CARCASS, EntityInit.SHEEP.get());
+        CarcassDictionary.register(ModBlocks.SHEEP_CARCASS, EntityInit.SHEEP.get());
 
         for (DyenamicDyeColor color : DyenamicDyeColor.dyenamicValues()) {
             ColorDictionary.register(

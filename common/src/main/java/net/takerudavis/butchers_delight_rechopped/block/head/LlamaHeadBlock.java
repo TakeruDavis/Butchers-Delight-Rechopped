@@ -1,7 +1,7 @@
 package net.takerudavis.butchers_delight_rechopped.block.head;
 
 import org.jetbrains.annotations.Nullable;
-import net.takerudavis.butchers_delight_rechopped.common.ColorDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
