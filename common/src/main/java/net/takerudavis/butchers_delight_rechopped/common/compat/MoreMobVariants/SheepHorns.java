@@ -1,5 +1,6 @@
 package net.takerudavis.butchers_delight_rechopped.common.compat.MoreMobVariants;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -132,7 +133,7 @@ public class SheepHorns extends ModelAddon<SheepHorns.Data> {
                             .withStyle(style -> style.withColor(
                                     TextColor.fromRgb(Mth.color(rgb[0],  rgb[1], rgb[2]))
                             ))
-                    )
+                    ).withStyle(ChatFormatting.GRAY)
             );
         }
     }

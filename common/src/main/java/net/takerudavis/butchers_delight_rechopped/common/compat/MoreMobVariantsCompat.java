@@ -4,6 +4,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ModelAddonDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.compat.MoreMobVariants.SheepHorns;
 import org.jetbrains.annotations.Nullable;
@@ -23,8 +24,9 @@ public class MoreMobVariantsCompat {
                 "moremobvariants",
                 (path) -> new ResourceLocation("moremobvariants", "textures/entity/sheep/wool/" + path + ".png")
         );
-        VariantDictionary.registerAddon(ButchersConstants.SHEEP_GEO_ID, new SheepHorns());
-        VariantDictionary.registerAddon(ButchersConstants.SHEEP_SKULL_ID, new SheepHorns());
+        ModelAddonDictionary.registerAddon(ButchersConstants.SHEEP_GEO_ID, new SheepHorns());
+        ModelAddonDictionary.registerAddon(ButchersConstants.SHEEP_HEAD_ID, new SheepHorns());
+        ModelAddonDictionary.registerAddon(ButchersConstants.SHEEP_SKULL_ID, new SheepHorns());
     }
 
     private static CompoundTag nbt(LivingEntity entity) {

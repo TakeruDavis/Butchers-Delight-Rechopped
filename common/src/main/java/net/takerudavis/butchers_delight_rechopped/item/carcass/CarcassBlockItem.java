@@ -73,7 +73,7 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
         boolean right = horns.contains(StringTag.valueOf(Bones.horn(Bones.RIGHT)));
         String suffix = left && right ? "both" : left ? "left" : right ? "right" : "none";
         return Component.translatable("tooltip.butchers_delight_rechopped.horns." + suffix)
-                .withStyle(ChatFormatting.DARK_GRAY);
+                .withStyle(ChatFormatting.GRAY);
     }
 
     public static CompoundTag getCarcassData(ItemStack stack) {

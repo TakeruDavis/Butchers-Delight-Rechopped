@@ -59,7 +59,7 @@ public class GoatHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public String getHeadId() {
-        return ButchersConstants.GOAT_GEO_ID;
+        return ButchersConstants.GOAT_HEAD_ID;
     }
 
     @Override

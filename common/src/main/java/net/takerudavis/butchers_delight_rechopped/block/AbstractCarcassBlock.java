@@ -45,10 +45,7 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntit
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
 import net.takerudavis.butchers_delight_rechopped.common.*;
-import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
-import net.takerudavis.butchers_delight_rechopped.common.dict.ModelAddon;
-import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
-import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.*;
 import net.takerudavis.butchers_delight_rechopped.entity.FallingCarcassEntity;
 import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
@@ -308,7 +305,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
         if (data == null) return null;
         VariantDictionary.applyData(entity, data);
         NameEffectDictionary.applyData(entity, data);
-        //TODO: model addon data come here
+        ModelAddonDictionary.applyData(entity, data);
         return data;
     }
 
@@ -437,7 +434,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
         List<ItemStack> drops = new ArrayList<>();
         ListTag toHead = new ListTag();
         ListTag stay = new ListTag();
-        Map<ResourceLocation, ModelAddon<?>> addons = VariantDictionary.getAddonsFor(getGeoId());
+        Map<ResourceLocation, ModelAddon<?>> addons = ModelAddonDictionary.getAddonsFor(getGeoId());
         for (Tag tag : carcassData.getList(ADDONS_KEY, Tag.TAG_COMPOUND)) {
             if (!(tag instanceof CompoundTag entry)) continue;
 
@@ -513,7 +510,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
             ResourceLocation id = ResourceLocation.tryParse(entry.getString("Id"));
             if (id == null) continue;
 
-            ModelAddon<?> addon = VariantDictionary.getAddonsFor(target).get(id);
+            ModelAddon<?> addon = ModelAddonDictionary.getAddonsFor(target).get(id);
             if (addon == null) continue;
 
             ModelAddon.AddonInteractionResult result = addon.interact(entry.getCompound("Data"), heldItem);
@@ -547,7 +544,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
             ResourceLocation id = ResourceLocation.tryParse(entry.getString("Id"));
             if (id == null) continue;
 
-            ModelAddon<?> addon = VariantDictionary.getAddonsFor(target).get(id);
+            ModelAddon<?> addon = ModelAddonDictionary.getAddonsFor(target).get(id);
             if (addon == null) continue;
 
             addon.appendTooltip(entry.getCompound("Data"), tooltip);

@@ -9,7 +9,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.takerudavis.butchers_delight_rechopped.common.dict.ModelAddon;
-import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
+import net.takerudavis.butchers_delight_rechopped.common.dict.ModelAddonDictionary;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
@@ -44,7 +44,7 @@ public abstract class AbstractAddonRenderLayer<T extends GeoAnimatable> extends 
             ResourceLocation id =  ResourceLocation.tryParse(entry.getString("Id"));
             if (id == null) continue;
 
-            ModelAddon<?> addon = VariantDictionary.getAddonsFor(ctx.target()).get(id);
+            ModelAddon<?> addon = ModelAddonDictionary.getAddonsFor(ctx.target()).get(id);
             if (addon == null || !addon.attachBone().equals(bone.getName())) continue;
 
             BakedGeoModel model = GeckoLibCache.getBakedModels().get(addon.model());

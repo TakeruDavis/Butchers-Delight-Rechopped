@@ -57,7 +57,7 @@ public class LlamaHeadBlockEntity extends AbstractHeadBlockEntity {
 
     @Override
     public String getHeadId() {
-        return ButchersConstants.LLAMA_GEO_ID;
+        return ButchersConstants.LLAMA_HEAD_ID;
     }
 
     @Override
