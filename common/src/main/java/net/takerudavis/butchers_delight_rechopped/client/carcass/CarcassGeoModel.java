@@ -2,11 +2,11 @@ package net.takerudavis.butchers_delight_rechopped.client.carcass;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.GeckoLibException;
+import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.model.GeoModel;
@@ -25,10 +25,8 @@ public abstract class CarcassGeoModel<T extends GeoAnimatable> extends GeoModel<
     protected abstract String getGeoId(T animatable);
 
     public static boolean hasGeoModel(String id) {
-        Minecraft mc = Minecraft.getInstance();
-        return mc.getResourceManager()
-                .getResource(new ResourceLocation(ButchersConstants.MODID, "geo/carcass/" + id + ".geo.json"))
-                .isPresent();
+        return GeckoLibCache.getBakedModels().containsKey(
+                new ResourceLocation(ButchersConstants.MODID, "geo/carcass/" + id + ".geo.json"));
     }
 
     @Override
