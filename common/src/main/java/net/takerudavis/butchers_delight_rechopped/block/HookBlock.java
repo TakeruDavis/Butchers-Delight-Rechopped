@@ -27,6 +27,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
+import net.takerudavis.butchers_delight_rechopped.item.carcass.CarcassBlockItem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -138,6 +139,8 @@ public class HookBlock extends Block {
 
                 carcassState = carcassState.setValue(AbstractHookableCarcassBlock.HOOKED, true)
                         .setValue(AbstractHookableCarcassBlock.FACING, state.getValue(HookBlock.FACING));
+
+                carcassState = carcassBlock.withLight(carcassState, CarcassBlockItem.getCarcassData(stack));
 
                 level.setBlockAndUpdate(belowPos, carcassState);
 

@@ -68,18 +68,14 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
         builder.add(ColorDictionary.LIGHT);
     }
 
-    protected static void syncLight(Level level, BlockPos pos, BlockState state) {
-        if (level.isClientSide()) return;
-        if (!(level.getBlockEntity(pos) instanceof CarcassBlockEntity be)) return;
-        int lum = ColorDictionary.getColorEntry(be.getCarcassData().getString(WOOL_COLOR_KEY)).luminosity();
-
-        if (state.getValue(STAGE) != SkinStage.INTACT) {
-            lum = state.getValue(STAGE) == SkinStage.SHEARED ? headLight(lum) : 0;
-        }
-
-        if (state.getValue(ColorDictionary.LIGHT) != lum) {
-            level.setBlock(pos, state.setValue(ColorDictionary.LIGHT, lum), Block.UPDATE_ALL);
-        }
+    @Override
+    public int getLight(BlockState state, CompoundTag carcassData) {
+        int light = ColorDictionary.getColorEntry(carcassData.getString(WOOL_COLOR_KEY)).luminosity();
+        return switch (state.getValue(STAGE)) {
+            case INTACT -> light;
+            case SHEARED -> state.getValue(BEHEADED) ? 0 : headLight(light);
+            default -> 0;
+        };
     }
 
     @Override
@@ -209,20 +205,8 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
         return SkinStage.SHEARED;
     }
 
-    @Override
-    public BlockState getShearedState(BlockState state) {
-        int light = state.getValue(ColorDictionary.LIGHT);
-        return super.getShearedState(state).setValue(ColorDictionary.LIGHT, headLight(light));
-    }
-
     public static int headLight(int light) {
         return Mth.floor(light / 2.0f);
-    }
-
-    @Override
-    public BlockState getSkinnedState(BlockState state) {
-        return super.getSkinnedState(state)
-                .setValue(ColorDictionary.LIGHT, 0);
     }
 
     @Override

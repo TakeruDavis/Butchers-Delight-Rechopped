@@ -27,7 +27,6 @@ import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.IRoastableCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.MeatState;
 import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
-import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
 import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
@@ -100,21 +99,16 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
         return result;
     }
 
-    protected void syncLight() {
+    public void syncLight() {
         if (level == null || level.isClientSide()) return;
         BlockState current = level.getBlockState(worldPosition);
         if (!current.is(getBlockState().getBlock())) return;
 
         int lum = 0;
-
-        if (carcass.getItem() instanceof BlockItem bi && bi.getBlock() instanceof SheepCarcassBlock) {
-            CompoundTag bst = carcass.getTagElement("BlockStateTag");
-            if (bst == null || !bst.contains(AbstractCarcassBlock.STAGE.getName())
-                    || bst.getString(AbstractCarcassBlock.STAGE.getName()).equals(SkinStage.INTACT.getSerializedName())) {
-
-                String colorId = CarcassBlockItem.getCarcassData(carcass).getString(SheepCarcassBlock.WOOL_COLOR_KEY);
-                lum = ColorDictionary.getColorEntry(colorId).luminosity();
-            }
+        if (carcass.getItem() instanceof BlockItem bi && bi.getBlock() instanceof AbstractCarcassBlock acb) {
+            BlockState carcassState = AbstractCarcassBlock.applyBlockStateTag(
+                    acb.defaultBlockState(), carcass.getTagElement("BlockStateTag"));
+            lum = acb.getLight(carcassState, CarcassBlockItem.getCarcassData(carcass));
         }
 
         if (current.getValue(ColorDictionary.LIGHT) != lum) {

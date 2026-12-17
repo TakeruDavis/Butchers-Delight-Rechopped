@@ -20,7 +20,8 @@ public class ForgeGameTests {
             CarcassTests.class,
             RoasterTests.class,
             TanningRackTests.class,
-            SavedDataTests.class
+            SavedDataTests.class,
+            LightTests.class
     );
 
     @GameTestGenerator

@@ -344,7 +344,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
             if (isBeheadable() && !state.getValue(BEHEADED)) {
                 if (!level.isClientSide()) {
                     level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
-                    level.setBlock(pos, state.setValue(BEHEADED, true), Block.UPDATE_ALL);
+                    level.setBlock(pos, withLight(state.setValue(BEHEADED, true), carcassData), Block.UPDATE_ALL);
 
                     for (ItemStack drop : takeHead(carcassData))
                         dropLoot(level, pos, state, drop);
@@ -376,7 +376,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
                 }
                 if (!level.isClientSide()) {
                     level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
-                    level.setBlock(pos, getSkinnedState(state), Block.UPDATE_ALL);
+                    level.setBlock(pos, withLight(getSkinnedState(state), carcassData), Block.UPDATE_ALL);
 
                     for (ItemStack drop : rollLootTable(lootTable("skin"), level, pos, player, heldItem, state)) {
                         if (drop.getItem() instanceof AbstractHideItem)
@@ -400,7 +400,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
         if (heldItem.is(Items.SHEARS) && shearStage != null) {
             if (state.getValue(STAGE) == SkinStage.INTACT && !level.isClientSide()) {
                 level.playSound(null, pos, CommonSounds.CARCASS_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
-                level.setBlock(pos, getShearedState(state), Block.UPDATE_ALL);
+                level.setBlock(pos, withLight(getShearedState(state), carcassData), Block.UPDATE_ALL);
 
                 for (ItemStack drop : getShearDrops(carcassData, level.random)) {
                     dropLoot(level, pos, state, drop);
@@ -428,6 +428,22 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
 
     public boolean isSkinnable() {
         return true;
+    }
+
+    public int getLight(BlockState state, CompoundTag carcassData) {
+        return 0;
+    }
+
+    public BlockState withLight(BlockState state, CompoundTag carcassData) {
+        return state.hasProperty(ColorDictionary.LIGHT)
+                ? state.setValue(ColorDictionary.LIGHT, getLight(state, carcassData))
+                : state;
+    }
+
+    protected void syncLight(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide() || !(level.getBlockEntity(pos) instanceof CarcassBlockEntity be)) return;
+        BlockState lit = withLight(state, be.getCarcassData());
+        if (lit != state) level.setBlock(pos, lit, Block.UPDATE_ALL);
     }
 
     public BlockState getShearedState(BlockState state) {

@@ -102,6 +102,7 @@ public class RoasterBlock extends BaseEntityBlock {
                         Block.popResource(level, pos, drop);
                     held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                     be.setChanged();
+                    be.syncLight();
                     level.sendBlockUpdated(pos, state, state, 3);
                     return InteractionResult.SUCCESS;
                 }
@@ -132,6 +133,7 @@ public class RoasterBlock extends BaseEntityBlock {
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 level.playSound(null, pos, CommonSounds.CARCASS_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
                 be.setChanged();
+                be.syncLight();
                 level.sendBlockUpdated(pos, state, state, 3);
                 return InteractionResult.SUCCESS;
             }
@@ -142,6 +144,7 @@ public class RoasterBlock extends BaseEntityBlock {
                 carcass.getOrCreateTagElement("BlockEntityTag").put("CarcassData", carcassData);
                 if (!player.isCreative()) held.shrink(1);
                 be.setChanged();
+                be.syncLight();
                 level.sendBlockUpdated(pos, state, state, 3);
                 return InteractionResult.SUCCESS;
             }

@@ -112,15 +112,10 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
                 : new ResourceLocation("minecraft", "textures/entity/sheep/sheep_fur.png");
     }
 
-    protected static void syncLight(Level level, BlockPos pos, BlockState state) {
-        if (level.isClientSide()) return;
-        if (!(level.getBlockEntity(pos) instanceof CarcassBlockEntity be)) return;
-        int lum = state.getValue(STAGE) == SkinStage.INTACT ?
-                ColorDictionary.getColorEntry(be.getCarcassData().getString(WOOL_COLOR_KEY)).luminosity() : 0;
-
-        if (state.getValue(ColorDictionary.LIGHT) != lum) {
-            level.setBlock(pos, state.setValue(ColorDictionary.LIGHT, lum), Block.UPDATE_ALL);
-        }
+    @Override
+    public int getLight(BlockState state, CompoundTag carcassData) {
+        if (state.getValue(STAGE) != SkinStage.INTACT) return 0;
+        return ColorDictionary.getColorEntry(carcassData.getString(WOOL_COLOR_KEY)).luminosity();
     }
 
     @Override
@@ -224,12 +219,6 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
-    public BlockState getShearedState(BlockState state) {
-        return super.getShearedState(state)
-                .setValue(ColorDictionary.LIGHT, 0);
-    }
-
-    @Override
     public SkinStage burnOuterStage() {
         return SkinStage.SHEARED;
     }
@@ -242,12 +231,6 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public List<ItemStack> getShearDrops(CompoundTag carcassData, net.minecraft.util.RandomSource random) {
         return List.of(woolStack(carcassData.getString(WOOL_COLOR_KEY), 1 + random.nextInt(3)));
-    }
-
-    @Override
-    public BlockState getSkinnedState(BlockState state) {
-        return super.getSkinnedState(state)
-                .setValue(ColorDictionary.LIGHT, 0);
     }
 
     @Override

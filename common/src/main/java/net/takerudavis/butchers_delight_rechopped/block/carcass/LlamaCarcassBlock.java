@@ -63,15 +63,10 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
         builder.add(ColorDictionary.LIGHT);
     }
 
-    protected static void syncLight(Level level, BlockPos pos, BlockState state) {
-        if (level.isClientSide()) return;
-        if (!(level.getBlockEntity(pos) instanceof CarcassBlockEntity be)) return;
-        int lum = state.getValue(STAGE) == SkinStage.INTACT ?
-                ColorDictionary.getColorEntry(be.getCarcassData().getString(WOOL_COLOR_KEY)).luminosity() : 0;
-
-        if (state.getValue(ColorDictionary.LIGHT) != lum) {
-            level.setBlock(pos, state.setValue(ColorDictionary.LIGHT, lum), Block.UPDATE_ALL);
-        }
+    @Override
+    public int getLight(BlockState state, CompoundTag carcassData) {
+        if (state.getValue(STAGE) != SkinStage.INTACT) return 0;
+        return ColorDictionary.getColorEntry(carcassData.getString(WOOL_COLOR_KEY)).luminosity();
     }
 
     @Override
@@ -201,18 +196,6 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     @Override
     public SkinStage getShearStage() {
         return SkinStage.SHEARED;
-    }
-
-    @Override
-    public BlockState getShearedState(BlockState state) {
-        return super.getShearedState(state)
-                .setValue(ColorDictionary.LIGHT, 0);
-    }
-
-    @Override
-    public BlockState getSkinnedState(BlockState state) {
-        return super.getSkinnedState(state)
-                .setValue(ColorDictionary.LIGHT, 0);
     }
 
     @Override
