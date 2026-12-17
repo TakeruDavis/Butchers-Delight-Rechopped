@@ -3,6 +3,7 @@ package net.takerudavis.butchers_delight_rechopped.common.compat;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Sheep;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.dict.ModelAddonDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
@@ -43,6 +44,10 @@ public class MoreMobVariantsCompat {
     private static @Nullable ResourceLocation extract(LivingEntity entity) {
         CompoundTag nbt = nbt(entity);
         if (nbt == null) return null;
+        if (entity instanceof Sheep && entity.hasCustomName()
+                && entity.getName().getString().equalsIgnoreCase("rainbow"))
+            return new ResourceLocation("moremobvariants", "rainbow");
+
         String raw = nbt.getString("VariantID");
 
         ResourceLocation id = ResourceLocation.tryParse(raw);
