@@ -10,7 +10,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
-import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 
 @Mod.EventBusSubscriber(modid = ButchersConstants.MODID)
@@ -30,7 +30,7 @@ public class EntityDeathHandler {
 
         CompoundTag carcassData = abstractCarcassBlock.createCarcassData(entity);
         CompoundTag blockStateTag = carcassStack.getOrCreateTagElement("BlockStateTag");
-        ProcessingStage stage = abstractCarcassBlock.getInitialStage(entity);
+        SkinStage stage = abstractCarcassBlock.getInitialStage(entity);
 
         if (carcassData != null) {
             CompoundTag blockEntityTag = new CompoundTag();
@@ -42,7 +42,7 @@ public class EntityDeathHandler {
             );
 
             if (carcassData.contains(AbstractCarcassBlock.INITIAL_STAGE_KEY)) {
-                stage = ProcessingStage.valueOf(carcassData.getString(AbstractCarcassBlock.INITIAL_STAGE_KEY));
+                stage = SkinStage.valueOf(carcassData.getString(AbstractCarcassBlock.INITIAL_STAGE_KEY));
                 carcassData.remove(AbstractCarcassBlock.INITIAL_STAGE_KEY);
             }
         }

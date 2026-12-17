@@ -5,6 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import org.jetbrains.annotations.Nullable;
 
 public interface IRoastableCarcassBlock {
@@ -13,7 +14,7 @@ public interface IRoastableCarcassBlock {
     void processRoasted(Level level, BlockPos pos, BlockState state, Player player);
 
     // null = no outer layer to burn
-    default @Nullable ProcessingStage burnOuterStage() {
+    default @Nullable SkinStage burnOuterStage() {
         return null;
     }
 

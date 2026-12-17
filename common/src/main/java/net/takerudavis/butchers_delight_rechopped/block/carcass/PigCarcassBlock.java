@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.CutStage;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
@@ -84,7 +85,7 @@ public class PigCarcassBlock extends AbstractHookableCarcassBlock implements IRo
 
     @Override
     public void processHooked(Level level, BlockPos pos, BlockState state, Player player) {
-        if (state.getValue(STAGE) == ProcessingStage.BUTCHERED) {
+        if (state.getValue(CUT) == CutStage.BUTCHERED) {
             evaluateLootTable(lootTable("spine"), level, pos, player, null, state);
             level.removeBlock(pos, false);
             return;
@@ -100,7 +101,7 @@ public class PigCarcassBlock extends AbstractHookableCarcassBlock implements IRo
                 be.setChanged();
 
                 evaluateLootTable(lootTable("limb_leg"), level, pos, player, null, state);
-                BlockState newState = state.setValue(STAGE, ProcessingStage.DELIMBED);
+                BlockState newState = state.setValue(CUT, CutStage.DELIMBED);
                 level.setBlock(pos, newState, Block.UPDATE_ALL);
                 level.sendBlockUpdated(pos, newState, newState, Block.UPDATE_CLIENTS);
                 return;
@@ -108,7 +109,7 @@ public class PigCarcassBlock extends AbstractHookableCarcassBlock implements IRo
         }
 
         evaluateLootTable(lootTable("body"), level, pos, player, null, state);
-        level.setBlock(pos, state.setValue(STAGE, ProcessingStage.BUTCHERED), Block.UPDATE_ALL);
+        level.setBlock(pos, state.setValue(CUT, CutStage.BUTCHERED), Block.UPDATE_ALL);
     }
 
     @Override
@@ -127,7 +128,7 @@ public class PigCarcassBlock extends AbstractHookableCarcassBlock implements IRo
     public List<String> getHiddenBones(BlockState state, CompoundTag carcassData) {
         List<String> hiddenBones = new ArrayList<>();
 
-        if (state.getValue(STAGE) != ProcessingStage.BUTCHERED) {
+        if (state.getValue(CUT) != CutStage.BUTCHERED) {
             hiddenBones.add(Bones.spine());
         } else {
             hiddenBones.add(Bones.body());

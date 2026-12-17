@@ -1,6 +1,8 @@
 package net.takerudavis.butchers_delight_rechopped.block.carcass;
 
 import net.minecraft.util.Mth;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.CutStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 import org.jetbrains.annotations.Nullable;
@@ -50,9 +52,9 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
 
     public static List<String> furBones(String stage, boolean beheaded) {
         List<String> bones = new ArrayList<>();
-        boolean intact = ProcessingStage.INTACT.getSerializedName().equals(stage);
+        boolean intact = SkinStage.INTACT.getSerializedName().equals(stage);
         if (intact) bones.add(Bones.fur(Bones.body()));
-        if (!beheaded && (intact || ProcessingStage.SHEARED.getSerializedName().equals(stage))) bones.add(Bones.fur(BEARD));
+        if (!beheaded && (intact || SkinStage.SHEARED.getSerializedName().equals(stage))) bones.add(Bones.fur(BEARD));
         return bones;
     }
 
@@ -71,8 +73,8 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
         if (!(level.getBlockEntity(pos) instanceof CarcassBlockEntity be)) return;
         int lum = ColorDictionary.getColorEntry(be.getCarcassData().getString(WOOL_COLOR_KEY)).luminosity();
 
-        if (state.getValue(STAGE) != ProcessingStage.INTACT) {
-            lum = state.getValue(STAGE) == ProcessingStage.SHEARED ? headLight(lum) : 0;
+        if (state.getValue(STAGE) != SkinStage.INTACT) {
+            lum = state.getValue(STAGE) == SkinStage.SHEARED ? headLight(lum) : 0;
         }
 
         if (state.getValue(ColorDictionary.LIGHT) != lum) {
@@ -88,7 +90,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
 
     @Override
     public boolean applyDye(String colorId, CompoundTag blockStateTag, CompoundTag carcassData) {
-        if (!ProcessingStage.INTACT.getSerializedName().equals(
+        if (!SkinStage.INTACT.getSerializedName().equals(
                 blockStateTag.getString(AbstractCarcassBlock.STAGE.getName()))) return false;
         if (carcassData.getString(WOOL_COLOR_KEY).equals(colorId)) return false;
         carcassData.putString(WOOL_COLOR_KEY, colorId);
@@ -177,7 +179,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
 
     @Override
     public void processHooked(Level level, BlockPos pos, BlockState state, Player player) {
-        if (state.getValue(STAGE) == ProcessingStage.BUTCHERED) {
+        if (state.getValue(CUT) == CutStage.BUTCHERED) {
             evaluateLootTable(lootTable("spine"), level, pos, player, null, state);
             level.removeBlock(pos, false);
             return;
@@ -193,7 +195,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
                 be.setChanged();
 
                 evaluateLootTable(lootTable("limb_leg"), level, pos, player, null, state);
-                BlockState newState = state.setValue(STAGE, ProcessingStage.DELIMBED);
+                BlockState newState = state.setValue(CUT, CutStage.DELIMBED);
                 level.setBlock(pos, newState, Block.UPDATE_ALL);
                 level.sendBlockUpdated(pos, newState, newState, Block.UPDATE_CLIENTS);
                 return;
@@ -201,7 +203,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
         }
 
         evaluateLootTable(lootTable("body"), level, pos, player, null, state);
-        level.setBlock(pos, state.setValue(STAGE, ProcessingStage.BUTCHERED), Block.UPDATE_ALL);
+        level.setBlock(pos, state.setValue(CUT, CutStage.BUTCHERED), Block.UPDATE_ALL);
     }
 
     @Override
@@ -210,8 +212,8 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     }
 
     @Override
-    public ProcessingStage getShearStage() {
-        return ProcessingStage.SHEARED;
+    public SkinStage getShearStage() {
+        return SkinStage.SHEARED;
     }
 
     @Override
@@ -245,8 +247,8 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     }
 
     @Override
-    public ProcessingStage burnOuterStage() {
-        return ProcessingStage.SHEARED;
+    public SkinStage burnOuterStage() {
+        return SkinStage.SHEARED;
     }
 
     @Override
@@ -269,7 +271,7 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
             if (!hasHorn(carcassData, horn)) hiddenBones.add(horn);
         }
 
-        if (state.getValue(STAGE) != ProcessingStage.BUTCHERED) {
+        if (state.getValue(CUT) != CutStage.BUTCHERED) {
             hiddenBones.add(Bones.spine());
         } else {
             hiddenBones.add(Bones.body());

@@ -24,6 +24,8 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.CutStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
@@ -103,7 +105,7 @@ public class RoasterBlock extends BaseEntityBlock {
                 }
 
                 if (acb.getShearStage() != null
-                        && ProcessingStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName()))) {
+                        && SkinStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName()))) {
                     AbstractCarcassBlock.hint(player, acb.getShearHint());
                     return InteractionResult.SUCCESS;
                 }
@@ -118,7 +120,7 @@ public class RoasterBlock extends BaseEntityBlock {
 
             if (held.is(Items.SHEARS)) {
                 if (acb.getShearStage() == null) return InteractionResult.SUCCESS;
-                if (!ProcessingStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName())))
+                if (!SkinStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName())))
                     return InteractionResult.SUCCESS;
                 for (ItemStack drop : acb.getShearDrops(carcassData, level.random)) {
                     Block.popResource(level, pos, drop);
@@ -153,8 +155,7 @@ public class RoasterBlock extends BaseEntityBlock {
             CompoundTag bst = held.getTagElement("BlockStateTag");
             BlockState carcassState = AbstractCarcassBlock.applyBlockStateTag(bi.getBlock().defaultBlockState(), bst);
             if (!roastable.canRoast(carcassState)) return InteractionResult.PASS;
-            if (bst != null && ProcessingStage.DELIMBED.getSerializedName().equals(
-                    bst.getString(AbstractCarcassBlock.STAGE.getName()))) return InteractionResult.PASS;
+            if (carcassState.getValue(AbstractCarcassBlock.CUT) != CutStage.WHOLE) return InteractionResult.PASS;
             level.setBlockAndUpdate(pos, state.setValue(HAS_CARCASS, true));
             be.setCarcass(held);
             if (!player.isCreative()) held.shrink(1);

@@ -9,7 +9,7 @@ import net.minecraft.world.item.DyeColor;
 import net.takerudavis.butchers_delight_rechopped.ModBlocks;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.common.dict.CarcassDictionary;
-import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 import org.jetbrains.annotations.Nullable;
@@ -43,7 +43,7 @@ public class ColourfulGoatsCompat {
         if (color != null) data.putString(AbstractCarcassBlock.WOOL_COLOR_KEY, color);
 
         if (nbt.getBoolean("Sheared")) {
-            data.putString(AbstractCarcassBlock.INITIAL_STAGE_KEY, ProcessingStage.SHEARED.name());
+            data.putString(AbstractCarcassBlock.INITIAL_STAGE_KEY, SkinStage.SHEARED.name());
         }
         return data;
     }

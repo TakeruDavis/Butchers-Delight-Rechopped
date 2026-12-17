@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
 import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 
@@ -61,7 +61,7 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
 
     @Override
     public String getTextureName(BlockState state) {
-        if (state.getValue(STAGE).compareTo(ProcessingStage.SHEARED) >= 0) {
+        if (state.getValue(STAGE).compareTo(SkinStage.SHEARED) >= 0) {
             return switch (state.getValue(MEAT)) {
                 case COOKED -> super.getTextureName(state);
                 default -> "plucked";
@@ -86,8 +86,8 @@ public class ChickenCarcassBlock extends AbstractCarcassBlock {
     }
 
     @Override
-    public ProcessingStage getShearStage() {
-        return ProcessingStage.SHEARED;
+    public SkinStage getShearStage() {
+        return SkinStage.SHEARED;
     }
 
     @Override

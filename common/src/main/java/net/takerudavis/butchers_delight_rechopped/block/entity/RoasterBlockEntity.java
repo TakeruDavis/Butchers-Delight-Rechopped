@@ -25,8 +25,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.IRoastableCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.MeatState;
-import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.MeatState;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
 import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
@@ -110,7 +110,7 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
         if (carcass.getItem() instanceof BlockItem bi && bi.getBlock() instanceof SheepCarcassBlock) {
             CompoundTag bst = carcass.getTagElement("BlockStateTag");
             if (bst == null || !bst.contains(AbstractCarcassBlock.STAGE.getName())
-                    || bst.getString(AbstractCarcassBlock.STAGE.getName()).equals(ProcessingStage.INTACT.getSerializedName())) {
+                    || bst.getString(AbstractCarcassBlock.STAGE.getName()).equals(SkinStage.INTACT.getSerializedName())) {
 
                 String colorId = CarcassBlockItem.getCarcassData(carcass).getString(SheepCarcassBlock.WOOL_COLOR_KEY);
                 lum = ColorDictionary.getColorEntry(colorId).luminosity();
@@ -142,10 +142,10 @@ public class RoasterBlockEntity extends BlockEntity implements GeoBlockEntity, C
         int effectiveCookTime = soulFire ? (int) (COOK_TIME / 1.25f) : COOK_TIME;
 
         if (be.carcass.getItem() instanceof BlockItem bi && bi.getBlock() instanceof IRoastableCarcassBlock roastable) {
-            ProcessingStage burnTarget = roastable.burnOuterStage();
+            SkinStage burnTarget = roastable.burnOuterStage();
             if (burnTarget != null) {
                 String stage = blockStateTag.getString(AbstractCarcassBlock.STAGE.getName());
-                if (stage.isEmpty() || stage.equals(ProcessingStage.INTACT.getSerializedName())) {
+                if (stage.isEmpty() || stage.equals(SkinStage.INTACT.getSerializedName())) {
                     be.cookingProgress++;
                     if (be.cookingProgress >= effectiveCookTime) {
                         be.cookingProgress = 0;

@@ -3,7 +3,7 @@ package net.takerudavis.butchers_delight_rechopped.client.fur;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.client.effect.NameEffectRenderer;
 import net.takerudavis.butchers_delight_rechopped.common.dict.ColorDictionary;
@@ -25,7 +25,7 @@ public class SheepWoolItemRenderLayer extends AbstractSheepWoolRenderLayer<Carca
         if (stack == null) return null;
         CompoundTag bst = stack.getTagElement("BlockStateTag");
         if (bst == null) return null;
-        if (!ProcessingStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName()))) return null;
+        if (!SkinStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName()))) return null;
         boolean beheaded = "true".equals(bst.getString(AbstractCarcassBlock.BEHEADED.getName()));
         CompoundTag carcassData = CarcassBlockItem.getCarcassData(stack);
         String colorId = carcassData.getString(SheepCarcassBlock.WOOL_COLOR_KEY);

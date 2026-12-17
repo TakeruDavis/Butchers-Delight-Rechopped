@@ -12,6 +12,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.CutStage;
 import net.takerudavis.butchers_delight_rechopped.common.Configs;
 import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
@@ -124,6 +125,11 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
                     ? specificKey : baseKey;
 
             tooltip.add(Component.translatable(key).withStyle(ChatFormatting.DARK_GRAY));
+        }
+        String cut = bst.getString(AbstractCarcassBlock.CUT.getName());
+        if (!cut.isEmpty() && !cut.equals(CutStage.WHOLE.getSerializedName())) {
+            tooltip.add(Component.translatable("tooltip.butchers_delight_rechopped.cut." + cut)
+                    .withStyle(ChatFormatting.DARK_GRAY));
         }
         if (bst.contains(AbstractCarcassBlock.MEAT.getName())) {
             tooltip.add(Component.translatable("tooltip.butchers_delight_rechopped.meat."

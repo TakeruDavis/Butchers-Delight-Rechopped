@@ -1,18 +1,17 @@
-package net.takerudavis.butchers_delight_rechopped.block;
+package net.takerudavis.butchers_delight_rechopped.block.carcass_enum;
 
 import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
-public enum MeatState implements StringRepresentable {
+public enum CutStage implements StringRepresentable {
 
-    FRESH("fresh"),
-    COOKED("cooked");
-//    ROTTEN("rotten"); planned for later
-//    BURNT("burnt"); maybe?
+    WHOLE("whole"),
+    DELIMBED("delimbed"),
+    BUTCHERED("butchered");
 
     private final String name;
 
-    MeatState(String name) {
+    CutStage(String name) {
         this.name = name;
     }
 

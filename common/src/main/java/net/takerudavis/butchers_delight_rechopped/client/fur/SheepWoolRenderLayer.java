@@ -3,7 +3,7 @@ package net.takerudavis.butchers_delight_rechopped.client.fur;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
-import net.takerudavis.butchers_delight_rechopped.block.ProcessingStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass.SheepCarcassBlock;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.effect.NameEffectRenderer;
@@ -21,7 +21,7 @@ public class SheepWoolRenderLayer extends AbstractSheepWoolRenderLayer<CarcassBl
     protected @Nullable SheepWoolContext getContext(CarcassBlockEntity animatable) {
         BlockState state = animatable.getBlockState();
         if (!(state.getBlock() instanceof SheepCarcassBlock)) return null;
-        if (state.getValue(AbstractCarcassBlock.STAGE) != ProcessingStage.INTACT) return null;
+        if (state.getValue(AbstractCarcassBlock.STAGE) != SkinStage.INTACT) return null;
         CompoundTag carcassData = animatable.getCarcassData();
         String colorId = carcassData.getString(SheepCarcassBlock.WOOL_COLOR_KEY);
         NameEffectRenderer effect = NameEffectRenderer.get(carcassData.getString(AbstractCarcassBlock.NAME_EFFECT_KEY));

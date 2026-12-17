@@ -21,6 +21,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.MeatState;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
 import net.takerudavis.butchers_delight_rechopped.item.CleaverItem;
 import org.jetbrains.annotations.NotNull;
@@ -105,8 +107,13 @@ abstract public class AbstractHookableCarcassBlock extends AbstractCarcassBlock 
         ItemStack heldItem = player.getItemInHand(hand);
         if (state.getValue(HOOKED) && heldItem.getItem() instanceof CleaverItem
                 && state.getValue(BEHEADED)) {
-            if (getShearStage() != null && state.getValue(STAGE) == ProcessingStage.INTACT) {
+            if (getShearStage() != null && state.getValue(STAGE) == SkinStage.INTACT) {
                 if (!level.isClientSide()) hint(player, getShearHint());
+                return InteractionResult.sidedSuccess(level.isClientSide());
+            }
+            if (isSkinnable() && state.getValue(MEAT) != MeatState.COOKED
+                    && state.getValue(STAGE).compareTo(SkinStage.SKINNED) < 0) {
+                if (!level.isClientSide()) hint(player, "skin_first");
                 return InteractionResult.sidedSuccess(level.isClientSide());
             }
             if (!level.isClientSide()) {

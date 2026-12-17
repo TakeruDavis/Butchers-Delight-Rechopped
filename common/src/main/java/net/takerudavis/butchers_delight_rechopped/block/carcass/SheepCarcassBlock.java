@@ -18,6 +18,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.CutStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.common.Bones;
 import net.takerudavis.butchers_delight_rechopped.block.*;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
@@ -66,10 +68,10 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
-    public ProcessingStage getInitialStage(LivingEntity entity) {
+    public SkinStage getInitialStage(LivingEntity entity) {
         return entity instanceof Sheep sheep && sheep.isSheared()
-                ? ProcessingStage.SHEARED
-                : ProcessingStage.INTACT;
+                ? SkinStage.SHEARED
+                : SkinStage.INTACT;
     }
 
     @Override
@@ -106,7 +108,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     protected static void syncLight(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide()) return;
         if (!(level.getBlockEntity(pos) instanceof CarcassBlockEntity be)) return;
-        int lum = state.getValue(STAGE) == ProcessingStage.INTACT ?
+        int lum = state.getValue(STAGE) == SkinStage.INTACT ?
                 ColorDictionary.getColorEntry(be.getCarcassData().getString(WOOL_COLOR_KEY)).luminosity() : 0;
 
         if (state.getValue(ColorDictionary.LIGHT) != lum) {
@@ -153,7 +155,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public void processHooked(Level level, BlockPos pos, BlockState state, Player player) {
-        if (state.getValue(STAGE) == ProcessingStage.BUTCHERED) {
+        if (state.getValue(CUT) == CutStage.BUTCHERED) {
             evaluateLootTable(lootTable("spine"), level, pos, player, null, state);
             level.removeBlock(pos, false);
             return;
@@ -169,7 +171,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
                 be.setChanged();
 
                 evaluateLootTable(lootTable("limb_leg"), level, pos, player, null, state);
-                BlockState newState = state.setValue(STAGE, ProcessingStage.DELIMBED);
+                BlockState newState = state.setValue(CUT, CutStage.DELIMBED);
                 level.setBlock(pos, newState, Block.UPDATE_ALL);
                 level.sendBlockUpdated(pos, newState, newState, Block.UPDATE_CLIENTS);
                 return;
@@ -177,7 +179,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
         }
 
         evaluateLootTable(lootTable("body"), level, pos, player, null, state);
-        level.setBlock(pos, state.setValue(STAGE, ProcessingStage.BUTCHERED), Block.UPDATE_ALL);
+        level.setBlock(pos, state.setValue(CUT, CutStage.BUTCHERED), Block.UPDATE_ALL);
     }
 
     @Override
@@ -187,7 +189,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
 
     @Override
     public boolean applyDye(String colorId, CompoundTag blockStateTag, CompoundTag carcassData) {
-        if (!ProcessingStage.INTACT.getSerializedName().equals(
+        if (!SkinStage.INTACT.getSerializedName().equals(
                 blockStateTag.getString(AbstractCarcassBlock.STAGE.getName()))) return false;
         if (carcassData.getString(WOOL_COLOR_KEY).equals(colorId)) return false;
         carcassData.putString(WOOL_COLOR_KEY, colorId);
@@ -210,8 +212,8 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
-    public ProcessingStage getShearStage() {
-        return ProcessingStage.SHEARED;
+    public SkinStage getShearStage() {
+        return SkinStage.SHEARED;
     }
 
     @Override
@@ -221,8 +223,8 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
-    public ProcessingStage burnOuterStage() {
-        return ProcessingStage.SHEARED;
+    public SkinStage burnOuterStage() {
+        return SkinStage.SHEARED;
     }
 
     @Override
@@ -258,7 +260,7 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     public List<String> getHiddenBones(BlockState state, CompoundTag carcassData) {
         List<String> hiddenBones = new ArrayList<>();
 
-        if (state.getValue(STAGE) != ProcessingStage.BUTCHERED) {
+        if (state.getValue(CUT) != CutStage.BUTCHERED) {
             hiddenBones.add(Bones.spine());
         } else {
             hiddenBones.add(Bones.body());

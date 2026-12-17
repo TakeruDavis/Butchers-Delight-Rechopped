@@ -41,6 +41,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.CutStage;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.MeatState;
+import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.block.entity.CarcassBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.block.entity.RoasterBlockEntity;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.CarcassGeoModel;
@@ -79,9 +82,11 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
 
     public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.Plane.HORIZONTAL);
 
-    public static final EnumProperty<ProcessingStage> STAGE = EnumProperty.create("stage", ProcessingStage.class);
+    public static final EnumProperty<SkinStage> STAGE = EnumProperty.create("stage", SkinStage.class);
 
     public static final BooleanProperty BEHEADED = BooleanProperty.create("beheaded");
+
+    public static final EnumProperty<CutStage> CUT = EnumProperty.create("cut", CutStage.class);
 
     public static final EnumProperty<MeatState> MEAT = EnumProperty.create("meat", MeatState.class);
 
@@ -226,7 +231,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
 
     protected void playLandingSound(Level level, BlockPos pos, BlockState state) {
         boolean wet = state.getValue(MEAT) != MeatState.COOKED
-                && state.getValue(STAGE).compareTo(ProcessingStage.SKINNED) >= 0;
+                && state.getValue(STAGE).compareTo(SkinStage.SKINNED) >= 0;
 
         level.playSound(null, pos, wet ? CommonSounds.CARCASS_SQUELCH : CommonSounds.CARCASS_THUD,
                 SoundSource.BLOCKS, getLandingVolume(), 1.0f);
@@ -253,15 +258,16 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
     protected @NotNull BlockState makeDefaultProperties() {
         return this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
-                .setValue(STAGE, ProcessingStage.INTACT)
+                .setValue(STAGE, SkinStage.INTACT)
                 .setValue(BEHEADED, false)
+                .setValue(CUT, CutStage.WHOLE)
                 .setValue(MEAT, MeatState.FRESH);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING, STAGE, BEHEADED, MEAT);
+        builder.add(FACING, STAGE, BEHEADED, CUT, MEAT);
     }
 
     @Override
@@ -283,7 +289,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
         if (state.getValue(MEAT) == MeatState.COOKED)
             return "cooked";
 
-        if (state.getValue(STAGE).compareTo(ProcessingStage.SKINNED) >= 0)
+        if (state.getValue(STAGE).compareTo(SkinStage.SKINNED) >= 0)
             return "skinned";
 
         return "base";
@@ -294,8 +300,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
         return new CarcassBlockEntity(blockPos, blockState);
     }
 
-    public ProcessingStage getInitialStage(LivingEntity entity) {
-        return ProcessingStage.INTACT;
+    public SkinStage getInitialStage(LivingEntity entity) {
+        return SkinStage.INTACT;
     }
 
     abstract public CompoundTag extractAnimalData(LivingEntity entity);
@@ -335,7 +341,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
                 }
 
             } else {
-                if (getShearStage() != null && state.getValue(STAGE) == ProcessingStage.INTACT) {
+                if (getShearStage() != null && state.getValue(STAGE) == SkinStage.INTACT) {
                     if (!level.isClientSide()) hint(player, getShearHint());
                     return InteractionResult.sidedSuccess(level.isClientSide());
                 }
@@ -349,7 +355,8 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
         }
 
         if (heldItem.is(ModTags.SKINNING_TOOLS)) {
-            if (isSkinnable() && state.getValue(STAGE).compareTo(ProcessingStage.SKINNED) < 0) {
+            if (isSkinnable() && state.getValue(MEAT) != MeatState.COOKED
+                    && state.getValue(STAGE).compareTo(SkinStage.SKINNED) < 0) {
                 if (isBeheadable() && !state.getValue(BEHEADED)) {
                     if (!level.isClientSide()) hint(player, "behead_first");
                     return InteractionResult.FAIL;
@@ -376,9 +383,9 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
             }
         }
 
-        ProcessingStage shearStage = getShearStage();
+        SkinStage shearStage = getShearStage();
         if (heldItem.is(Items.SHEARS) && shearStage != null) {
-            if (state.getValue(STAGE) == ProcessingStage.INTACT && !level.isClientSide()) {
+            if (state.getValue(STAGE) == SkinStage.INTACT && !level.isClientSide()) {
                 level.playSound(null, pos, CommonSounds.CARCASS_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
                 level.setBlock(pos, getShearedState(state), Block.UPDATE_ALL);
 
@@ -411,11 +418,11 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
     }
 
     public BlockState getShearedState(BlockState state) {
-        return state.setValue(STAGE, ProcessingStage.SHEARED);
+        return state.setValue(STAGE, SkinStage.SHEARED);
     }
 
     public BlockState getSkinnedState(BlockState state) {
-        return state.setValue(STAGE, ProcessingStage.SKINNED);
+        return state.setValue(STAGE, SkinStage.SKINNED);
     }
 
     public void onSkinned(CompoundTag carcassData) { }
@@ -468,7 +475,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
     }
 
     @Nullable
-    public ProcessingStage getShearStage() {
+    public SkinStage getShearStage() {
         return null;
     }
 
