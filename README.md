@@ -4,10 +4,8 @@ Butcher's Delight: Rechopped is a spiritual successor to the mod [Butcher's Deli
 There is a fabric version of this mod linked [here](https://github.com/Spicylemon2623/Butchers-Delight-Resown).
 
 Planned Updates: <br>
-    \- 1.0: Complete reimplementation of the original mod 1:1 <br>
-    \- 1.1: Retexturing and remodeling of everything, bugfixing, and adding configs<br>
-    \- 1.2: Compat with other mods and addition of a small addon api <br>
-    \- 1.3: Make a seperate addon for [Create](https://github.com/Creators-of-Create/Create) compatibility <br>
+    \- Retexturing and remodeling of everything, bugfixing, and adding configs<br>
+    \- Make a separate addon for [Create](https://github.com/Creators-of-Create/Create) compatibility <br>
 
 Future Concepts (may be implemented when the base mod is finished): <br>
     \- Blood draining (on dirt, grass, or a new drain block) <br>
