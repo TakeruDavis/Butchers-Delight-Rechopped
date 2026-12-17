@@ -4,9 +4,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -14,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -124,10 +128,36 @@ abstract public class Tests {
         return new ItemStack(item(ButchersConstants.CLEAVER_ID));
     }
 
+    protected static void hangItem(GameTestHelper helper, Player player, ItemStack carcass) {
+        hang(helper, carcass(ButchersConstants.COW_CARCASS_ID));
+        helper.setBlock(CENTER, Blocks.AIR);
+        player.setItemInHand(InteractionHand.MAIN_HAND, carcass);
+        helper.useBlock(CENTER.above(), player);
+        helper.assertTrue(carcass.isEmpty(), "Not hooked");
+    }
+
+    protected static ItemStack takeOff(GameTestHelper helper, Player player, String carcassId) {
+        use(helper, player, ItemStack.EMPTY);
+        helper.assertBlockPresent(Blocks.AIR, CENTER);
+        for (ItemStack stack : player.getInventory().items) {
+            if (stack.is(item(carcassId))) return stack;
+        }
+        helper.fail("No " + carcassId);
+        return ItemStack.EMPTY;
+    }
+
     protected static ItemStack single(GameTestHelper helper, Item expected) {
         List<ItemStack> drops = takeDrops(helper);
         helper.assertTrue(drops.size() == 1 && drops.get(0).is(expected), drops + ", not " + expected);
         return drops.get(0);
+    }
+
+    protected static ItemStack smelt(GameTestHelper helper, ItemStack input, Item expected) {
+        SimpleContainer furnace = new SimpleContainer(input);
+        ItemStack result = helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.SMELTING, furnace, helper.getLevel())
+                .map(recipe -> recipe.assemble(furnace, helper.getLevel().registryAccess())).orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(expected), input + " became " + result);
+        return result;
     }
 
     protected static void assertSurvivesPlacing(GameTestHelper helper, Player player, ItemStack head) {
@@ -138,6 +168,16 @@ abstract public class Tests {
         helper.getLevel().destroyBlock(helper.absolutePos(floor.above()), true);
         ItemStack drop = single(helper, head.getItem());
         helper.assertTrue(ItemStack.isSameItemSameTags(head, drop), head.getTag() + " became " + drop.getTag());
+    }
+
+    protected static void assertHorns(GameTestHelper helper, ItemStack stack, int expected) {
+        int horns = stack.getOrCreateTagElement("BlockEntityTag").getList(AbstractCarcassBlock.HORNS_KEY, Tag.TAG_STRING).size();
+        helper.assertTrue(horns == expected, horns + " horns on " + stack);
+    }
+
+    protected static void assertEffect(GameTestHelper helper, CompoundTag data, String expected) {
+        String effect = data == null ? "" : data.getString(AbstractCarcassBlock.NAME_EFFECT_KEY);
+        helper.assertTrue(effect.equals(expected), "Name effect: " + effect);
     }
 
 }
