@@ -6,6 +6,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -19,6 +21,8 @@ import net.takerudavis.butchers_delight_rechopped.block.HookBlock;
 import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.CutStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+
+import java.util.List;
 
 abstract public class Tests {
 
@@ -95,6 +99,12 @@ abstract public class Tests {
 
     protected static Block block(String id) {
         return BuiltInRegistries.BLOCK.get(new ResourceLocation(ButchersConstants.MODID, id));
+    }
+
+    protected static List<ItemStack> takeDrops(GameTestHelper helper) {
+        List<ItemEntity> drops = helper.getEntities(EntityType.ITEM, CENTER, 2);
+        drops.forEach(ItemEntity::discard);
+        return drops.stream().map(ItemEntity::getItem).toList();
     }
 
 }
