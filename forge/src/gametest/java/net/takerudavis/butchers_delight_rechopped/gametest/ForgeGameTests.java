@@ -19,7 +19,8 @@ public class ForgeGameTests {
     private static final List<Class<?>> TESTS = List.of(
             CarcassTests.class,
             RoasterTests.class,
-            TanningRackTests.class
+            TanningRackTests.class,
+            SavedDataTests.class
     );
 
     @GameTestGenerator

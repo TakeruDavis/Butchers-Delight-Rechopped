@@ -18,6 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -115,7 +116,19 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
     }
 
     public ItemStack getCreativeStack() {
-        return new ItemStack(this);
+        ItemStack stack = new ItemStack(this);
+        stack.getOrCreateTagElement("BlockStateTag").putString(STAGE.getName(), SkinStage.INTACT.getSerializedName());
+
+        CompoundTag beTag = new CompoundTag();
+        beTag.put("CarcassData", getDefaultData());
+        BlockItem.setBlockEntityData(stack, CarcassBlockEntity.TYPE, beTag);
+        return stack;
+    }
+
+    protected CompoundTag getDefaultData() {
+        CompoundTag data = new CompoundTag();
+        data.putString(VARIANT_KEY, getDefaultVariant().toString());
+        return data;
     }
 
     protected ResourceLocation lootTable(String event) {

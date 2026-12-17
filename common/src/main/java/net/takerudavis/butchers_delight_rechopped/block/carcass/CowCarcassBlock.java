@@ -10,7 +10,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -53,18 +52,10 @@ public class CowCarcassBlock extends AbstractHookableCarcassBlock implements IRo
     }
 
     @Override
-    public ItemStack getCreativeStack() {
-        ItemStack stack = super.getCreativeStack();
-        CompoundTag data = new CompoundTag();
-        CompoundTag beTag = new CompoundTag();
-
+    protected CompoundTag getDefaultData() {
+        CompoundTag data = super.getDefaultData();
         setHorns(data, HORN_BONES);
-
-        beTag.put("CarcassData", data);
-
-        BlockItem.setBlockEntityData(stack, CarcassBlockEntity.TYPE, beTag);
-
-        return stack;
+        return data;
     }
 
     @Override

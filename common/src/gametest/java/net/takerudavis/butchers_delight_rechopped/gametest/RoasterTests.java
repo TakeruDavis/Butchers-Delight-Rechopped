@@ -5,6 +5,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -76,6 +77,30 @@ public class RoasterTests extends Tests {
         use(helper, helper.makeMockSurvivalPlayer(), carcass);
         helper.assertBlockProperty(CENTER, RoasterBlock.HAS_CARCASS, false);
         helper.assertTrue(carcass.getCount() == 1, "Carcass used up");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void shearing(GameTestHelper helper) {
+        Player player = roast(helper, Blocks.AIR, ButchersConstants.SHEEP_CARCASS_ID);
+        ItemStack shears = new ItemStack(Items.SHEARS);
+        use(helper, player, shears);
+        assertCarcass(helper, SkinStage.SHEARED, MeatState.FRESH);
+        helper.assertTrue(shears.getDamageValue() == 1, "Shears not worn");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void shearBeforeCut(GameTestHelper helper) {
+        Player player = roast(helper, Blocks.AIR, ButchersConstants.SHEEP_CARCASS_ID);
+        ItemStack cleaver = new ItemStack(item(ButchersConstants.CLEAVER_ID));
+        use(helper, player, cleaver);
+        use(helper, player, cleaver);
+        helper.assertBlockProperty(CENTER, RoasterBlock.HAS_CARCASS, true);
+
+        use(helper, player, new ItemStack(Items.SHEARS));
+        use(helper, player, cleaver);
+        helper.assertBlockProperty(CENTER, RoasterBlock.HAS_CARCASS, false);
         helper.succeed();
     }
 

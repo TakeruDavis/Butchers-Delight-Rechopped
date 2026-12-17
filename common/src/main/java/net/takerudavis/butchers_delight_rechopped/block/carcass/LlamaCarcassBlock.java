@@ -101,6 +101,13 @@ public class LlamaCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
+    protected CompoundTag getDefaultData() {
+        CompoundTag data = super.getDefaultData();
+        data.putString(WOOL_COLOR_KEY, variantToColor(DEFAULT_VARIANT.toString()));
+        return data;
+    }
+
+    @Override
     public CompoundTag extractAnimalData(LivingEntity entity) {
         if (entity instanceof Llama llama) {
             CompoundTag data = new CompoundTag();

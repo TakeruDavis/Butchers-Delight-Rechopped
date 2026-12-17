@@ -4,8 +4,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -105,6 +107,37 @@ abstract public class Tests {
         List<ItemEntity> drops = helper.getEntities(EntityType.ITEM, CENTER, 2);
         drops.forEach(ItemEntity::discard);
         return drops.stream().map(ItemEntity::getItem).toList();
+    }
+
+    protected static List<ItemStack> kill(GameTestHelper helper, EntityType<? extends AgeableMob> type, ItemStack weapon, String name,
+                                        boolean baby) {
+        Player player = helper.makeMockSurvivalPlayer();
+        player.setItemInHand(InteractionHand.MAIN_HAND, weapon);
+        AgeableMob animal = helper.spawn(type, CENTER);
+        animal.setBaby(baby);
+        if (!name.isEmpty()) animal.setCustomName(Component.literal(name));
+        animal.hurt(helper.getLevel().damageSources().playerAttack(player), 1000);
+        return takeDrops(helper);
+    }
+
+    protected static ItemStack cleaver() {
+        return new ItemStack(item(ButchersConstants.CLEAVER_ID));
+    }
+
+    protected static ItemStack single(GameTestHelper helper, Item expected) {
+        List<ItemStack> drops = takeDrops(helper);
+        helper.assertTrue(drops.size() == 1 && drops.get(0).is(expected), drops + ", not " + expected);
+        return drops.get(0);
+    }
+
+    protected static void assertSurvivesPlacing(GameTestHelper helper, Player player, ItemStack head) {
+        BlockPos floor = CENTER.below(2);
+        // placeAt uses the item in hand, not the one passed in
+        player.setItemInHand(InteractionHand.MAIN_HAND, head.copy());
+        helper.placeAt(player, player.getMainHandItem(), floor, Direction.UP);
+        helper.getLevel().destroyBlock(helper.absolutePos(floor.above()), true);
+        ItemStack drop = single(helper, head.getItem());
+        helper.assertTrue(ItemStack.isSameItemSameTags(head, drop), head.getTag() + " became " + drop.getTag());
     }
 
 }

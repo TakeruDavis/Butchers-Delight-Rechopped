@@ -75,6 +75,13 @@ public class SheepCarcassBlock extends AbstractHookableCarcassBlock implements I
     }
 
     @Override
+    protected CompoundTag getDefaultData() {
+        CompoundTag data = super.getDefaultData();
+        data.putString(WOOL_COLOR_KEY, "minecraft:" + DyeColor.WHITE.getSerializedName());
+        return data;
+    }
+
+    @Override
     public CompoundTag extractAnimalData(LivingEntity entity) {
         if (entity instanceof Sheep sheep) {
             if (sheep.isBaby()) return null;

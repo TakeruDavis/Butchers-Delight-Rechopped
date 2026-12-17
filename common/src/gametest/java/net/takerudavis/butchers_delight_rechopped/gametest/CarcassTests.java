@@ -2,6 +2,7 @@ package net.takerudavis.butchers_delight_rechopped.gametest;
 
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -10,6 +11,7 @@ import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.CutStage;
 import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.MeatState;
 import net.takerudavis.butchers_delight_rechopped.block.carcass_enum.SkinStage;
 import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
+
 
 public class CarcassTests extends Tests {
 
@@ -50,6 +52,25 @@ public class CarcassTests extends Tests {
 
         use(helper, player, new ItemStack(item(ButchersConstants.CLEAVER_ID)));
         helper.assertBlockProperty(CENTER, AbstractCarcassBlock.CUT, CutStage.DELIMBED);
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void givenCarcass(GameTestHelper helper) {
+        Player player = helper.makeMockSurvivalPlayer();
+        ItemStack given = new ItemStack(item(ButchersConstants.COW_CARCASS_ID));
+        ItemStack skinned = new ItemStack(item(ButchersConstants.COW_CARCASS_ID));
+        skinned.getOrCreateTagElement("BlockStateTag").putString(AbstractCarcassBlock.STAGE.getName(),
+                SkinStage.SKINNED.getSerializedName());
+        CompoundTag before = skinned.getTag().copy();
+
+        player.getInventory().setItem(0, given);
+        player.getInventory().setItem(1, skinned);
+        player.getInventory().tick();
+
+        ItemStack creative = ((AbstractCarcassBlock) block(ButchersConstants.COW_CARCASS_ID)).getCreativeStack();
+        helper.assertTrue(ItemStack.isSameItemSameTags(given, creative), "Given: " + given.getTag());
+        helper.assertTrue(before.equals(skinned.getTag()), "Skinned: " + skinned.getTag());
         helper.succeed();
     }
 

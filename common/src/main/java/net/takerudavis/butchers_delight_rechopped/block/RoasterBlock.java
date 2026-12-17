@@ -79,9 +79,11 @@ public class RoasterBlock extends BaseEntityBlock {
 
         if (be.hasCarcass()) {
             ItemStack carcass = be.getCarcass();
+
             if (!(carcass.getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof AbstractCarcassBlock acb)) return InteractionResult.PASS;
             CompoundTag bst = carcass.getOrCreateTagElement("BlockStateTag");
             CompoundTag carcassData = CarcassBlockItem.getCarcassData(carcass);
+            BlockState carcassState = AbstractCarcassBlock.applyBlockStateTag(acb.defaultBlockState(), bst);
 
             if (!acb.getHornBones().isEmpty()) {
                 InteractionResult result = AbstractCarcassBlock.tryDehorn(acb.getGeoId(), level, pos, state, player, hand, be, carcassData);
@@ -105,11 +107,10 @@ public class RoasterBlock extends BaseEntityBlock {
                 }
 
                 if (acb.getShearStage() != null
-                        && SkinStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName()))) {
+                        && carcassState.getValue(AbstractCarcassBlock.STAGE) == SkinStage.INTACT) {
                     AbstractCarcassBlock.hint(player, acb.getShearHint());
                     return InteractionResult.SUCCESS;
                 }
-                BlockState carcassState = AbstractCarcassBlock.applyBlockStateTag(acb.defaultBlockState(), bst);
                 level.playSound(null, pos, CommonSounds.CLEAVER_CHOP, SoundSource.BLOCKS);
                 ((IRoastableCarcassBlock) acb).processRoasted(level, pos, carcassState, player);
                 held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
@@ -120,7 +121,7 @@ public class RoasterBlock extends BaseEntityBlock {
 
             if (held.is(Items.SHEARS)) {
                 if (acb.getShearStage() == null) return InteractionResult.SUCCESS;
-                if (!SkinStage.INTACT.getSerializedName().equals(bst.getString(AbstractCarcassBlock.STAGE.getName())))
+                if (carcassState.getValue(AbstractCarcassBlock.STAGE) != SkinStage.INTACT)
                     return InteractionResult.SUCCESS;
                 for (ItemStack drop : acb.getShearDrops(carcassData, level.random)) {
                     Block.popResource(level, pos, drop);

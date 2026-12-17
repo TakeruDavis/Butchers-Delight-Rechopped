@@ -108,18 +108,11 @@ public class GoatCarcassBlock extends AbstractHookableCarcassBlock implements IR
     }
 
     @Override
-    public ItemStack getCreativeStack() {
-        ItemStack stack = super.getCreativeStack();
-        CompoundTag data = new CompoundTag();
-        CompoundTag beTag = new CompoundTag();
-
+    protected CompoundTag getDefaultData() {
+        CompoundTag data = super.getDefaultData();
         setHorns(data, HORN_BONES);
-
-        beTag.put("CarcassData", data);
-
-        BlockItem.setBlockEntityData(stack, CarcassBlockEntity.TYPE, beTag);
-
-        return stack;
+        data.putString(WOOL_COLOR_KEY, "minecraft:" + DyeColor.WHITE.getSerializedName());
+        return data;
     }
 
     @Override

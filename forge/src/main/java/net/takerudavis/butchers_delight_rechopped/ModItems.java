@@ -10,6 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
@@ -163,6 +164,17 @@ public class ModItems {
                         new Item.Properties(), Direction.DOWN) {
 
                     private String headId;
+
+                    private CompoundTag defaultData;
+
+                    @Override
+                    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+                        if (level.isClientSide() || stack.hasTag()) return;
+                        if (defaultData == null)
+                            defaultData = head.factory().create(BlockPos.ZERO, head.standing().get().defaultBlockState())
+                                    .saveWithoutMetadata();
+                        if (!defaultData.isEmpty()) stack.addTagElement("BlockEntityTag", defaultData.copy());
+                    }
 
                     @Override
                     public void appendHoverText(ItemStack stack, @Nullable Level level,

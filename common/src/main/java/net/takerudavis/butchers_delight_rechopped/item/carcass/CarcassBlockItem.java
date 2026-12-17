@@ -6,6 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -59,6 +60,12 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
             state.getController().setAnimation(ANIM_PLACED);
             return PlayState.CONTINUE;
         }));
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (!level.isClientSide() && !stack.hasTag() && getBlock() instanceof AbstractCarcassBlock acb)
+            stack.setTag(acb.getCreativeStack().getTag());
     }
 
     @Override
