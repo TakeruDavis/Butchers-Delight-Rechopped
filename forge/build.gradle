@@ -2,10 +2,40 @@ plugins {
     id 'com.github.johnrengelman.shadow'
 }
 
+evaluationDependsOn(':common')
+def commonGametest = project(':common').sourceSets.gametest
+
+sourceSets {
+    gametest {
+        compileClasspath += main.compileClasspath + main.output + commonGametest.output
+        runtimeClasspath += main.runtimeClasspath + main.output + commonGametest.output
+    }
+}
+
 loom {
     forge {
         mixinConfig "butchers_delight_rechopped.mixins.json"
         mixinConfig "butchers_delight_rechopped_forge.mixins.json"
+    }
+
+    // Starts a server without a window, runs the tests in common/src/gametest and stops:
+    //   gradle :forge:runGameTest
+    runs {
+        gameTest {
+            environment "gametestserver"
+            forgeTemplate "gameTestServer"
+            source sourceSets.gametest
+            runDir "run/gametest"
+            vmArgs "-Xms512M", "-Xmx2G"
+            property "forge.enabledGameTestNamespaces", "butchers_delight_rechopped"
+            mods {
+                main {
+                    sourceSet sourceSets.main
+                    sourceSet sourceSets.gametest
+                    sourceSet 'gametest', project(':common')
+                }
+            }
+        }
     }
 }
 
@@ -143,4 +173,9 @@ shadowJar {
 
 remapJar {
     input.set shadowJar.archiveFile
+}
+
+// Items from the last run would still lie around otherwise
+tasks.matching { it.name == 'runGameTest' }.configureEach {
+    doFirst { delete 'run/gametest/world' }
 }
