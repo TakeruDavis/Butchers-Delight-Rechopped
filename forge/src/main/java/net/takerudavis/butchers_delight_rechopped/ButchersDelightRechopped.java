@@ -3,7 +3,7 @@ package net.takerudavis.butchers_delight_rechopped;
 import net.takerudavis.butchers_delight_rechopped.client.effect.DinnerboneEffectRenderer;
 import net.takerudavis.butchers_delight_rechopped.client.effect.JebEffectRenderer;
 import net.takerudavis.butchers_delight_rechopped.client.effect.NameEffectRenderer;
-import net.takerudavis.butchers_delight_rechopped.common.KeepDataSmeltingRecipe;
+import net.takerudavis.butchers_delight_rechopped.common.*;
 import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
 import net.takerudavis.butchers_delight_rechopped.compat.ColourfulGoatsCompat;
 import net.minecraft.client.Minecraft;
@@ -39,9 +39,6 @@ import net.takerudavis.butchers_delight_rechopped.block.entity.head.AbstractHead
 import net.takerudavis.butchers_delight_rechopped.client.*;
 import net.takerudavis.butchers_delight_rechopped.client.carcass.*;
 import net.takerudavis.butchers_delight_rechopped.client.head.*;
-import net.takerudavis.butchers_delight_rechopped.common.ButchersConstants;
-import net.takerudavis.butchers_delight_rechopped.common.CommonSounds;
-import net.takerudavis.butchers_delight_rechopped.common.ReplaceIfPresentFunction;
 import net.takerudavis.butchers_delight_rechopped.common.compat.DyeDepotCompat;
 import net.takerudavis.butchers_delight_rechopped.common.compat.MoreMobVariantsCompat;
 import net.takerudavis.butchers_delight_rechopped.compat.ColourfulLlamasCompat;
@@ -87,7 +84,7 @@ public class ButchersDelightRechopped {
 
         modEventBus.addListener(this::addCreative);
 
-        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, Config.SPEC);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -177,6 +174,7 @@ public class ButchersDelightRechopped {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
+            Configs.TooltipDetail.current = Config.TOOLTIP_DETAIL::get;
             TanningRackBlockEntityRenderer.MODEL_LOOKUP = id -> Minecraft.getInstance().getModelManager().getModel(id);
             AbstractCarcassBlock.TEXTURE_EXISTS = rl -> resourceCache.computeIfAbsent(rl, r -> Minecraft.getInstance().getResourceManager().getResource(r).isPresent());
             event.enqueueWork(() -> {

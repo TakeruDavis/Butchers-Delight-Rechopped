@@ -86,6 +86,7 @@ dependencies {
 
     // Jade - dev runtime only, see jadeDevJar above
     modLocalRuntime files(jadeDevJar)
+    modLocalRuntime "maven.modrinth:forge-config-screens:YUDLu26S"
 
     // JEI - dev runtime only, for testing
     modLocalRuntime("mezz.jei:jei-1.20.1-forge:15.75.0.244") { transitive = false }

@@ -12,6 +12,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.takerudavis.butchers_delight_rechopped.block.AbstractCarcassBlock;
+import net.takerudavis.butchers_delight_rechopped.common.Configs;
 import net.takerudavis.butchers_delight_rechopped.common.dict.NameEffectDictionary;
 import net.takerudavis.butchers_delight_rechopped.common.dict.VariantDictionary;
 import org.jetbrains.annotations.Nullable;
@@ -112,6 +113,8 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
         }
         nameEffectTooltip(carcassData, tooltip);
 
+        if (!Configs.TooltipDetail.shows(Configs.TooltipDetail.EXTENDED)) return;
+
         if (bst.contains(AbstractCarcassBlock.STAGE.getName())) {
             String baseKey = "tooltip.butchers_delight_rechopped.stage."
                     + bst.getString(AbstractCarcassBlock.STAGE.getName());
@@ -165,6 +168,7 @@ public class CarcassBlockItem extends BlockItem implements GeoItem {
     }
 
     protected void appendCarcassDataTooltip(CompoundTag carcassData, List<Component> tooltip) {
+        if (!Configs.TooltipDetail.shows(Configs.TooltipDetail.DETAILED)) return;
         if (getBlock() instanceof AbstractCarcassBlock acb) {
             List<AbstractCarcassBlock.LimbDefinition> limbs = acb.getLimbs();
             if (!limbs.isEmpty()) {
