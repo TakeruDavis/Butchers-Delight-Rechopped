@@ -17,7 +17,8 @@ import java.util.List;
 public class ForgeGameTests {
 
     private static final List<Class<?>> TESTS = List.of(
-            CarcassTests.class
+            CarcassTests.class,
+            RoasterTests.class
     );
 
     @GameTestGenerator
