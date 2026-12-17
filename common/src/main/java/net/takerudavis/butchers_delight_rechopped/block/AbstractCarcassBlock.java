@@ -334,7 +334,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
                     level.setBlock(pos, state.setValue(BEHEADED, true), Block.UPDATE_ALL);
 
                     for (ItemStack drop : takeHead(carcassData))
-                        Block.popResource(level, pos, drop);
+                        dropLoot(level, pos, state, drop);
 
                     if (level.getBlockEntity(pos) instanceof CarcassBlockEntity be) be.setChanged();
                     heldItem.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
@@ -370,7 +370,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
                             NameEffectDictionary.transfer(carcassData, drop, drop.getItem() instanceof AbstractFurItem<?>
                                     ? NameEffectDictionary.Transition.FUR
                                     : NameEffectDictionary.Transition.HIDE);
-                        Block.popResource(level, pos, drop);
+                        dropLoot(level, pos, state, drop);
                     }
 
                     onSkinned(carcassData);
@@ -390,7 +390,7 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
                 level.setBlock(pos, getShearedState(state), Block.UPDATE_ALL);
 
                 for (ItemStack drop : getShearDrops(carcassData, level.random)) {
-                    Block.popResource(level, pos, drop);
+                    dropLoot(level, pos, state, drop);
                 }
                 evaluateLootTable(getShearLootTable(), level, pos, player, heldItem, state);
                 NameEffectDictionary.applyTransition(carcassData, NameEffectDictionary.Transition.CARCASS_SHEAR);
@@ -586,7 +586,17 @@ abstract public class AbstractCarcassBlock extends Block implements EntityBlock,
     public static void evaluateLootTable(@Nullable ResourceLocation location, Level level, BlockPos pos,
                                          @Nullable Player player, @Nullable ItemStack tool, @Nullable BlockState blockState) {
         rollLootTable(location, level, pos, player, tool, blockState)
-                .forEach(drop -> Block.popResource(level, pos, drop));
+                .forEach(drop -> dropLoot(level, pos, blockState, drop));
+    }
+
+    public static void dropLoot(Level level, BlockPos pos, @Nullable BlockState state, ItemStack drop) {
+        if (state != null && state.hasProperty(AbstractHookableCarcassBlock.HOOKED)
+                && state.getValue(AbstractHookableCarcassBlock.HOOKED)) {
+            Direction front = state.getValue(FACING);
+            Block.popResourceFromFace(level, pos.relative(front), front.getOpposite(), drop);
+            return;
+        }
+        Block.popResource(level, pos, drop);
     }
 
     abstract public List<LimbDefinition> getLimbs();
